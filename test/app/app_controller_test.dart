@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/app/app.dart';
 import 'package:service_track/app/app_controller.dart';
 import 'package:service_track/app/app_module.dart';
 import 'package:service_track/app/app_services.dart';
@@ -94,7 +93,7 @@ final class _FakeLocationService implements ILocationServicePort {
 
 void main() {
   group('AppController', () {
-    test('inicializa com servicos, navigatorKey, pages e themeMode padrão', () {
+    test('inicializa com serviços, router e themeMode padrão', () {
       final services = AppServices(
         credentialStore: _FakeCredentialRepo(),
         biometricAuth: _FakeBiometricAuth(),
@@ -109,7 +108,7 @@ void main() {
 
       expect(controller.services, same(services));
       expect(controller.navigatorKey, same(navKey));
-      expect(controller.pages, isNotNull);
+      expect(controller.router, isNotNull);
       expect(controller.themeMode.value, ThemeMode.light);
 
       controller.dispose();
@@ -157,7 +156,7 @@ void main() {
       final controller = AppController.fromDatabase();
       expect(controller.services, isNotNull);
       expect(controller.navigatorKey, isNotNull);
-      expect(controller.pages, isNotNull);
+      expect(controller.router, isNotNull);
       controller.dispose();
     });
 
@@ -228,7 +227,7 @@ void main() {
     );
   });
 
-  group('App Widget (Stateless)', () {
+  group('KortexApp', () {
     test('AppModule rejects a router different from controller.router', () {
       final controller = AppController(
         services: AppServices(
@@ -262,7 +261,9 @@ void main() {
           navigatorKey: GlobalKey<NavigatorState>(),
         );
 
-        await tester.pumpWidget(App(controller: controller));
+        await tester.pumpWidget(
+          KortexApp(module: AppModule(controller: controller)),
+        );
         await tester.pumpAndSettle();
         expect(find.text('Crie seu acesso'), findsOneWidget);
 
@@ -284,10 +285,11 @@ void main() {
         );
         final controller = AppController(services: services);
 
-        await tester.pumpWidget(App(controller: controller));
+        await tester.pumpWidget(
+          KortexApp(module: AppModule(controller: controller)),
+        );
 
-        expect(find.byType(App), findsOneWidget);
-        expect(tester.widget(find.byType(App)), isA<StatelessWidget>());
+        expect(find.byType(KortexApp), findsOneWidget);
 
         final element = tester.element(find.byType(MaterialApp));
         final materialApp = tester.widget<MaterialApp>(

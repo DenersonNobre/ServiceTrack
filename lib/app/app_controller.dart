@@ -6,7 +6,6 @@ import 'package:kortex/kortex.dart';
 import '../modules/auth/features/app_entry/resolve_initial_route_use_case.dart';
 import 'app_services.dart';
 import 'routes/app_router.dart';
-import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
 
 /// Controlador raiz da aplicação responsável por agregar serviços,
@@ -26,12 +25,6 @@ class AppController extends IKortexController with WidgetsBindingObserver {
   }) : navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>(),
        router = router ?? AppRouter.createRouter(),
        themeMode = KortexSignal<ThemeMode>(initialThemeMode) {
-    pages = AppPages(
-      services: services,
-      navigatorKey: this.navigatorKey,
-      router: this.router,
-    );
-
     if (enableLifecycleObserver) {
       ambiguate(WidgetsBinding.instance)?.addObserver(this);
     }
@@ -71,9 +64,6 @@ class AppController extends IKortexController with WidgetsBindingObserver {
 
   /// Declarative Kortex router for the application shell.
   final KortexRouter router;
-
-  /// Roteador declarativo de páginas e módulos.
-  late final AppPages pages;
 
   /// Modo de tema reativo (Light por padrão).
   final KortexSignal<ThemeMode> themeMode;

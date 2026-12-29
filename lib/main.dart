@@ -5,8 +5,6 @@ import 'app/app_module.dart';
 import 'app/database/app_database.dart';
 import 'core/.index.dart';
 
-export 'app/app.dart' show App;
-
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   applyDeviceOrientationPolicy();

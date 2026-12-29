@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/app/app.dart';
 import 'package:service_track/app/app_controller.dart';
+import 'package:service_track/app/app_module.dart';
 import 'package:service_track/app/app_services.dart';
+import 'package:service_track/app/app_shell.dart';
 import 'package:service_track/app/routes/app_router.dart';
-import 'package:service_track/app/routes/app_pages.dart';
 import 'package:service_track/app/routes/app_routes.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
 import 'package:service_track/modules/auth/domain/ports/biometric_auth_port.dart';
@@ -138,6 +138,37 @@ void main() {
       router.dispose();
     });
 
+    test('bindings do router preservam shell e rotas de autenticação', () {
+      final module = AppModule(
+        services: AppServices(
+          credentialStore: _FakeCredentialRepo(),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        ),
+      );
+
+      expect(
+        module.appRouter.buildPage(
+          const RouteSettings(name: AppRoutes.initial),
+        ),
+        isA<AppShell>(),
+      );
+      for (final route in <String>[
+        AppRoutes.onboarding,
+        AppRoutes.lock,
+        AppRoutes.recovery,
+      ]) {
+        expect(
+          module.appRouter.buildPage(RouteSettings(name: route)),
+          isNotNull,
+          reason:
+              'Rota $route deve continuar ligada ao módulo de autenticação.',
+        );
+      }
+
+      module.router.dispose();
+    });
+
     testWidgets('encaminha extra do GoRouter para RouteSettings.arguments', (
       tester,
     ) async {
@@ -168,35 +199,7 @@ void main() {
     });
   });
 
-  group('AppPages', () {
-    test('onGenerateRoute resolve rotas de autenticação e gate', () {
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
-      );
-      final pages = AppPages(services: services);
-
-      expect(
-        pages.onGenerateRoute(const RouteSettings(name: AppRoutes.initial)),
-        isNotNull,
-      );
-      expect(
-        pages.onGenerateRoute(const RouteSettings(name: AppRoutes.onboarding)),
-        isNotNull,
-      );
-      expect(
-        pages.onGenerateRoute(const RouteSettings(name: AppRoutes.lock)),
-        isNotNull,
-      );
-      expect(
-        pages.onGenerateRoute(const RouteSettings(name: AppRoutes.recovery)),
-        isNotNull,
-      );
-    });
-  });
-
-  group('AppGate', () {
+  group('AppShell', () {
     testWidgets(
       'exibe spinner e despacha para onboarding quando sem credenciais',
       (tester) async {
@@ -212,9 +215,12 @@ void main() {
           navigatorKey: navKey,
         );
 
-        await tester.pumpWidget(App(controller: controller));
+        await tester.pumpWidget(
+          KortexApp(module: AppModule(controller: controller)),
+        );
 
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.byType(AppShell), findsOneWidget);
         await tester.pumpAndSettle();
         expect(find.text('Crie seu acesso'), findsOneWidget);
         controller.dispose();
@@ -234,7 +240,9 @@ void main() {
         navigatorKey: navKey,
       );
 
-      await tester.pumpWidget(App(controller: controller));
+      await tester.pumpWidget(
+        KortexApp(module: AppModule(controller: controller)),
+      );
 
       await tester.pumpAndSettle();
       expect(find.text('Digite seu PIN'), findsOneWidget);

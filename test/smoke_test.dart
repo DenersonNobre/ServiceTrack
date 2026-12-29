@@ -1,6 +1,6 @@
 ﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/app/app.dart';
+import 'package:service_track/app/app_module.dart';
 import 'package:service_track/app/app_services.dart';
 import 'package:service_track/modules/auth/data/biometric/local_auth_biometric_adapter.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
@@ -71,7 +71,7 @@ void main() {
       locationService: GeolocatorLocationService(),
     );
 
-    await tester.pumpWidget(App(services: services));
+    await tester.pumpWidget(KortexApp(module: AppModule(services: services)));
     await tester.pumpAndSettle();
     expect(find.text('Crie seu acesso'), findsOneWidget);
   });

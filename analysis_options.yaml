@@ -3,6 +3,9 @@ include: package:flutter_lints/flutter.yaml
 plugins:
   kortex_lint: ^0.2.0
 
+formatter:
+  trailing_commas: preserve
+
 analyzer:
   language:
     strict-casts: true
@@ -15,11 +18,12 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    - windows/**
 
 linter:
   rules:
+    - avoid_print
+    - unawaited_futures
     - prefer_const_constructors
     - prefer_const_declarations
-    - avoid_print
     - always_declare_return_types
-    - unawaited_futures

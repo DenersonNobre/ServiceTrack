@@ -1,6 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
+import '../modules/auth/ui/auth_routes.dart';
+import '../modules/checklists/ui/checklists_routes.dart';
+import '../modules/customers/ui/customers_routes.dart';
+import '../modules/home/ui/home_routes.dart';
+import '../modules/profile/ui/profile_routes.dart';
+import '../modules/reports/ui/reports_routes.dart';
+import '../modules/schedule/ui/schedule_routes.dart';
+import '../modules/settings/ui/settings_routes.dart';
+import '../modules/work_orders/ui/work_orders_routes.dart';
 import 'app_controller.dart';
 import 'app_services.dart';
 import 'routes/app_router.dart';
@@ -29,6 +38,41 @@ class AppModule implements IKortexAppModule {
         'Deve ser a mesma instância usada pelo controller.',
       );
     }
+
+    final db = _services.database;
+    appRouter = AppRouter(
+      router: this.router,
+      authRoutes: AuthRoutes.fromServices(_services),
+      homeRoutes: db == null
+          ? null
+          : HomeRoutes.fromDatabase(
+              db,
+              documentCipher: _services.documentCipher,
+            ),
+      customersRoutes: db == null ? null : CustomersRoutes.fromDatabase(db),
+      workOrdersRoutes: db == null
+          ? null
+          : WorkOrdersRoutes.fromDatabase(
+              database: db,
+              locationService: _services.locationService,
+              documentCipher: _services.documentCipher,
+            ),
+      profileRoutes: db == null ? null : ProfileRoutes.standard(),
+      checklistsRoutes: db == null ? null : ChecklistsRoutes.fromDatabase(db),
+      settingsRoutes: db == null ? null : SettingsRoutes.fromDatabase(db),
+      scheduleRoutes: db == null
+          ? null
+          : ScheduleRoutes.fromDatabase(
+              db,
+              documentCipher: _services.documentCipher,
+            ),
+      reportsRoutes: db == null
+          ? null
+          : ReportsRoutes.fromDatabase(
+              database: db,
+              documentCipher: _services.documentCipher,
+            ),
+    );
   }
 
   final SqliteProvider? database;
@@ -38,9 +82,11 @@ class AppModule implements IKortexAppModule {
 
   /// Router instance shared with the application controller and pages.
   final KortexRouter router;
+  late final AppRouter appRouter;
 
   @override
   CoreProviders get coreProviders => [
+    KortexProvider<AppRouter>.value(value: appRouter),
     KortexProvider<KortexRouter>.value(value: router),
     KortexProvider<AppServices>.value(value: _services),
     if (database ?? _services.database case final SqliteProvider db)
