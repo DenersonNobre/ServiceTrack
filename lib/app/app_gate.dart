@@ -15,12 +15,10 @@ final class AppGate extends IKortexPage<AppController> {
     final controller = this.controller;
     controller.resolveInitialRoute().then((targetRoute) {
       if (context.mounted) {
-        Navigator.of(context).pushReplacementNamed(targetRoute);
+        controller.replaceRoute(targetRoute);
       }
     });
 
-    return const Scaffold(
-      body: Center(child: CircularProgressIndicator()),
-    );
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }

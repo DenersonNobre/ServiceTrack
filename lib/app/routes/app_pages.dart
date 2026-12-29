@@ -1,4 +1,4 @@
-﻿// Gerador e roteador declarativo de páginas da aplicação ServiceTrack.
+// Gerador e roteador declarativo de páginas da aplicação ServiceTrack.
 
 import 'dart:io';
 import 'dart:typed_data';
@@ -50,20 +50,22 @@ class AppPages {
     SettingsRoutes? settingsRoutes,
     ScheduleRoutes? scheduleRoutes,
     ReportsRoutes? reportsRoutes,
-  })  : _authRoutes = authRoutes ?? AuthRoutes.fromServices(services),
-        _initialHomeRoutes = homeRoutes,
-        _initialCustomersRoutes = customersRoutes,
-        _initialWorkOrdersRoutes = workOrdersRoutes,
-        _initialProfileRoutes = profileRoutes,
-        _initialChecklistsRoutes = checklistsRoutes,
-        _initialSettingsRoutes = settingsRoutes,
-        _initialScheduleRoutes = scheduleRoutes,
-        _initialReportsRoutes = reportsRoutes {
+    this.router,
+  }) : _authRoutes = authRoutes ?? AuthRoutes.fromServices(services),
+       _initialHomeRoutes = homeRoutes,
+       _initialCustomersRoutes = customersRoutes,
+       _initialWorkOrdersRoutes = workOrdersRoutes,
+       _initialProfileRoutes = profileRoutes,
+       _initialChecklistsRoutes = checklistsRoutes,
+       _initialSettingsRoutes = settingsRoutes,
+       _initialScheduleRoutes = scheduleRoutes,
+       _initialReportsRoutes = reportsRoutes {
     _initSubRoutes();
   }
 
   final AppServices services;
   final GlobalKey<NavigatorState>? navigatorKey;
+  final KortexRouter? router;
   final AuthRoutes _authRoutes;
   final HomeRoutes? _initialHomeRoutes;
   final CustomersRoutes? _initialCustomersRoutes;
@@ -140,7 +142,9 @@ class AppPages {
         documentCipher: services.documentCipher,
       );
       final customerRepository = CustomerSqliteRepository(provider: db);
-      final templateRepository = ChecklistTemplateSqliteRepository(provider: db);
+      final templateRepository = ChecklistTemplateSqliteRepository(
+        provider: db,
+      );
       final answerRepository = ChecklistAnswerSqliteRepository(provider: db);
       final profileRepository = FileTechnicianProfileRepository(
         baseDir: getApplicationSupportDirectory,
@@ -178,7 +182,9 @@ class AppPages {
           : null;
 
       final profileResult = await profileRepository.load();
-      final profile = profileResult.isSuccess ? profileResult.getOrNull() : null;
+      final profile = profileResult.isSuccess
+          ? profileResult.getOrNull()
+          : null;
 
       Uint8List? technicianLogoBytes;
       final logoPath = profile?.logoPath;
@@ -224,7 +230,7 @@ class AppPages {
   }
 
   Future<IResult<List<ReportHistoryItem>, ValidationError>>
-      _loadReportHistory() async {
+  _loadReportHistory() async {
     final db = services.database;
     if (db == null) {
       return const Failure(
@@ -262,11 +268,12 @@ class AppPages {
         }
       }
 
-      final completed = workOrdersResult
-          .getOrNull()!
-          .where((wo) => wo.status == WorkOrderStatus.completed)
-          .toList()
-        ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
+      final completed =
+          workOrdersResult
+              .getOrNull()!
+              .where((wo) => wo.status == WorkOrderStatus.completed)
+              .toList()
+            ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
 
       final items = completed
           .map(
@@ -296,24 +303,28 @@ class AppPages {
     }
   }
 
-  /// Método gerador de rotas para plug-in em [MaterialApp.onGenerateRoute].
-  Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+  /// Resolves a route to its page widget for [KortexRouter].
+  Widget? buildPage(RouteSettings settings) {
     return switch (settings.name) {
-      AppRoutes.initial => MaterialPageRoute<void>(
-          settings: settings,
-          builder: (_) => const AppGate(),
-        ),
-      AppRoutes.onboarding => _authRoutes.onboarding(
+      AppRoutes.initial => const AppGate(),
+      AppRoutes.onboarding => _asPage(
+        _authRoutes.onboarding(
           onCompleted: () => _pushNamedReplacement(AppRoutes.home),
         ),
-      AppRoutes.lock => _authRoutes.lock(
+      ),
+      AppRoutes.lock => _asPage(
+        _authRoutes.lock(
           onUnlocked: () => _pushNamedReplacement(AppRoutes.home),
           onForgotPin: () => _pushNamed(AppRoutes.recovery),
         ),
-      AppRoutes.recovery => _authRoutes.recovery(
+      ),
+      AppRoutes.recovery => _asPage(
+        _authRoutes.recovery(
           onRecovered: () => _popAndPushNamedReplacement(AppRoutes.home),
         ),
-      AppRoutes.home => _homeRoutes?.home(
+      ),
+      AppRoutes.home => _asPage(
+        _homeRoutes?.home(
           onProfile: () => _pushNamed(AppRoutes.profile),
           onCustomers: () => _pushNamed(AppRoutes.customers),
           onWorkOrders: () => _pushNamed(AppRoutes.workOrders),
@@ -323,50 +334,97 @@ class AppPages {
           onReportHistory: () => _pushNamed(AppRoutes.reportHistory),
           onSchedule: () => _pushNamed(AppRoutes.schedule),
         ),
-      AppRoutes.profile => _profileRoutes?.edit(),
-      AppRoutes.customers => _customersRoutes?.list(),
-      AppRoutes.workOrders => _workOrdersRoutes?.list(
+      ),
+      AppRoutes.profile => _asPage(_profileRoutes?.edit()),
+      AppRoutes.customers => _asPage(_customersRoutes?.list()),
+      AppRoutes.workOrders => _asPage(
+        _workOrdersRoutes?.list(
           onReport: (id) =>
               _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
         ),
-      AppRoutes.schedule => _scheduleRoutes?.schedule(
-            onWorkOrderTapped: (id) => _pushNamed(AppRoutes.workOrders),
-            onEmptySlotTapped: (date, time) => _pushNamed(AppRoutes.newWorkOrder),
-          ) ??
-          _workOrdersRoutes?.list(
-            onReport: (id) =>
-                _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
-          ),
-      AppRoutes.newWorkOrder => _workOrdersRoutes?.form(),
-      AppRoutes.checklists => _checklistsRoutes?.list(),
-      AppRoutes.settings => _settingsRoutes?.edit(),
-      AppRoutes.reportPreview =>
+      ),
+      AppRoutes.schedule => _asPage(
+        _scheduleRoutes?.schedule(
+              onWorkOrderTapped: (id) => _pushNamed(AppRoutes.workOrders),
+              onEmptySlotTapped: (date, time) =>
+                  _pushNamed(AppRoutes.newWorkOrder),
+            ) ??
+            _workOrdersRoutes?.list(
+              onReport: (id) =>
+                  _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
+            ),
+      ),
+      AppRoutes.newWorkOrder => _asPage(_workOrdersRoutes?.form()),
+      AppRoutes.checklists => _asPage(_checklistsRoutes?.list()),
+      AppRoutes.settings => _asPage(_settingsRoutes?.edit()),
+      AppRoutes.reportPreview => _asPage(
         _reportsRoutes?.preview(settings.arguments),
-      AppRoutes.reportHistory => _reportsRoutes?.history(
+      ),
+      AppRoutes.reportHistory => _asPage(
+        _reportsRoutes?.history(
           loadHistory: _loadReportHistory,
           onOpenReport: (id) =>
               _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
         ),
+      ),
       _ => null,
     };
   }
 
+  Widget? _asPage(Route<void>? route) {
+    if (route == null) {
+      return null;
+    }
+    if (route is! MaterialPageRoute<void>) {
+      return null;
+    }
+    return Builder(builder: route.builder);
+  }
+
+  /// Compatibility adapter for callers still using a Navigator route factory.
+  Route<dynamic>? onGenerateRoute(RouteSettings settings) {
+    final page = buildPage(settings);
+    return page == null
+        ? null
+        : MaterialPageRoute<void>(settings: settings, builder: (_) => page);
+  }
+
   void _pushNamed(String routeName) {
+    final appRouter = router;
+    if (appRouter != null) {
+      appRouter.goRouter.push(routeName);
+      return;
+    }
     final nav = navigatorKey?.currentState;
     nav?.pushNamed(routeName);
   }
 
   void _pushNamedWithArgs(String routeName, {Object? arguments}) {
+    final appRouter = router;
+    if (appRouter != null) {
+      appRouter.goRouter.push(routeName, extra: arguments);
+      return;
+    }
     final nav = navigatorKey?.currentState;
     nav?.pushNamed(routeName, arguments: arguments);
   }
 
   void _pushNamedReplacement(String routeName) {
+    final appRouter = router;
+    if (appRouter != null) {
+      appRouter.goRouter.pushReplacement(routeName);
+      return;
+    }
     final nav = navigatorKey?.currentState;
     nav?.pushReplacementNamed(routeName);
   }
 
   void _popAndPushNamedReplacement(String routeName) {
+    final appRouter = router;
+    if (appRouter != null) {
+      appRouter.goRouter.go(routeName);
+      return;
+    }
     final nav = navigatorKey?.currentState;
     if (nav != null && nav.canPop()) {
       nav.pop();

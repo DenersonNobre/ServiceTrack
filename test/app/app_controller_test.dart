@@ -1,9 +1,11 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/app/app.dart';
 import 'package:service_track/app/app_controller.dart';
+import 'package:service_track/app/app_module.dart';
 import 'package:service_track/app/app_services.dart';
+import 'package:service_track/app/routes/app_router.dart';
 import 'package:service_track/app/routes/app_routes.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
 import 'package:service_track/modules/auth/domain/ports/biometric_auth_port.dart';
@@ -26,8 +28,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   Future<IResult<String, ValidationError>> saveCredentials({
     required MasterPassword password,
     required SecurityPin pin,
-  }) async =>
-      const Success('user-1');
+  }) async => const Success('user-1');
 
   @override
   Future<IResult<bool, ValidationError>> verifyPin(String attempt) async =>
@@ -44,8 +45,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   @override
   Future<IResult<bool, ValidationError>> setBiometricsEnabled(
     bool enabled,
-  ) async =>
-      const Success(true);
+  ) async => const Success(true);
 
   @override
   Future<IResult<bool, ValidationError>> isRememberMeEnabled() async =>
@@ -66,8 +66,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   @override
   Future<IResult<bool, ValidationError>> resetPin({
     required SecurityPin newPin,
-  }) async =>
-      const Success(true);
+  }) async => const Success(true);
 
   @override
   Future<IResult<bool, ValidationError>> clearAll() async =>
@@ -130,7 +129,10 @@ void main() {
       controllerOnboarding.dispose();
 
       final servicesLock = AppServices(
-        credentialStore: _FakeCredentialRepo(hasCreds: true, rememberedSession: false),
+        credentialStore: _FakeCredentialRepo(
+          hasCreds: true,
+          rememberedSession: false,
+        ),
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
       );
@@ -139,7 +141,10 @@ void main() {
       controllerLock.dispose();
 
       final servicesHome = AppServices(
-        credentialStore: _FakeCredentialRepo(hasCreds: true, rememberedSession: true),
+        credentialStore: _FakeCredentialRepo(
+          hasCreds: true,
+          rememberedSession: true,
+        ),
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
       );
@@ -156,90 +161,149 @@ void main() {
       controller.dispose();
     });
 
-    test('monitora ciclo de vida do SO e não dispara relock antes do timeout', () {
-      var relockTriggered = false;
-      var simulatedTime = DateTime(2026, 1, 1, 12, 0);
+    test(
+      'monitora ciclo de vida do SO e não dispara relock antes do timeout',
+      () {
+        var relockTriggered = false;
+        var simulatedTime = DateTime(2026, 1, 1, 12, 0);
 
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
-      );
+        final services = AppServices(
+          credentialStore: _FakeCredentialRepo(),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        );
 
-      final controller = AppController(
-        services: services,
-        clock: () => simulatedTime,
-        lockTimeout: const Duration(minutes: 5),
-        onRelock: () => relockTriggered = true,
-        enableLifecycleObserver: false,
-      );
+        final controller = AppController(
+          services: services,
+          clock: () => simulatedTime,
+          lockTimeout: const Duration(minutes: 5),
+          onRelock: () => relockTriggered = true,
+          enableLifecycleObserver: false,
+        );
 
-      // App vai para background
-      controller.didChangeAppLifecycleState(AppLifecycleState.paused);
+        // App vai para background
+        controller.didChangeAppLifecycleState(AppLifecycleState.paused);
 
-      // Avança 4 minutos e volta ao primeiro plano
-      simulatedTime = simulatedTime.add(const Duration(minutes: 4));
-      controller.didChangeAppLifecycleState(AppLifecycleState.resumed);
+        // Avança 4 minutos e volta ao primeiro plano
+        simulatedTime = simulatedTime.add(const Duration(minutes: 4));
+        controller.didChangeAppLifecycleState(AppLifecycleState.resumed);
 
-      expect(relockTriggered, isFalse);
-      controller.dispose();
-    });
+        expect(relockTriggered, isFalse);
+        controller.dispose();
+      },
+    );
 
-    test('monitora ciclo de vida do SO e dispara relock após timeout de 5 minutos', () {
-      var relockTriggered = false;
-      var simulatedTime = DateTime(2026, 1, 1, 12, 0);
+    test(
+      'monitora ciclo de vida do SO e dispara relock após timeout de 5 minutos',
+      () {
+        var relockTriggered = false;
+        var simulatedTime = DateTime(2026, 1, 1, 12, 0);
 
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
-      );
+        final services = AppServices(
+          credentialStore: _FakeCredentialRepo(),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        );
 
-      final controller = AppController(
-        services: services,
-        clock: () => simulatedTime,
-        lockTimeout: const Duration(minutes: 5),
-        onRelock: () => relockTriggered = true,
-        enableLifecycleObserver: false,
-      );
+        final controller = AppController(
+          services: services,
+          clock: () => simulatedTime,
+          lockTimeout: const Duration(minutes: 5),
+          onRelock: () => relockTriggered = true,
+          enableLifecycleObserver: false,
+        );
 
-      // App vai para background
-      controller.didChangeAppLifecycleState(AppLifecycleState.paused);
+        // App vai para background
+        controller.didChangeAppLifecycleState(AppLifecycleState.paused);
 
-      // Avança 5 minutos e 1 segundo e volta ao primeiro plano
-      simulatedTime = simulatedTime.add(const Duration(minutes: 5, seconds: 1));
-      controller.didChangeAppLifecycleState(AppLifecycleState.resumed);
+        // Avança 5 minutos e 1 segundo e volta ao primeiro plano
+        simulatedTime = simulatedTime.add(
+          const Duration(minutes: 5, seconds: 1),
+        );
+        controller.didChangeAppLifecycleState(AppLifecycleState.resumed);
 
-      expect(relockTriggered, isTrue);
-      controller.dispose();
-    });
+        expect(relockTriggered, isTrue);
+        controller.dispose();
+      },
+    );
   });
 
   group('App Widget (Stateless)', () {
-    testWidgets('renderiza KortexMaterialApp e provê AppController e AppServices no contexto', (
-      tester,
-    ) async {
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(hasCreds: false),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
+    test('AppModule rejects a router different from controller.router', () {
+      final controller = AppController(
+        services: AppServices(
+          credentialStore: _FakeCredentialRepo(),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        ),
       );
-      final controller = AppController(services: services);
+      final otherRouter = AppRouter.createRouter();
 
-      await tester.pumpWidget(App(controller: controller));
+      expect(
+        () => AppModule(controller: controller, router: otherRouter),
+        throwsArgumentError,
+      );
+      expect(AppModule(controller: controller).router, same(controller.router));
 
-      expect(find.byType(App), findsOneWidget);
-      expect(tester.widget(find.byType(App)), isA<StatelessWidget>());
-
-      final element = tester.element(find.byType(MaterialApp));
-      final resolvedController = element.readKortex<AppController>();
-      final resolvedServices = element.readKortex<AppServices>();
-
-      expect(resolvedController, same(controller));
-      expect(resolvedServices, same(services));
-
-      await tester.pumpAndSettle();
+      otherRouter.dispose();
       controller.dispose();
     });
+
+    testWidgets(
+      'troca para lock pelo KortexRouter mesmo com navigatorKey injetada',
+      (tester) async {
+        final services = AppServices(
+          credentialStore: _FakeCredentialRepo(hasCreds: false),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        );
+        final controller = AppController(
+          services: services,
+          navigatorKey: GlobalKey<NavigatorState>(),
+        );
+
+        await tester.pumpWidget(App(controller: controller));
+        await tester.pumpAndSettle();
+        expect(find.text('Crie seu acesso'), findsOneWidget);
+
+        controller.triggerRelock();
+        await tester.pumpAndSettle();
+        expect(find.text('Digite seu PIN'), findsOneWidget);
+
+        controller.dispose();
+      },
+    );
+
+    testWidgets(
+      'renderiza MaterialApp.router via AppModule e provê serviços no contexto',
+      (tester) async {
+        final services = AppServices(
+          credentialStore: _FakeCredentialRepo(hasCreds: false),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        );
+        final controller = AppController(services: services);
+
+        await tester.pumpWidget(App(controller: controller));
+
+        expect(find.byType(App), findsOneWidget);
+        expect(tester.widget(find.byType(App)), isA<StatelessWidget>());
+
+        final element = tester.element(find.byType(MaterialApp));
+        final materialApp = tester.widget<MaterialApp>(
+          find.byType(MaterialApp),
+        );
+        final resolvedController = element.readKortex<AppController>();
+        final resolvedServices = element.readKortex<AppServices>();
+
+        expect(materialApp.routerConfig, isNotNull);
+        expect(materialApp.onGenerateRoute, isNull);
+        expect(resolvedController, same(controller));
+        expect(resolvedServices, same(services));
+
+        await tester.pumpAndSettle();
+        controller.dispose();
+      },
+    );
   });
 }

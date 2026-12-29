@@ -1,10 +1,11 @@
-﻿// Controller transversal do aplicativo ServiceTrack.
+// Controller transversal do aplicativo ServiceTrack.
 
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
 import '../modules/auth/features/app_entry/resolve_initial_route_use_case.dart';
 import 'app_services.dart';
+import 'routes/app_router.dart';
 import 'routes/app_pages.dart';
 import 'routes/app_routes.dart';
 
@@ -15,17 +16,20 @@ class AppController extends IKortexController with WidgetsBindingObserver {
   /// Cria o controlador injetando serviços e chave de navegação opcional.
   AppController({
     required this.services,
+    KortexRouter? router,
     GlobalKey<NavigatorState>? navigatorKey,
     ThemeMode initialThemeMode = ThemeMode.light,
     this.lockTimeout = const Duration(minutes: 5),
     this.clock = DateTime.now,
     this.onRelock,
     this.enableLifecycleObserver = true,
-  })  : navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>(),
-        themeMode = KortexSignal<ThemeMode>(initialThemeMode) {
+  }) : navigatorKey = navigatorKey ?? GlobalKey<NavigatorState>(),
+       router = router ?? AppRouter.createRouter(),
+       themeMode = KortexSignal<ThemeMode>(initialThemeMode) {
     pages = AppPages(
       services: services,
       navigatorKey: this.navigatorKey,
+      router: this.router,
     );
 
     if (enableLifecycleObserver) {
@@ -37,6 +41,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
   factory AppController.fromDatabase({
     SqliteProvider? database,
     AppServices? services,
+    KortexRouter? router,
     GlobalKey<NavigatorState>? navigatorKey,
     ThemeMode initialThemeMode = ThemeMode.light,
     Duration lockTimeout = const Duration(minutes: 5),
@@ -48,6 +53,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
         services ?? AppServices.fromDatabase(database: database);
     return AppController(
       services: resolvedServices,
+      router: router,
       navigatorKey: navigatorKey,
       initialThemeMode: initialThemeMode,
       lockTimeout: lockTimeout,
@@ -62,6 +68,9 @@ class AppController extends IKortexController with WidgetsBindingObserver {
 
   /// Chave de navegação global.
   final GlobalKey<NavigatorState> navigatorKey;
+
+  /// Declarative Kortex router for the application shell.
+  final KortexRouter router;
 
   /// Roteador declarativo de páginas e módulos.
   late final AppPages pages;
@@ -117,10 +126,12 @@ class AppController extends IKortexController with WidgetsBindingObserver {
       return;
     }
 
-    final navState = navigatorKey.currentState;
-    if (navState != null) {
-      navState.pushReplacementNamed(AppRoutes.lock);
-    }
+    router.goRouter.go(AppRoutes.lock);
+  }
+
+  /// Replaces the current location after resolving the application entry.
+  void replaceRoute(String route) {
+    router.goRouter.go(route);
   }
 
   /// Libera recursos e listeners reativos.
@@ -130,6 +141,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
       ambiguate(WidgetsBinding.instance)?.removeObserver(this);
     }
     themeMode.dispose();
+    router.dispose();
     super.dispose();
   }
 }

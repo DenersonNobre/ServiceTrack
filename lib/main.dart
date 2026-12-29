@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kortex/kortex.dart';
 
-import 'app/app.dart';
+import 'app/app_module.dart';
 import 'app/database/app_database.dart';
 import 'core/.index.dart';
 
@@ -10,5 +11,5 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   applyDeviceOrientationPolicy();
   final db = createAppDatabase();
-  runApp(App(database: db));
+  runApp(KortexApp(module: AppModule(database: db)));
 }

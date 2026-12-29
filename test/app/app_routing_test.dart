@@ -1,8 +1,12 @@
-﻿import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
+import 'package:service_track/app/app.dart';
 import 'package:service_track/app/app_controller.dart';
 import 'package:service_track/app/app_services.dart';
+import 'package:service_track/app/routes/app_router.dart';
 import 'package:service_track/app/routes/app_pages.dart';
 import 'package:service_track/app/routes/app_routes.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
@@ -25,8 +29,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   Future<IResult<String, ValidationError>> saveCredentials({
     required MasterPassword password,
     required SecurityPin pin,
-  }) async =>
-      const Success('user-1');
+  }) async => const Success('user-1');
 
   @override
   Future<IResult<bool, ValidationError>> verifyPin(String attempt) async =>
@@ -43,8 +46,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   @override
   Future<IResult<bool, ValidationError>> setBiometricsEnabled(
     bool enabled,
-  ) async =>
-      const Success(true);
+  ) async => const Success(true);
 
   @override
   Future<IResult<bool, ValidationError>> isRememberMeEnabled() async =>
@@ -65,8 +67,7 @@ final class _FakeCredentialRepo implements IAuthCredentialRepositoryPort {
   @override
   Future<IResult<bool, ValidationError>> resetPin({
     required SecurityPin newPin,
-  }) async =>
-      const Success(true);
+  }) async => const Success(true);
 
   @override
   Future<IResult<bool, ValidationError>> clearAll() async =>
@@ -111,6 +112,62 @@ void main() {
     });
   });
 
+  group('AppRouter', () {
+    test('declara as rotas existentes no router Kortex', () {
+      final router = AppRouter.createRouter();
+
+      expect(
+        router.routes.map((route) => route.path),
+        containsAll(<String>[
+          AppRoutes.initial,
+          AppRoutes.onboarding,
+          AppRoutes.lock,
+          AppRoutes.recovery,
+          AppRoutes.home,
+          AppRoutes.profile,
+          AppRoutes.customers,
+          AppRoutes.workOrders,
+          AppRoutes.newWorkOrder,
+          AppRoutes.checklists,
+          AppRoutes.schedule,
+          AppRoutes.settings,
+          AppRoutes.reportPreview,
+          AppRoutes.reportHistory,
+        ]),
+      );
+      router.dispose();
+    });
+
+    testWidgets('encaminha extra do GoRouter para RouteSettings.arguments', (
+      tester,
+    ) async {
+      Object? reportArgument;
+      final router = AppRouter.createRouter(
+        pageBuilder: (settings) {
+          if (settings.name == AppRoutes.reportPreview) {
+            reportArgument = settings.arguments;
+            return Text('${settings.arguments}');
+          }
+          return const SizedBox.shrink();
+        },
+      );
+
+      await tester.pumpWidget(
+        MaterialApp.router(routerConfig: router.goRouter),
+      );
+      unawaited(
+        router.goRouter.push(AppRoutes.reportPreview, extra: 'work-order-42'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(reportArgument, 'work-order-42');
+      expect(find.text('work-order-42'), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+    });
+  });
+
   group('AppPages', () {
     test('onGenerateRoute resolve rotas de autenticação e gate', () {
       final services = AppServices(
@@ -140,40 +197,31 @@ void main() {
   });
 
   group('AppGate', () {
-    testWidgets('exibe spinner e despacha para onboarding quando sem credenciais', (
-      tester,
-    ) async {
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(hasCreds: false),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
-      );
+    testWidgets(
+      'exibe spinner e despacha para onboarding quando sem credenciais',
+      (tester) async {
+        final services = AppServices(
+          credentialStore: _FakeCredentialRepo(hasCreds: false),
+          biometricAuth: _FakeBiometricAuth(),
+          locationService: _FakeLocationService(),
+        );
 
-      final navKey = GlobalKey<NavigatorState>();
-      final controller = AppController(services: services, navigatorKey: navKey);
+        final navKey = GlobalKey<NavigatorState>();
+        final controller = AppController(
+          services: services,
+          navigatorKey: navKey,
+        );
 
-      await tester.pumpWidget(
-        KortexMaterialApp(
-          providers: [
-            KortexProvider<AppController>.value(value: controller),
-          ],
-          app: MaterialApp(
-            navigatorKey: navKey,
-            initialRoute: AppRoutes.initial,
-            onGenerateRoute: controller.pages.onGenerateRoute,
-          ),
-        ),
-      );
+        await tester.pumpWidget(App(controller: controller));
 
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      await tester.pumpAndSettle();
-      expect(find.text('Crie seu acesso'), findsOneWidget);
-      controller.dispose();
-    });
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        await tester.pumpAndSettle();
+        expect(find.text('Crie seu acesso'), findsOneWidget);
+        controller.dispose();
+      },
+    );
 
-    testWidgets('despacha para lock quando possui credenciais', (
-      tester,
-    ) async {
+    testWidgets('despacha para lock quando possui credenciais', (tester) async {
       final services = AppServices(
         credentialStore: _FakeCredentialRepo(hasCreds: true),
         biometricAuth: _FakeBiometricAuth(),
@@ -181,20 +229,12 @@ void main() {
       );
 
       final navKey = GlobalKey<NavigatorState>();
-      final controller = AppController(services: services, navigatorKey: navKey);
-
-      await tester.pumpWidget(
-        KortexMaterialApp(
-          providers: [
-            KortexProvider<AppController>.value(value: controller),
-          ],
-          app: MaterialApp(
-            navigatorKey: navKey,
-            initialRoute: AppRoutes.initial,
-            onGenerateRoute: controller.pages.onGenerateRoute,
-          ),
-        ),
+      final controller = AppController(
+        services: services,
+        navigatorKey: navKey,
       );
+
+      await tester.pumpWidget(App(controller: controller));
 
       await tester.pumpAndSettle();
       expect(find.text('Digite seu PIN'), findsOneWidget);
