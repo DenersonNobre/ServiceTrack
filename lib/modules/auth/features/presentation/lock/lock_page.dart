@@ -8,8 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import '../../../../../app/theme/app_colors.dart';
+import '../../../../../core/ui/app_touch_target.dart';
 import 'lock_controller.dart';
 import 'widgets/pin_keypad.dart';
 
@@ -32,11 +32,14 @@ final class LockPage extends IKortexPage<LockController> {
               constraints: const BoxConstraints(maxWidth: 480),
               child: KortexWatch(
                 builder: (context, _) {
-                  if (controller.checkingBiometric.value && !controller.showPin.value) {
+                  if (controller.checkingBiometric.value &&
+                      !controller.showPin.value) {
                     return const Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CircularProgressIndicator(color: AppColors.primaryAction),
+                        CircularProgressIndicator(
+                          color: AppColors.primaryAction,
+                        ),
                         SizedBox(height: 16),
                         Text('Verificando identidade...'),
                       ],
@@ -57,7 +60,8 @@ final class LockPage extends IKortexPage<LockController> {
                       const SizedBox(height: 12),
                       Text(
                         'App bloqueado',
-                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
                               color: AppColors.gray900,
                               fontWeight: FontWeight.w700,
                             ),
@@ -66,8 +70,8 @@ final class LockPage extends IKortexPage<LockController> {
                       Text(
                         'Digite seu PIN para continuar.',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: AppColors.gray700,
-                            ),
+                          color: AppColors.gray700,
+                        ),
                       ),
                       const SizedBox(height: 24),
                       const Text('Digite seu PIN'),

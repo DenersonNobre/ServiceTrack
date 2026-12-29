@@ -1,4 +1,4 @@
-﻿// Controller da tela de bloqueio/desbloqueio (UC-01.02).
+// Controller da tela de bloqueio/desbloqueio (UC-01.02).
 //
 // SRP: orquestrar biometria e PIN manual, expondo estado reativo para a UI.
 // Não conhece widgets nem local_auth; usa portas/use cases.
@@ -7,24 +7,19 @@
 
 import 'package:kortex/kortex.dart';
 
-import '../../domain/ports/.index.dart';
-import '../../features/biometric_unlock/.index.dart';
+import 'lock_usecases.dart';
 
 /// Estado reativo da tela de bloqueio.
 final class LockController extends IKortexController {
   /// Cria o controller.
   LockController({
-    required this.biometricUnlock,
-    required this.repository,
+    required this.useCases,
     this.onUnlocked,
     this.onForgotPin,
   });
 
   /// Caso de uso de biometria.
-  final BiometricUnlockUseCase biometricUnlock;
-
-  /// Repositório de credenciais/configurações.
-  final IAuthCredentialRepositoryPort repository;
+  final LockUseCases useCases;
 
   /// Callback invocado quando o acesso é liberado.
   final void Function()? onUnlocked;
@@ -62,13 +57,13 @@ final class LockController extends IKortexController {
   /// Alterna preferência de biometria.
   Future<void> toggleBiometrics(bool enabled) async {
     biometricsEnabled.value = enabled;
-    await repository.setBiometricsEnabled(enabled);
+    await useCases.setBiometricsEnabled(enabled);
   }
 
   /// Alterna preferência "Lembrar de mim".
   Future<void> toggleRememberMe(bool enabled) async {
     rememberMeEnabled.value = enabled;
-    await repository.setRememberMe(enabled);
+    await useCases.setRememberMe(enabled);
   }
 
   /// Adiciona um dígito ao PIN (UC-01.03).
@@ -99,20 +94,22 @@ final class LockController extends IKortexController {
   Future<void> init() async {
     checkingBiometric.value = true;
     try {
-      final hasHardware = await biometricUnlock.biometricAuth.canAuthenticate();
+      final hasHardware = await useCases.biometricAuth.canAuthenticate();
       canUseBiometrics.value = hasHardware;
-      final enabledResult = await repository.isBiometricsEnabled();
+      final enabledResult = await useCases.isBiometricsEnabled();
       final enabled = switch (enabledResult) {
         Success<bool, ValidationError>(:final value) => value,
         Failure<bool, ValidationError>() => false,
       };
       biometricsEnabled.value = enabled;
-      final rememberResult = await repository.isRememberMeEnabled();
+      final rememberResult = await useCases.isRememberMeEnabled();
       rememberMeEnabled.value = switch (rememberResult) {
         Success<bool, ValidationError>(:final value) => value,
         Failure<bool, ValidationError>() => false,
       };
-      final decision = await biometricUnlock.execute(biometricsEnabled: enabled);
+      final decision = await useCases.evaluateBiometric(
+        biometricsEnabled: enabled,
+      );
       switch (decision) {
         case UnlockDecision.grantHome:
           await _grantAccess();
@@ -133,7 +130,7 @@ final class LockController extends IKortexController {
     pinError.value = null;
     submittingPin.value = true;
     try {
-      final result = await repository.verifyPin(pin.value);
+      final result = await useCases.verifyPin(pin.value);
       switch (result) {
         case Success<bool, ValidationError>():
           await _grantAccess();
@@ -153,7 +150,7 @@ final class LockController extends IKortexController {
   Future<void> _grantAccess() async {
     if (_unlocked) return;
     _unlocked = true;
-    await repository.markUnlocked();
+    await useCases.markUnlocked();
     onUnlocked?.call();
   }
 

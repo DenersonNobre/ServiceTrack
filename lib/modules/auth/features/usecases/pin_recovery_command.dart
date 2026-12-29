@@ -17,9 +17,9 @@ import '../../domain/value_objects/biometric_auth_result.dart';
 typedef PinRecoveryResult = IResult<bool, ValidationError>;
 
 /// Orquestra recuperação de PIN com prova de autenticação.
-final class PinRecoveryUseCase {
+final class PinRecoveryCommand {
   /// Cria o caso de uso.
-  const PinRecoveryUseCase({
+  const PinRecoveryCommand({
     required this.repository,
     required this.biometricAuth,
   });

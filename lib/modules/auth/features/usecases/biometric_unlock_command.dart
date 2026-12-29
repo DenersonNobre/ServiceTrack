@@ -21,9 +21,9 @@ enum UnlockDecision {
 }
 
 /// Avalia biometria no boot/abertura e retorna decisão fail-closed.
-final class BiometricUnlockUseCase {
+final class BiometricUnlockCommand {
   /// Cria o caso de uso com a porta biométrica.
-  const BiometricUnlockUseCase({required this.biometricAuth});
+  const BiometricUnlockCommand({required this.biometricAuth});
 
   /// Porta biométrica (DIP).
   final IBiometricAuthPort biometricAuth;

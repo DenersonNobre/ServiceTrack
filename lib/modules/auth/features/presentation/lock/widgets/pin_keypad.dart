@@ -7,7 +7,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../../app/theme/app_colors.dart';
+import '../../../../../../app/theme/app_colors.dart';
 
 /// Teclado numérico grande para desbloqueio por PIN.
 final class PinKeypad extends StatelessWidget {
@@ -84,8 +84,9 @@ class _KeyButton extends StatelessWidget {
         height: 56,
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
-            backgroundColor:
-                isOk ? AppColors.primaryAction : AppColors.surfaceCard,
+            backgroundColor: isOk
+                ? AppColors.primaryAction
+                : AppColors.surfaceCard,
             foregroundColor: isOk ? Colors.white : AppColors.gray900,
             elevation: 0,
             shape: RoundedRectangleBorder(

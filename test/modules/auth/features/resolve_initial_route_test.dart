@@ -1,8 +1,8 @@
-﻿import 'package:kortex/kortex.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
-import 'package:service_track/modules/auth/features/app_entry/.index.dart';
+import 'package:service_track/modules/auth/features/usecases/.index.dart';
 
 final class _FakeAuthRepo implements IAuthCredentialRepositoryPort {
   _FakeAuthRepo({
@@ -43,8 +43,9 @@ final class _FakeAuthRepo implements IAuthCredentialRepositoryPort {
   Future<IResult<bool, ValidationError>> isBiometricsEnabled() async =>
       const Success(false);
   @override
-  Future<IResult<bool, ValidationError>> setBiometricsEnabled(bool enabled) async =>
-      const Success(true);
+  Future<IResult<bool, ValidationError>> setBiometricsEnabled(
+    bool enabled,
+  ) async => const Success(true);
   @override
   Future<IResult<bool, ValidationError>> isRememberMeEnabled() async =>
       const Success(false);
@@ -60,32 +61,33 @@ final class _FakeAuthRepo implements IAuthCredentialRepositoryPort {
   }) async => const Success(true);
 
   @override
-  Future<IResult<bool, ValidationError>> clearAll() async => const Success(true);
+  Future<IResult<bool, ValidationError>> clearAll() async =>
+      const Success(true);
 }
 
 void main() {
-  group('ResolveInitialRouteUseCase', () {
+  group('ResolveInitialRouteQuery', () {
     test('sem credenciais -> onboarding', () async {
-      final useCase = ResolveInitialRouteUseCase(repo: _FakeAuthRepo());
+      final useCase = ResolveInitialRouteQuery(repo: _FakeAuthRepo());
       expect(await useCase.execute(), AppEntryRoute.onboarding);
     });
 
     test('com credenciais -> lock (fail-closed)', () async {
-      final useCase = ResolveInitialRouteUseCase(
+      final useCase = ResolveInitialRouteQuery(
         repo: _FakeAuthRepo(hasCreds: true),
       );
       expect(await useCase.execute(), AppEntryRoute.lock);
     });
 
     test('com credenciais e sessão lembrada válida -> home', () async {
-      final useCase = ResolveInitialRouteUseCase(
+      final useCase = ResolveInitialRouteQuery(
         repo: _FakeAuthRepo(hasCreds: true, rememberValid: true),
       );
       expect(await useCase.execute(), AppEntryRoute.home);
     });
 
     test('erro ao ler credenciais -> lock (A5 fail-closed)', () async {
-      final useCase = ResolveInitialRouteUseCase(
+      final useCase = ResolveInitialRouteQuery(
         repo: _FakeAuthRepo(failHasCreds: true),
       );
       expect(await useCase.execute(), AppEntryRoute.lock);

@@ -5,9 +5,9 @@ import 'package:service_track/modules/auth/domain/ports/auth_credential_reposito
 import 'package:service_track/modules/auth/domain/ports/biometric_auth_port.dart';
 import 'package:service_track/modules/auth/domain/value_objects/auth_credentials.dart';
 import 'package:service_track/modules/auth/domain/value_objects/biometric_auth_result.dart';
-import 'package:service_track/modules/auth/features/biometric_unlock/biometric_unlock_use_case.dart';
-import 'package:service_track/modules/auth/features/lock/lock_controller.dart';
-import 'package:service_track/modules/auth/features/lock/lock_page.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/lock_controller.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/lock_page.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/lock_usecases.dart';
 
 final class _NoBio implements IBiometricAuthPort {
   @override
@@ -71,8 +71,9 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
   Future<IResult<bool, ValidationError>> isBiometricsEnabled() async =>
       const Success(false);
   @override
-  Future<IResult<bool, ValidationError>> setBiometricsEnabled(bool enabled) async =>
-      const Success(true);
+  Future<IResult<bool, ValidationError>> setBiometricsEnabled(
+    bool enabled,
+  ) async => const Success(true);
   @override
   Future<IResult<bool, ValidationError>> isRememberMeEnabled() async =>
       const Success(false);
@@ -84,6 +85,7 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
     markUnlockedCalls++;
     return const Success(true);
   }
+
   @override
   Future<IResult<bool, ValidationError>> hasValidRememberedSession() async =>
       const Success(false);
@@ -93,7 +95,8 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
   }) async => const Success(true);
 
   @override
-  Future<IResult<bool, ValidationError>> clearAll() async => const Success(true);
+  Future<IResult<bool, ValidationError>> clearAll() async =>
+      const Success(true);
 }
 
 Widget _build(_FakeRepo repo, {void Function()? onUnlocked}) {
@@ -102,8 +105,7 @@ Widget _build(_FakeRepo repo, {void Function()? onUnlocked}) {
       providers: [
         KortexProvider<LockController>(
           create: (_) => LockController(
-            biometricUnlock: BiometricUnlockUseCase(biometricAuth: _NoBio()),
-            repository: repo,
+            useCases: LockUseCases(repository: repo, biometricAuth: _NoBio()),
             onUnlocked: onUnlocked,
           ),
           dispose: (c) => c.dispose(),
@@ -135,7 +137,9 @@ void main() {
       expect(repo.markUnlockedCalls, 1);
     });
 
-    testWidgets('PIN incorreto -> ERR_PIN_INCORRETO_TENTATIVAS_RESTANTES', (tester) async {
+    testWidgets('PIN incorreto -> ERR_PIN_INCORRETO_TENTATIVAS_RESTANTES', (
+      tester,
+    ) async {
       var unlocked = false;
       final repo = _FakeRepo();
       await tester.pumpWidget(_build(repo, onUnlocked: () => unlocked = true));
@@ -145,7 +149,9 @@ void main() {
       expect(find.text('PIN incorreto. Verifique os dígitos.'), findsOneWidget);
     });
 
-    testWidgets('3x erro -> BLOQUEIO_TEMPORARIO_OU_PEDIR_SENHA', (tester) async {
+    testWidgets('3x erro -> BLOQUEIO_TEMPORARIO_OU_PEDIR_SENHA', (
+      tester,
+    ) async {
       var unlocked = false;
       final repo = _FakeRepo();
       await tester.pumpWidget(_build(repo, onUnlocked: () => unlocked = true));

@@ -1,4 +1,4 @@
-﻿// Controller de recuperação de PIN (UC-01.04).
+// Controller de recuperação de PIN (UC-01.04).
 //
 // SRP: orquestrar fluxo de recuperação (senha mestre ou credencial do SO)
 // e recadastro de novo PIN. Não renderiza, não persiste diretamente.
@@ -7,11 +7,10 @@
 
 import 'package:kortex/kortex.dart';
 
-import '../../domain/ports/auth_credential_repository_port.dart';
-import '../../domain/ports/auth_failure_codes.dart';
-import '../../domain/value_objects/auth_credentials.dart';
-import '../../domain/value_objects/biometric_auth_result.dart';
-import '../../features/recovery/pin_recovery_use_case.dart';
+import '../../../domain/ports/auth_failure_codes.dart';
+import '../../../domain/value_objects/auth_credentials.dart';
+import '../../../domain/value_objects/biometric_auth_result.dart';
+import 'pin_recovery_usecases.dart';
 
 /// Etapas do fluxo de recuperação.
 enum PinRecoveryStep {
@@ -32,23 +31,20 @@ enum PinRecoveryStep {
 final class PinRecoveryController extends IKortexController {
   /// Cria o controller.
   PinRecoveryController({
-    required this.useCase,
-    required this.repository,
+    required this.useCases,
     this.onRecovered,
   });
 
   /// Caso de uso de recuperação.
-  final PinRecoveryUseCase useCase;
-
-  /// Repositório para markUnlocked.
-  final IAuthCredentialRepositoryPort repository;
+  final PinRecoveryUseCases useCases;
 
   /// Callback após recuperação bem-sucedida.
   final void Function()? onRecovered;
 
   /// Etapa atual.
-  final KortexSignal<PinRecoveryStep> step =
-      KortexSignal<PinRecoveryStep>(PinRecoveryStep.chooseMethod);
+  final KortexSignal<PinRecoveryStep> step = KortexSignal<PinRecoveryStep>(
+    PinRecoveryStep.chooseMethod,
+  );
 
   /// Senha mestre digitada.
   final KortexSignal<String> masterPassword = KortexSignal<String>('');
@@ -84,7 +80,7 @@ final class PinRecoveryController extends IKortexController {
     newPin.value = '';
     _authenticatedByPassword = false;
     _pendingDeviceCredential = false;
-    final auth = await useCase.biometricAuth.authenticateDeviceCredential();
+    final auth = await useCases.authenticateDeviceCredential();
     loading.value = false;
     if (auth != BiometricAuthResult.success) {
       pinError.value = 'Autenticação do dispositivo não confirmada.';
@@ -99,7 +95,7 @@ final class PinRecoveryController extends IKortexController {
     if (loading.value) return;
     loading.value = true;
     passwordError.value = null;
-    final verified = await repository.verifyPassword(masterPassword.value);
+    final verified = await useCases.verifyPassword(masterPassword.value);
     loading.value = false;
     switch (verified) {
       case Success<bool, ValidationError>():
@@ -147,19 +143,19 @@ final class PinRecoveryController extends IKortexController {
         pinError.value = null;
         final PinRecoveryResult result;
         if (_authenticatedByPassword) {
-          result = await useCase.recoverWithPassword(
+          result = await useCases.recoverWithPassword(
             passwordAttempt: masterPassword.value,
             newPin: value,
           );
         } else {
-          result = await repository.resetPin(newPin: value);
+          result = await useCases.recoverWithDeviceCredential(newPin: value);
         }
         loading.value = false;
         switch (result) {
           case Success<bool, ValidationError>():
             _authenticatedByPassword = false;
             _pendingDeviceCredential = false;
-            await repository.markUnlocked();
+            await useCases.markUnlocked();
             step.value = PinRecoveryStep.done;
             onRecovered?.call();
           case Failure<bool, ValidationError>(:final value):

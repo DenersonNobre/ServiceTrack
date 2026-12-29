@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:service_track/modules/auth/features/lock/widgets/pin_keypad.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/widgets/pin_keypad.dart';
 
 void main() {
   testWidgets('PinKeypad exibe dígitos e botões >=48dp', (tester) async {

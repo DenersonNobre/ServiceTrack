@@ -8,8 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import '../../../../../app/theme/app_colors.dart';
+import '../../../../../core/ui/app_touch_target.dart';
 import '../lock/widgets/pin_keypad.dart';
 import 'pin_recovery_controller.dart';
 
@@ -41,8 +41,12 @@ final class PinRecoveryPage extends IKortexPage<PinRecoveryController> {
                   controller.passwordError.value;
                   controller.newPin.value;
                   return switch (controller.step.value) {
-                    PinRecoveryStep.chooseMethod => _ChooseMethod(controller: controller),
-                    PinRecoveryStep.masterPassword => _MasterPassword(controller: controller),
+                    PinRecoveryStep.chooseMethod => _ChooseMethod(
+                      controller: controller,
+                    ),
+                    PinRecoveryStep.masterPassword => _MasterPassword(
+                      controller: controller,
+                    ),
                     PinRecoveryStep.newPin => _NewPin(controller: controller),
                     PinRecoveryStep.done => const _Done(),
                   };
@@ -68,12 +72,14 @@ class _ChooseMethod extends StatelessWidget {
         Text(
           'Esqueceu seu PIN?',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                color: AppColors.gray900,
-                fontWeight: FontWeight.w700,
-              ),
+            color: AppColors.gray900,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 8),
-        const Text('Escolha como confirmar sua identidade para criar um novo PIN.'),
+        const Text(
+          'Escolha como confirmar sua identidade para criar um novo PIN.',
+        ),
         const SizedBox(height: 24),
         SizedBox(
           height: 52,
@@ -84,7 +90,9 @@ class _ChooseMethod extends StatelessWidget {
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
             ),
-            onPressed: controller.loading.value ? null : controller.chooseMasterPassword,
+            onPressed: controller.loading.value
+                ? null
+                : controller.chooseMasterPassword,
             child: const Text('Usar senha mestre'),
           ),
         ),
@@ -93,14 +101,21 @@ class _ChooseMethod extends StatelessWidget {
           height: 52,
           child: OutlinedButton(
             key: const Key('recover-device-credential'),
-            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-            onPressed: controller.loading.value ? null : controller.chooseDeviceCredential,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+            ),
+            onPressed: controller.loading.value
+                ? null
+                : controller.chooseDeviceCredential,
             child: const Text('Usar biometria/padrão do sistema'),
           ),
         ),
         if (controller.pinError.value != null) ...[
           const SizedBox(height: 12),
-          Text(controller.pinError.value!, style: const TextStyle(color: AppColors.error)),
+          Text(
+            controller.pinError.value!,
+            style: const TextStyle(color: AppColors.error),
+          ),
         ],
       ],
     );
@@ -140,9 +155,18 @@ class _MasterPassword extends StatelessWidget {
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
             ),
-            onPressed: controller.loading.value ? null : controller.submitMasterPassword,
+            onPressed: controller.loading.value
+                ? null
+                : controller.submitMasterPassword,
             child: controller.loading.value
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
                 : const Text('Continuar'),
           ),
         ),
@@ -168,9 +192,9 @@ class _NewPin extends StatelessWidget {
         Text(
           'Cadastre um novo PIN',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                color: AppColors.gray900,
-                fontWeight: FontWeight.w700,
-              ),
+            color: AppColors.gray900,
+            fontWeight: FontWeight.w700,
+          ),
         ),
         const SizedBox(height: 8),
         const Text('Digite o novo PIN numérico (4 a 6 dígitos).'),
@@ -178,11 +202,19 @@ class _NewPin extends StatelessWidget {
         _PinDots(length: controller.newPin.value.length),
         if (controller.pinError.value != null) ...[
           const SizedBox(height: 8),
-          Text(controller.pinError.value!, style: const TextStyle(color: AppColors.error)),
+          Text(
+            controller.pinError.value!,
+            style: const TextStyle(color: AppColors.error),
+          ),
         ],
         const SizedBox(height: 16),
         if (controller.loading.value)
-          const Center(child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator(color: AppColors.primaryAction)))
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: CircularProgressIndicator(color: AppColors.primaryAction),
+            ),
+          )
         else
           PinKeypad(
             onDigit: controller.appendDigit,

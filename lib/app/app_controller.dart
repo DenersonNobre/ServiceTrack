@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../modules/auth/features/app_entry/resolve_initial_route_use_case.dart';
+import '../modules/auth/features/usecases/resolve_initial_route_query.dart';
 import 'app_services.dart';
 import 'routes/app_router.dart';
 import 'routes/app_routes.dart';
@@ -83,7 +83,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
 
   /// Resolve a rota inicial com base nas credenciais e sessão lembrada.
   Future<String> resolveInitialRoute() async {
-    final route = await ResolveInitialRouteUseCase(
+    final route = await ResolveInitialRouteQuery(
       repo: services.credentialStore,
     ).execute();
 

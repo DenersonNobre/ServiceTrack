@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
-import 'package:service_track/modules/auth/features/biometric_unlock/.index.dart';
+import 'package:service_track/modules/auth/features/usecases/.index.dart';
 
 final class _FakeBiometricAuthPort implements IBiometricAuthPort {
   _FakeBiometricAuthPort(this._result);
@@ -23,10 +23,10 @@ final class _FakeBiometricAuthPort implements IBiometricAuthPort {
 }
 
 void main() {
-  group('UC-01.02 BiometricUnlockUseCase', () {
+  group('UC-01.02 BiometricUnlockCommand', () {
     test('SUCESSO -> ENTRADA_DIRETA_HOME', () async {
       final port = _FakeBiometricAuthPort(BiometricAuthResult.success);
-      final useCase = BiometricUnlockUseCase(biometricAuth: port);
+      final useCase = BiometricUnlockCommand(biometricAuth: port);
 
       final decision = await useCase.execute(biometricsEnabled: true);
 
@@ -36,7 +36,7 @@ void main() {
 
     test('FALHA_LEITURA -> SOLICITAR_PIN_MANUAL', () async {
       final port = _FakeBiometricAuthPort(BiometricAuthResult.failure);
-      final useCase = BiometricUnlockUseCase(biometricAuth: port);
+      final useCase = BiometricUnlockCommand(biometricAuth: port);
 
       final decision = await useCase.execute(biometricsEnabled: true);
 
@@ -45,7 +45,7 @@ void main() {
 
     test('CANCELADO_PELO_USUARIO -> PERMANECER_TELA_PIN', () async {
       final port = _FakeBiometricAuthPort(BiometricAuthResult.canceled);
-      final useCase = BiometricUnlockUseCase(biometricAuth: port);
+      final useCase = BiometricUnlockCommand(biometricAuth: port);
 
       final decision = await useCase.execute(biometricsEnabled: true);
 
@@ -54,7 +54,7 @@ void main() {
 
     test('biometria desabilitada -> SOLICITAR_PIN_MANUAL', () async {
       final port = _FakeBiometricAuthPort(BiometricAuthResult.success);
-      final useCase = BiometricUnlockUseCase(biometricAuth: port);
+      final useCase = BiometricUnlockCommand(biometricAuth: port);
 
       final decision = await useCase.execute(biometricsEnabled: false);
 
@@ -62,13 +62,16 @@ void main() {
       expect(port.calls, 0);
     });
 
-    test('indisponivel/lockout -> SOLICITAR_PIN_MANUAL (fail-closed)', () async {
-      final port = _FakeBiometricAuthPort(BiometricAuthResult.unavailable);
-      final useCase = BiometricUnlockUseCase(biometricAuth: port);
+    test(
+      'indisponivel/lockout -> SOLICITAR_PIN_MANUAL (fail-closed)',
+      () async {
+        final port = _FakeBiometricAuthPort(BiometricAuthResult.unavailable);
+        final useCase = BiometricUnlockCommand(biometricAuth: port);
 
-      final decision = await useCase.execute(biometricsEnabled: true);
+        final decision = await useCase.execute(biometricsEnabled: true);
 
-      expect(decision, UnlockDecision.requirePin);
-    });
+        expect(decision, UnlockDecision.requirePin);
+      },
+    );
   });
 }

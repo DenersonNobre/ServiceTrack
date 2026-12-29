@@ -9,7 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import '../../../../../app/theme/app_colors.dart';
 import 'onboarding_controller.dart';
 
 /// Página de onboarding com cadastro de credenciais locais.

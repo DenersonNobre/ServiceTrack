@@ -22,9 +22,9 @@ enum AppEntryRoute {
 }
 
 /// Decide a rota inicial de forma fail-closed.
-final class ResolveInitialRouteUseCase {
+final class ResolveInitialRouteQuery {
   /// Cria o caso de uso com o repositório de credenciais.
-  const ResolveInitialRouteUseCase({required this.repo});
+  const ResolveInitialRouteQuery({required this.repo});
 
   /// Repositório de credenciais/sessão.
   final IAuthCredentialRepositoryPort repo;

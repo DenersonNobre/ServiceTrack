@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
 import 'package:service_track/modules/auth/features/auth_routes.dart';
-import 'package:service_track/modules/auth/features/lock/lock_page.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/lock_page.dart';
 
 final class _FakeBio implements IBiometricAuthPort {
   @override
@@ -87,35 +87,38 @@ void main() {
     );
   });
 
-  testWidgets('OPS-AUTH-ROUTES - onboarding monta KortexScope e renderiza tela',
-      (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Builder(
-          builder: (context) => Scaffold(
-            body: ElevatedButton(
-              onPressed: () {
-                unawaited(
-                  Navigator.of(context).push(
-                    routes.onboarding(onCompleted: () {}),
-                  ),
-                );
-              },
-              child: const Text('abrir-onboarding'),
+  testWidgets(
+    'OPS-AUTH-ROUTES - onboarding monta KortexScope e renderiza tela',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: ElevatedButton(
+                onPressed: () {
+                  unawaited(
+                    Navigator.of(context).push(
+                      routes.onboarding(onCompleted: () {}),
+                    ),
+                  );
+                },
+                child: const Text('abrir-onboarding'),
+              ),
             ),
           ),
         ),
-      ),
-    );
+      );
 
-    await tester.tap(find.text('abrir-onboarding'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('abrir-onboarding'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Crie seu acesso'), findsOneWidget);
-  });
+      expect(find.text('Crie seu acesso'), findsOneWidget);
+    },
+  );
 
-  testWidgets('OPS-AUTH-ROUTES - lock monta KortexScope e renderiza tela',
-      (tester) async {
+  testWidgets('OPS-AUTH-ROUTES - lock monta KortexScope e renderiza tela', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
@@ -141,8 +144,9 @@ void main() {
     expect(find.byType(LockPage), findsOneWidget);
   });
 
-  testWidgets('OPS-AUTH-ROUTES - recovery monta KortexScope e renderiza tela',
-      (tester) async {
+  testWidgets('OPS-AUTH-ROUTES - recovery monta KortexScope e renderiza tela', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(

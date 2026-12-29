@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
-import 'package:service_track/modules/auth/features/biometric_unlock/.index.dart';
-import 'package:service_track/modules/auth/features/lock/.index.dart';
+import 'package:service_track/modules/auth/features/presentation/lock/.index.dart';
 
 final class _FakeBio implements IBiometricAuthPort {
   _FakeBio(this.result, {this.supported = true});
@@ -36,13 +35,13 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
   @override
   Future<IResult<bool, ValidationError>> verifyPin(String attempt) async =>
       pinOk
-          ? const Success(true)
-          : const Failure(
-              ValidationError(
-                code: 'ERR_PIN_INCORRETO_TENTATIVAS_RESTANTES',
-                message: 'PIN incorreto.',
-              ),
-            );
+      ? const Success(true)
+      : const Failure(
+          ValidationError(
+            code: 'ERR_PIN_INCORRETO_TENTATIVAS_RESTANTES',
+            message: 'PIN incorreto.',
+          ),
+        );
   @override
   Future<IResult<bool, ValidationError>> verifyPassword(String attempt) async =>
       const Success(true);
@@ -50,10 +49,13 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
   Future<IResult<bool, ValidationError>> isBiometricsEnabled() async =>
       Success(biometricsEnabled);
   @override
-  Future<IResult<bool, ValidationError>> setBiometricsEnabled(bool enabled) async {
+  Future<IResult<bool, ValidationError>> setBiometricsEnabled(
+    bool enabled,
+  ) async {
     biometricsEnabled = enabled;
     return const Success(true);
   }
+
   @override
   Future<IResult<bool, ValidationError>> isRememberMeEnabled() async =>
       const Success(false);
@@ -65,6 +67,7 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
     markUnlockedCalls++;
     return const Success(true);
   }
+
   @override
   Future<IResult<bool, ValidationError>> hasValidRememberedSession() async =>
       const Success(false);
@@ -74,7 +77,8 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
   }) async => const Success(true);
 
   @override
-  Future<IResult<bool, ValidationError>> clearAll() async => const Success(true);
+  Future<IResult<bool, ValidationError>> clearAll() async =>
+      const Success(true);
 }
 
 Widget _build(_FakeBio bio, _FakeRepo repo, {void Function()? onUnlocked}) {
@@ -83,8 +87,7 @@ Widget _build(_FakeBio bio, _FakeRepo repo, {void Function()? onUnlocked}) {
       providers: [
         KortexProvider<LockController>(
           create: (_) => LockController(
-            biometricUnlock: BiometricUnlockUseCase(biometricAuth: bio),
-            repository: repo,
+            useCases: LockUseCases(repository: repo, biometricAuth: bio),
             onUnlocked: onUnlocked,
           ),
           dispose: (c) => c.dispose(),
@@ -99,8 +102,11 @@ void main() {
   testWidgets('SUCESSO biometria -> onUnlocked chamado', (tester) async {
     var unlocked = false;
     await tester.pumpWidget(
-      _build(_FakeBio(BiometricAuthResult.success), _FakeRepo(),
-          onUnlocked: () => unlocked = true),
+      _build(
+        _FakeBio(BiometricAuthResult.success),
+        _FakeRepo(),
+        onUnlocked: () => unlocked = true,
+      ),
     );
     await tester.pumpAndSettle();
     expect(unlocked, isTrue);
@@ -109,32 +115,43 @@ void main() {
   testWidgets('FALHA_LEITURA -> mostra PIN manual', (tester) async {
     var unlocked = false;
     await tester.pumpWidget(
-      _build(_FakeBio(BiometricAuthResult.failure), _FakeRepo(),
-          onUnlocked: () => unlocked = true),
+      _build(
+        _FakeBio(BiometricAuthResult.failure),
+        _FakeRepo(),
+        onUnlocked: () => unlocked = true,
+      ),
     );
     await tester.pumpAndSettle();
     expect(unlocked, isFalse);
     expect(find.text('Digite seu PIN'), findsOneWidget);
   });
 
-  testWidgets('CANCELADO -> permanece na tela de PIN e mostra Ativar biometria', (tester) async {
-    var unlocked = false;
-    final repo = _FakeRepo()..biometricsEnabled = false;
-    await tester.pumpWidget(
-      _build(_FakeBio(BiometricAuthResult.canceled, supported: true), repo,
-          onUnlocked: () => unlocked = true),
-    );
-    await tester.pumpAndSettle();
-    expect(unlocked, isFalse);
-    expect(find.text('Digite seu PIN'), findsOneWidget);
-    expect(find.byKey(const Key('lock-toggle-biometrics')), findsOneWidget);
-    expect(find.byKey(const Key('lock-toggle-remember-me')), findsNothing);
-    await tester.tap(find.byKey(const Key('lock-toggle-biometrics')));
-    await tester.pumpAndSettle();
-    expect(repo.biometricsEnabled, isTrue);
-  });
+  testWidgets(
+    'CANCELADO -> permanece na tela de PIN e mostra Ativar biometria',
+    (tester) async {
+      var unlocked = false;
+      final repo = _FakeRepo()..biometricsEnabled = false;
+      await tester.pumpWidget(
+        _build(
+          _FakeBio(BiometricAuthResult.canceled, supported: true),
+          repo,
+          onUnlocked: () => unlocked = true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(unlocked, isFalse);
+      expect(find.text('Digite seu PIN'), findsOneWidget);
+      expect(find.byKey(const Key('lock-toggle-biometrics')), findsOneWidget);
+      expect(find.byKey(const Key('lock-toggle-remember-me')), findsNothing);
+      await tester.tap(find.byKey(const Key('lock-toggle-biometrics')));
+      await tester.pumpAndSettle();
+      expect(repo.biometricsEnabled, isTrue);
+    },
+  );
 
-  testWidgets('Sem hardware biometrico -> mostra Lembrar de mim', (tester) async {
+  testWidgets('Sem hardware biometrico -> mostra Lembrar de mim', (
+    tester,
+  ) async {
     final repo = _FakeRepo()..biometricsEnabled = false;
     await tester.pumpWidget(
       _build(_FakeBio(BiometricAuthResult.unavailable, supported: false), repo),

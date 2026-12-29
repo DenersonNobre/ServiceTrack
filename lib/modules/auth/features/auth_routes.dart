@@ -12,14 +12,15 @@ import '../../../app/app_services.dart';
 import '../../../core/ui/app_scoped_route.dart';
 import '../domain/ports/auth_credential_repository_port.dart';
 import '../domain/ports/biometric_auth_port.dart';
-import '../features/biometric_unlock/biometric_unlock_use_case.dart';
-import '../features/recovery/pin_recovery_use_case.dart';
-import 'lock/lock_controller.dart';
-import 'lock/lock_page.dart';
-import 'onboarding/onboarding_controller.dart';
-import 'onboarding/onboarding_page.dart';
-import 'recovery/pin_recovery_controller.dart';
-import 'recovery/pin_recovery_page.dart';
+import 'presentation/lock/lock_controller.dart';
+import 'presentation/lock/lock_page.dart';
+import 'presentation/lock/lock_usecases.dart';
+import 'presentation/onboarding/onboarding_controller.dart';
+import 'presentation/onboarding/onboarding_page.dart';
+import 'presentation/onboarding/onboarding_usecases.dart';
+import 'presentation/recovery/pin_recovery_controller.dart';
+import 'presentation/recovery/pin_recovery_page.dart';
+import 'presentation/recovery/pin_recovery_usecases.dart';
 
 /// Bindings de navegação do bounded context de autenticação local.
 final class AuthRoutes {
@@ -100,11 +101,10 @@ final class AuthRoutes {
   Route<void> recovery({required VoidCallback onRecovered}) {
     return appScopedRoute<PinRecoveryController, void>(
       create: (_) => PinRecoveryController(
-        useCase: PinRecoveryUseCase(
+        useCases: PinRecoveryUseCases(
           repository: credentialRepository,
           biometricAuth: biometricAuth,
         ),
-        repository: credentialRepository,
         onRecovered: onRecovered,
       ),
       builder: (_, _) => const PinRecoveryPage(),
@@ -115,7 +115,7 @@ final class AuthRoutes {
     required VoidCallback onCompleted,
   }) {
     return OnboardingController(
-      repository: credentialRepository,
+      useCases: OnboardingUseCases(credentialRepository),
       onCompleted: () {
         unawaited(credentialRepository.markUnlocked());
         onCompleted();
@@ -128,8 +128,10 @@ final class AuthRoutes {
     required VoidCallback onForgotPin,
   }) {
     return LockController(
-      biometricUnlock: BiometricUnlockUseCase(biometricAuth: biometricAuth),
-      repository: credentialRepository,
+      useCases: LockUseCases(
+        repository: credentialRepository,
+        biometricAuth: biometricAuth,
+      ),
       onUnlocked: onUnlocked,
       onForgotPin: onForgotPin,
     );

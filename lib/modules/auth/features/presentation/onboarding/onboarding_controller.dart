@@ -1,4 +1,4 @@
-﻿// Controller da tela de Onboarding (UC-01.01, TASK-03).
+// Controller da tela de Onboarding (UC-01.01, TASK-03).
 //
 // SRP: orquestra estado do formulário de onboarding, valida com os VOs
 // e delega persistência à porta de credenciais. Não conhece widgets,
@@ -8,16 +8,16 @@
 
 import 'package:kortex/kortex.dart';
 
-import '../../domain/ports/.index.dart';
-import '../../domain/value_objects/.index.dart';
+import '../../../domain/value_objects/.index.dart';
+import 'onboarding_usecases.dart';
 
 /// Estado e ações do formulário de onboarding inicial.
 final class OnboardingController extends IKortexController {
-  /// Cria o controller com a [repository] de credenciais.
-  OnboardingController({required this.repository, this.onCompleted});
+  /// Cria o controller com a fachada de casos de uso.
+  OnboardingController({required this.useCases, this.onCompleted});
 
   /// Porta de persistência segura.
-  final IAuthCredentialRepositoryPort repository;
+  final OnboardingUseCases useCases;
 
   /// Callback opcional após cadastro concluído.
   final void Function()? onCompleted;
@@ -57,7 +57,8 @@ final class OnboardingController extends IKortexController {
     passwordError.value = _messageOf(passwordResult.getOrNullFailure());
     pinError.value = _messageOf(pinResult.getOrNullFailure());
 
-    final hasError = nameResult.isFailure ||
+    final hasError =
+        nameResult.isFailure ||
         emailResult.isFailure ||
         passwordResult.isFailure ||
         pinResult.isFailure;
@@ -67,7 +68,7 @@ final class OnboardingController extends IKortexController {
 
     isSubmitting.value = true;
     try {
-      final result = await repository.saveCredentials(
+      final result = await useCases.saveCredentials(
         password: passwordResult.getOrThrow(),
         pin: pinResult.getOrThrow(),
       );
