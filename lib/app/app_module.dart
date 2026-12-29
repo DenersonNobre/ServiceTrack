@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../modules/auth/ui/auth_routes.dart';
+import '../modules/auth/auth_context.dart';
 import '../modules/checklists/ui/checklists_routes.dart';
 import '../modules/customers/ui/customers_routes.dart';
 import '../modules/home/ui/home_routes.dart';
@@ -40,9 +40,10 @@ class AppModule implements IKortexAppModule {
     }
 
     final db = _services.database;
+    authContext = AuthContext.fromServices(_services);
     appRouter = AppRouter(
       router: this.router,
-      authRoutes: AuthRoutes.fromServices(_services),
+      authContext: authContext,
       homeRoutes: db == null
           ? null
           : HomeRoutes.fromDatabase(
@@ -79,6 +80,7 @@ class AppModule implements IKortexAppModule {
   final GlobalKey<NavigatorState>? navigatorKey;
   final AppServices _services;
   final AppController? controller;
+  late final AuthContext authContext;
 
   /// Router instance shared with the application controller and pages.
   final KortexRouter router;
@@ -108,7 +110,7 @@ class AppModule implements IKortexAppModule {
   ];
 
   @override
-  List<IKortexModule> get modules => const [];
+  List<IKortexModule> get modules => [authContext];
 
   @override
   KortexProvider<T> bind<T extends Object>(

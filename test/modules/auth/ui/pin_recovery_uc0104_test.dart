@@ -1,4 +1,4 @@
-﻿import 'package:kortex/kortex.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
@@ -6,8 +6,8 @@ import 'package:service_track/modules/auth/domain/ports/biometric_auth_port.dart
 import 'package:service_track/modules/auth/domain/value_objects/auth_credentials.dart';
 import 'package:service_track/modules/auth/domain/value_objects/biometric_auth_result.dart';
 import 'package:service_track/modules/auth/features/recovery/pin_recovery_use_case.dart';
-import 'package:service_track/modules/auth/ui/recovery/pin_recovery_controller.dart';
-import 'package:service_track/modules/auth/ui/recovery/pin_recovery_page.dart';
+import 'package:service_track/modules/auth/features/recovery/pin_recovery_controller.dart';
+import 'package:service_track/modules/auth/features/recovery/pin_recovery_page.dart';
 
 final class _FakeBio implements IBiometricAuthPort {
   BiometricAuthResult deviceResult = BiometricAuthResult.success;

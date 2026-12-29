@@ -1,4 +1,4 @@
-﻿// Testes de widget para AuthRoutes (ADR-002 / UC-06.05 T1).
+// Testes de widget para AuthRoutes (ADR-002 / UC-06.05 T1).
 
 import 'dart:async';
 
@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
-import 'package:service_track/modules/auth/ui/auth_routes.dart';
-import 'package:service_track/modules/auth/ui/lock/lock_page.dart';
+import 'package:service_track/modules/auth/features/auth_routes.dart';
+import 'package:service_track/modules/auth/features/lock/lock_page.dart';
 
 final class _FakeBio implements IBiometricAuthPort {
   @override

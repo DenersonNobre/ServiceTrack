@@ -17,6 +17,10 @@ final class AppShell extends IKortexPage<AppController> {
       }
     });
 
-    return const Scaffold(body: Center(child: CircularProgressIndicator(),));
+    return const Scaffold(
+      body: Center(
+        child: CircularProgressIndicator(),
+      ),
+    );
   }
 }

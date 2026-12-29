@@ -1,4 +1,4 @@
-﻿// Testes da tela de Onboarding (UC-01.01, TASK-03).
+// Testes da tela de Onboarding (UC-01.01, TASK-03).
 //
 // SRP: valida renderização, tokens, validação por VO e submissão
 // bem-sucedida da tela de onboarding. Não testa persistência real
@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
-import 'package:service_track/modules/auth/ui/onboarding/.index.dart';
+import 'package:service_track/modules/auth/features/onboarding/.index.dart';
 
 final class _FakeCredentialRepository implements IAuthCredentialRepositoryPort {
   int saveCalls = 0;

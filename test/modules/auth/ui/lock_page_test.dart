@@ -1,10 +1,10 @@
-﻿import 'package:kortex/kortex.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
 import 'package:service_track/modules/auth/features/biometric_unlock/.index.dart';
-import 'package:service_track/modules/auth/ui/lock/.index.dart';
+import 'package:service_track/modules/auth/features/lock/.index.dart';
 
 final class _FakeBio implements IBiometricAuthPort {
   _FakeBio(this.result, {this.supported = true});

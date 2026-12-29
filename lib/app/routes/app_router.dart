@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../modules/auth/ui/auth_routes.dart';
+import '../../modules/auth/auth_context.dart';
+import '../../modules/auth/features/auth_routes.dart';
 import '../../modules/checklists/ui/checklists_routes.dart';
 import '../../modules/customers/ui/customers_routes.dart';
 import '../../modules/home/ui/home_routes.dart';
@@ -17,7 +18,7 @@ import 'app_routes.dart';
 final class AppRouter {
   const AppRouter({
     required this.router,
-    required this.authRoutes,
+    required this.authContext,
     this.homeRoutes,
     this.customersRoutes,
     this.workOrdersRoutes,
@@ -29,7 +30,8 @@ final class AppRouter {
   });
 
   final KortexRouter router;
-  final AuthRoutes authRoutes;
+  final AuthContext authContext;
+  AuthRoutes get authRoutes => authContext.routes;
   final HomeRoutes? homeRoutes;
   final CustomersRoutes? customersRoutes;
   final WorkOrdersRoutes? workOrdersRoutes;
