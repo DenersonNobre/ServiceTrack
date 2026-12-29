@@ -16,7 +16,8 @@ final class CustomerDetailPage extends IKortexPage<CustomerDetailController> {
   final VoidCallback? onLocations;
 
   @override
-  Widget buildPage(BuildContext context, CustomerDetailController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

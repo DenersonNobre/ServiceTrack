@@ -1,4 +1,4 @@
-// Teste de alcançabilidade do cadastro de modelos (UC-04.09).
+﻿// Teste de alcançabilidade do cadastro de modelos (UC-04.09).
 //
 // SRP: provar que a lista de modelos deixou de ser código morto — a rota é
 // montada pela lista de OS, o cadastro cria um modelo real e esse modelo fica
@@ -7,8 +7,7 @@
 
 import 'dart:async';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/checklists/.index.dart';

@@ -1,12 +1,10 @@
-// Controller de recuperação de PIN (UC-01.04).
+﻿// Controller de recuperação de PIN (UC-01.04).
 //
 // SRP: orquestrar fluxo de recuperação (senha mestre ou credencial do SO)
 // e recadastro de novo PIN. Não renderiza, não persiste diretamente.
 //
 // Pattern: IKortexController + sinais de estado (A4: sem bypass UI).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/auth_credential_repository_port.dart';

@@ -1,8 +1,8 @@
-// Migração SQLite de Ordens de Serviço (UC-03.01, UC-03.03).
+﻿// Migração SQLite de Ordens de Serviço (UC-03.01, UC-03.03).
 //
 // SRP: definir schema/migrações da tabela work_orders.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 /// Migrações da tabela work_orders.
 final class WorkOrderMigration {

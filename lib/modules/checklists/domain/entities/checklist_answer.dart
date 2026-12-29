@@ -1,9 +1,8 @@
-// Entidade de resposta de item de checklist e validação INV-03 / INV-06 (UC-04.02).
+﻿// Entidade de resposta de item de checklist e validação INV-03 / INV-06 (UC-04.02).
 //
 // SRP: validar resposta tri-estado de checklist e completude obrigatória da OS.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/checklist_failure_codes.dart';
 import 'checklist_template.dart';

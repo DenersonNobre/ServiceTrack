@@ -1,12 +1,10 @@
-// Value Objects e entidade de Local de Atendimento (UC-02.02).
+﻿// Value Objects e entidade de Local de Atendimento (UC-02.02).
 //
 // SRP: validar e normalizar dados de endereço/local. Não persiste, não formata UI.
 //
 // Pattern: Value Objects + Entity com Result.Fail tipado.
 
-import 'package:kortex_lib/brlib/brlib.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/customer_failure_codes.dart';
 

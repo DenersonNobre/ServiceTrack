@@ -1,14 +1,11 @@
-// Repositório SQLite de Ordens de Serviço (UC-03.01, UC-03.03, UC-03.05).
+﻿// Repositório SQLite de Ordens de Serviço (UC-03.01, UC-03.03, UC-03.05).
 //
 // SRP: persistir e carregar OS em SQLite. Não contém UI.
 
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/models/money.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../core/security/document_at_rest_cipher_port.dart';
 import '../domain/ports/work_order_failure_codes.dart';

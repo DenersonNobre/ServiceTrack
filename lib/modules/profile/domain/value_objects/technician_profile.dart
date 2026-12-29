@@ -5,9 +5,7 @@
 //
 // Pattern: Value Objects com Result.Fail tipado.
 
-import 'package:kortex_lib/brlib/brlib.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/profile_failure_codes.dart';
 
@@ -54,7 +52,7 @@ final class WhatsAppNumber {
   /// Cria WhatsApp validado.
   static IResult<WhatsAppNumber, ValidationError> tryCreate(String raw) {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
-    if (!PhoneBrValidator.hasValidShape(digits)) {
+    if (!PhoneBrValidator.isValid(digits)) {
       return const Failure(
         ValidationError(
           code: ProfileFailureCodes.invalidWhatsapp,
@@ -112,3 +110,4 @@ final class TechnicianProfile {
   @override
   String toString() => 'TechnicianProfile(redacted)';
 }
+

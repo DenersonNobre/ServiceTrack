@@ -18,7 +18,8 @@ final class ServiceLocationListPage extends IKortexPage<ServiceLocationListContr
   final void Function(ServiceLocation location)? onEdit;
 
   @override
-  Widget buildPage(BuildContext context, ServiceLocationListController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

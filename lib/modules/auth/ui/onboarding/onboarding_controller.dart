@@ -1,4 +1,4 @@
-// Controller da tela de Onboarding (UC-01.01, TASK-03).
+﻿// Controller da tela de Onboarding (UC-01.01, TASK-03).
 //
 // SRP: orquestra estado do formulário de onboarding, valida com os VOs
 // e delega persistência à porta de credenciais. Não conhece widgets,
@@ -7,7 +7,6 @@
 // Pattern: Controller kortex com sinais granulares + Result.
 
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 
 import '../../domain/ports/.index.dart';
 import '../../domain/value_objects/.index.dart';

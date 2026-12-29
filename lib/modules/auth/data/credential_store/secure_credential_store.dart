@@ -1,4 +1,4 @@
-// Repositório das credenciais no cofre local (UC-01.01, TASK-02).
+﻿// Repositório das credenciais no cofre local (UC-01.01, TASK-02).
 //
 // SRP: cadastra, verifica (com rate-limit do PIN) e limpa credenciais.
 // NÃO deriva fora de credential_kdf, NÃO loga segredo, NÃO toca em UI.
@@ -14,8 +14,7 @@
 import 'dart:convert';
 import 'dart:isolate';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../domain/ports/.index.dart';

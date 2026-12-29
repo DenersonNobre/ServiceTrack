@@ -34,7 +34,8 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
   final void Function(String workOrderId)? onReport;
 
   @override
-  Widget buildPage(BuildContext context, WorkOrderListController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

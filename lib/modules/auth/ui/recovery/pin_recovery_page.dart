@@ -19,7 +19,8 @@ final class PinRecoveryPage extends IKortexPage<PinRecoveryController> {
   const PinRecoveryPage({super.key});
 
   @override
-  Widget buildPage(BuildContext context, PinRecoveryController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(

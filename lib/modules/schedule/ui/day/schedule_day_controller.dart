@@ -1,11 +1,10 @@
-// Controller Kortex da visão diária da agenda (UC-03.01, UC-05.02).
+﻿// Controller Kortex da visão diária da agenda (UC-03.01, UC-05.02).
 //
 // SRP: gerenciar estado da agenda diária, timeline de horários e filtragem de OS do dia.
 // Não renderiza UI, não persiste, não navega.
 
 import 'package:intl/intl.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
 
 import '../../../settings/domain/entities/settings_snapshot.dart';
 import '../../../settings/features/get_settings.dart';

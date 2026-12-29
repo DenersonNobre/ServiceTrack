@@ -1,11 +1,9 @@
-// Controller do cadastro de modelo de checklist (UC-04.09).
+﻿// Controller do cadastro de modelo de checklist (UC-04.09).
 //
 // SRP: orquestrar o rascunho e a persistência de um template reutilizável.
 // Não renderiza UI e não duplica regra de negócio: título e itens são
 // validados pelas entidades do domínio (ChecklistTemplate/ChecklistItem).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 import 'package:uuid/uuid.dart';
 

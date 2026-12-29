@@ -1,4 +1,4 @@
-// Implementação AES-GCM de cifragem em repouso para PII local (D-01/C-01).
+﻿// Implementação AES-GCM de cifragem em repouso para PII local (D-01/C-01).
 //
 // SRP: cifrar/decifrar campos sensíveis com chave mantida no cofre do SO.
 // A chave nunca é persistida no SQLite; somente o ciphertext versionado é.
@@ -12,7 +12,7 @@ import 'dart:typed_data';
 
 import 'package:encrypt/encrypt.dart' as enc;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 import 'document_at_rest_cipher_port.dart';
 import 'document_at_rest_failure_codes.dart';

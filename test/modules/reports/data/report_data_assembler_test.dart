@@ -1,8 +1,8 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
-import 'package:kortex_lib/core/models/money.dart';
+import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/checklists/domain/entities/checklist_answer.dart';
 import 'package:service_track/modules/checklists/domain/entities/checklist_template.dart';
 import 'package:service_track/modules/customers/domain/value_objects/customer.dart';

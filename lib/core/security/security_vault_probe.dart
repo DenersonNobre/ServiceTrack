@@ -1,4 +1,4 @@
-// Serviço de diagnóstico e verificação de integridade do cofre do SO (UC-08.01 / D-01 / C-01).
+﻿// Serviço de diagnóstico e verificação de integridade do cofre do SO (UC-08.01 / D-01 / C-01).
 //
 // SRP: verificar se o cofre do SO (Android Keystore / iOS Keychain) está funcional
 // realizando ciclo atômico de escrita, leitura e limpeza de chave de probe efêmera.
@@ -7,7 +7,7 @@
 import 'dart:math';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 import 'document_at_rest_failure_codes.dart';
 

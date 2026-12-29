@@ -9,6 +9,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "103.0.0"
+  _flutterfire_internals:
+    dependency: transitive
+    description:
+      name: _flutterfire_internals
+      sha256: ff0a84a2734d9e1089f8aedd5c0af0061b82fb94e95260d943404e0ef2134b11
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.3.59"
+  adaptive_number:
+    dependency: transitive
+    description:
+      name: adaptive_number
+      sha256: "3a567544e9b5c9c803006f51140ad544aedc79604fd4f3f2c1380003f97c1d77"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.0"
   analysis_server_plugin:
     dependency: transitive
     description:
@@ -33,6 +49,38 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.14.12"
+  app_links:
+    dependency: transitive
+    description:
+      name: app_links
+      sha256: "08ba88bf19d9edea33130cb71c8ced2cb982b4e00b82efef4a434d1357bc69c3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.2.2"
+  app_links_linux:
+    dependency: transitive
+    description:
+      name: app_links_linux
+      sha256: "734aa57a2f65d1b35c3643384ccfbe668730157a08479bfa488e10a9da847853"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.5"
+  app_links_platform_interface:
+    dependency: transitive
+    description:
+      name: app_links_platform_interface
+      sha256: "7546f09a6e93f4a2df2fe2bd40a5c6c64310ac461b036d82b43033be7a59f809"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.4"
+  app_links_web:
+    dependency: transitive
+    description:
+      name: app_links_web
+      sha256: "382d32c6f486f15b1d7f5d6a37a70a481a4fc08382eef419d373169921a3e765"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.5"
   archive:
     dependency: transitive
     description:
@@ -113,6 +161,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.3"
+  cloud_firestore:
+    dependency: transitive
+    description:
+      name: cloud_firestore
+      sha256: "2d33da4465bdb81b6685c41b535895065adcb16261beb398f5f3bbc623979e9c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.6.12"
+  cloud_firestore_platform_interface:
+    dependency: transitive
+    description:
+      name: cloud_firestore_platform_interface
+      sha256: "413c4e01895cf9cb3de36fa5c219479e06cd4722876274ace5dfc9f13ab2e39b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.6.12"
+  cloud_firestore_web:
+    dependency: transitive
+    description:
+      name: cloud_firestore_web
+      sha256: c1e30fc4a0fcedb08723fb4b1f12ee4e56d937cbf9deae1bda43cbb6367bb4cf
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.4.12"
   code_assets:
     dependency: transitive
     description:
@@ -153,6 +225,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.8"
+  cupertino_ui:
+    dependency: transitive
+    description:
+      name: cupertino_ui
+      sha256: "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.8"
+  dart_jsonwebtoken:
+    dependency: transitive
+    description:
+      name: dart_jsonwebtoken
+      sha256: b268ff9bb87a16360a397f1accb50e7c781384e1119010b34f6d7c25820c44d8
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.1.1"
   dart_style:
     dependency: transitive
     description:
@@ -161,6 +249,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.14"
+  ed25519_edwards:
+    dependency: transitive
+    description:
+      name: ed25519_edwards
+      sha256: f3c3b109a0e470ee35f6346a155cab290578660852237fce10df6bbd92758534
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.2"
   encrypt:
     dependency: "direct main"
     description:
@@ -225,6 +321,54 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.9.3+6"
+  firebase_auth:
+    dependency: transitive
+    description:
+      name: firebase_auth
+      sha256: "0fed2133bee1369ee1118c1fef27b2ce0d84c54b7819a2b17dada5cfec3b03ff"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.7.0"
+  firebase_auth_platform_interface:
+    dependency: transitive
+    description:
+      name: firebase_auth_platform_interface
+      sha256: "871c9df4ec9a754d1a793f7eb42fa3b94249d464cfb19152ba93e14a5966b386"
+      url: "https://pub.dev"
+    source: hosted
+    version: "7.7.3"
+  firebase_auth_web:
+    dependency: transitive
+    description:
+      name: firebase_auth_web
+      sha256: d9ada769c43261fd1b18decf113186e915c921a811bd5014f5ea08f4cf4bc57e
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.15.3"
+  firebase_core:
+    dependency: transitive
+    description:
+      name: firebase_core
+      sha256: "7be63a3f841fc9663342f7f3a011a42aef6a61066943c90b1c434d79d5c995c5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.15.2"
+  firebase_core_platform_interface:
+    dependency: transitive
+    description:
+      name: firebase_core_platform_interface
+      sha256: "0ecda14c1bfc9ed8cac303dd0f8d04a320811b479362a9a4efb14fd331a473ce"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.0.3"
+  firebase_core_web:
+    dependency: transitive
+    description:
+      name: firebase_core_web
+      sha256: "0ed0dc292e8f9ac50992e2394e9d336a0275b6ae400d64163fdf0a8a8b556c37"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.24.1"
   fixnum:
     dependency: transitive
     description:
@@ -267,6 +411,11 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.0.0"
+  flutter_localizations:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   flutter_plugin_android_lifecycle:
     dependency: transitive
     description:
@@ -346,6 +495,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  functions_client:
+    dependency: transitive
+    description:
+      name: functions_client
+      sha256: c1f35999ca87c3e88be50543bcc8004a1c1f1838a357f2051d4a641ecea1ecdb
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.7.2"
   geolocator:
     dependency: "direct main"
     description:
@@ -402,6 +559,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  go_router:
+    dependency: transitive
+    description:
+      name: go_router
+      sha256: e6a22be350fee0b36b17cbb9f786fec804d314b9187149353877a575ef25ef2c
+      url: "https://pub.dev"
+    source: hosted
+    version: "18.2.1"
+  gotrue:
+    dependency: transitive
+    description:
+      name: gotrue
+      sha256: "259cba0243c5db8f24d4e32baab919cc3a47ce373fd90e8ca318e174339ee0f5"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.27.4"
   hooks:
     dependency: transitive
     description:
@@ -507,10 +680,10 @@ packages:
     dependency: "direct main"
     description:
       name: intl
-      sha256: d6f56758b7d3014a48af9701c085700aac781a92a87a62b1333b46d8879661cf
+      sha256: "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
       url: "https://pub.dev"
     source: hosted
-    version: "0.19.0"
+    version: "0.20.3"
   jni:
     dependency: transitive
     description:
@@ -543,19 +716,59 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.6.7"
+  json_annotation:
+    dependency: transitive
+    description:
+      name: json_annotation
+      sha256: "2a743920d81b7910627f68ee2c9ac1fc0bfee32b9fc3403587d7c6791ca12f80"
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.12.0"
   kortex:
     dependency: "direct main"
     description:
       name: kortex
-      sha256: "1779f15cc9b25dc144252fbc8c34db7b07d0b183f884133abaf8c16b3f0e640e"
+      sha256: "10c23515e51958de37806d9000fce6f790bf2dffac6e3a91b55a38a02aa01b19"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.4"
-  kortex_lib:
-    dependency: "direct main"
+    version: "0.4.1"
+  kortex_br:
+    dependency: transitive
     description:
-      name: kortex_lib
-      sha256: ab6ca873fdec8446b3302a0745af453f5569d32aac9fc5a55efac282d3b7be4b
+      name: kortex_br
+      sha256: b699710442837b58ef9c952142ba668c256f94a0e181158db2536d65c607716c
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.2"
+  kortex_core:
+    dependency: transitive
+    description:
+      name: kortex_core
+      sha256: "4e4c127a2d1be9dab79aef714a02af3bb1cd2ea6801aa73d5d8114bd8726212a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.3"
+  kortex_firebase:
+    dependency: transitive
+    description:
+      name: kortex_firebase
+      sha256: "8e5484e9bfe44fab739f0943d2dac6f7bcbfc438760a788d6ede758ec8d65aaa"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
+  kortex_forms:
+    dependency: transitive
+    description:
+      name: kortex_forms
+      sha256: d1151fb1455f14d7342bae8320ed4b30cf0ea7a0c83578e134ae49b8b6f12267
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.3"
+  kortex_l10n:
+    dependency: transitive
+    description:
+      name: kortex_l10n
+      sha256: "346b26d4205fd91530bc1003ade6a78f20d4d310a13ffd805223f7554e6325f7"
       url: "https://pub.dev"
     source: hosted
     version: "0.1.0"
@@ -563,10 +776,66 @@ packages:
     dependency: "direct dev"
     description:
       name: kortex_lint
-      sha256: "8b6f3e29be0b4ecb9adb161f08ed2f51a6469af055fc9c16f527985cd11f23db"
+      sha256: "3f913cebd047ba36f234306567ed771e672eb5f83dacaf2f4f61ed7a835ba556"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
+  kortex_persist:
+    dependency: transitive
+    description:
+      name: kortex_persist
+      sha256: cbd22b982b3d94fd346e45934a4018be38d618c6826c9ec2e5352fc6b9fad731
       url: "https://pub.dev"
     source: hosted
     version: "0.1.2"
+  kortex_rest:
+    dependency: transitive
+    description:
+      name: kortex_rest
+      sha256: "6b207ab99ba467a0d95afb482f006042c56538d8fb78b2b36885b013962976bd"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
+  kortex_router:
+    dependency: transitive
+    description:
+      name: kortex_router
+      sha256: "0d02a071d7168fbab4c6f18c5d1e583774f13afeb8ce55d6c31ae2fc36758c5d"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.3"
+  kortex_sqlite:
+    dependency: transitive
+    description:
+      name: kortex_sqlite
+      sha256: "7286fa4a7da7aa236bb504f9010e2b933f5401c794b832f968eb4f87e5fdf086"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
+  kortex_state:
+    dependency: transitive
+    description:
+      name: kortex_state
+      sha256: d478d7f75c014298ccbf7ca2916417421e7d297c82482958c6de17c7bc7f0391
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.1"
+  kortex_supabase:
+    dependency: transitive
+    description:
+      name: kortex_supabase
+      sha256: bdee13db9ddf0f8140e351fd002d41f626eebbc3ea9ebfd67342bed5eadcdf8b
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.0"
+  kortex_widgets:
+    dependency: transitive
+    description:
+      name: kortex_widgets
+      sha256: "176cbb747652649ce96b51ccf0de67cd4b3b96e2469e24bbd5905e2084ade0a4"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.4"
   leak_tracker:
     dependency: transitive
     description:
@@ -663,6 +932,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.13.0"
+  material_ui:
+    dependency: transitive
+    description:
+      name: material_ui
+      sha256: "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.14.0"
   meta:
     dependency: transitive
     description:
@@ -703,6 +980,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.0"
+  passkeys_platform_interface:
+    dependency: transitive
+    description:
+      name: passkeys_platform_interface
+      sha256: "1a4a39920a737dfacfb7d4bb8f03bb0d95e9fdb6c3ff2010cfeb7fc5d087eeb1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.11.0"
   path:
     dependency: "direct main"
     description:
@@ -815,6 +1100,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.5.4"
+  postgrest:
+    dependency: transitive
+    description:
+      name: postgrest
+      sha256: f1266a1222edcd4f63951e979c788bd5d5598c8f31a9d1ee9c27a101e8e799bd
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.9.2"
   process:
     dependency: transitive
     description:
@@ -839,6 +1132,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.3"
+  realtime_client:
+    dependency: transitive
+    description:
+      name: realtime_client
+      sha256: "2ef680d83ba2c0f76019d16194ca7067fa2458b2d4091b52323a9ca4a964fd40"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.13.2"
   record_use:
     dependency: transitive
     description:
@@ -863,6 +1164,62 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "5.0.2"
+  shared_preferences:
+    dependency: transitive
+    description:
+      name: shared_preferences
+      sha256: "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.6"
+  shared_preferences_android:
+    dependency: transitive
+    description:
+      name: shared_preferences_android
+      sha256: "137dedccacb394b8f470d6c9b435ffc3d33faaa6ce2949c4f54a61007d64396d"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.5"
+  shared_preferences_foundation:
+    dependency: transitive
+    description:
+      name: shared_preferences_foundation
+      sha256: "2ec3934efa51e46117f23031cc141b8fc878e8525b94ec1ea4f7f586cf1b47ea"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.5.7"
+  shared_preferences_linux:
+    dependency: transitive
+    description:
+      name: shared_preferences_linux
+      sha256: "580abfd40f415611503cae30adf626e6656dfb2f0cee8f465ece7b6defb40f2f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.1"
+  shared_preferences_platform_interface:
+    dependency: transitive
+    description:
+      name: shared_preferences_platform_interface
+      sha256: "649dc798a33931919ea356c4305c2d1f81619ea6e92244070b520187b5140ef9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.2"
+  shared_preferences_web:
+    dependency: transitive
+    description:
+      name: shared_preferences_web
+      sha256: c49bd060261c9a3f0ff445892695d6212ff603ef3115edbb448509d407600019
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.3"
+  shared_preferences_windows:
+    dependency: transitive
+    description:
+      name: shared_preferences_windows
+      sha256: "94ef0f72b2d71bc3e700e025db3710911bd51a71cefb65cc609dd0d9a982e3c1"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.4.1"
   signature:
     dependency: "direct main"
     description:
@@ -948,6 +1305,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.12.2"
+  storage_client:
+    dependency: transitive
+    description:
+      name: storage_client
+      sha256: b951281b8e2b293460f0e6cc4e866f2546681390f0e37d24fbbd7b4a0deb27a3
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.8.1"
   stream_channel:
     dependency: transitive
     description:
@@ -964,6 +1329,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  supabase:
+    dependency: transitive
+    description:
+      name: supabase
+      sha256: "1913b718736449f6fb6d4858fda4d14f27bd6a45432a54e2d891100960896961"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.16.7"
+  supabase_common:
+    dependency: transitive
+    description:
+      name: supabase_common
+      sha256: a7961a44953cf8d9da049381fc3377516348255042fbb12b9d4f8540816f2fe9
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.2"
+  supabase_flutter:
+    dependency: transitive
+    description:
+      name: supabase_flutter
+      sha256: "7cc7471da6ca36e705f6b9913a0831f53d76dea45d2b6bcc00ce22525218df7a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.18.6"
   sync_http:
     dependency: transitive
     description:
@@ -1004,6 +1393,30 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  url_launcher:
+    dependency: transitive
+    description:
+      name: url_launcher
+      sha256: e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.3.3"
+  url_launcher_android:
+    dependency: transitive
+    description:
+      name: url_launcher_android
+      sha256: "354293f20fde990bcab1781d316f25d9b288abe9d0f05eefc544cda9e9a383cc"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.3.36"
+  url_launcher_ios:
+    dependency: transitive
+    description:
+      name: url_launcher_ios
+      sha256: "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a"
+      url: "https://pub.dev"
+    source: hosted
+    version: "6.4.2"
   url_launcher_linux:
     dependency: transitive
     description:
@@ -1012,6 +1425,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.2.3"
+  url_launcher_macos:
+    dependency: transitive
+    description:
+      name: url_launcher_macos
+      sha256: "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.2.6"
   url_launcher_platform_interface:
     dependency: transitive
     description:
@@ -1100,6 +1521,22 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.2"
+  web_socket:
+    dependency: transitive
+    description:
+      name: web_socket
+      sha256: "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
+  web_socket_channel:
+    dependency: transitive
+    description:
+      name: web_socket_channel
+      sha256: d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.3"
   webdriver:
     dependency: transitive
     description:
@@ -1148,6 +1585,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.4"
+  yet_another_json_isolate:
+    dependency: transitive
+    description:
+      name: yet_another_json_isolate
+      sha256: f0d2984665cebe98832b0a1de9ad54835f1eff12907981e944a85bde18a94d6c
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.2"
 sdks:
   dart: ">=3.13.5 <4.0.0"
   flutter: ">=3.47.6"

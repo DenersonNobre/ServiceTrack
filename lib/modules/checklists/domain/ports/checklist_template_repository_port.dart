@@ -1,7 +1,6 @@
-// Porta de persistência de modelos de checklist (DIP / UC-04.01).
+﻿// Porta de persistência de modelos de checklist (DIP / UC-04.01).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../entities/checklist_template.dart';
 

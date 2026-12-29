@@ -1,8 +1,8 @@
-// Migração SQLite de clientes (UC-02.01).
+﻿// Migração SQLite de clientes (UC-02.01).
 //
 // SRP: definir schema da tabela customers.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 /// Migração v1 da tabela customers.
 final class CustomerMigration {

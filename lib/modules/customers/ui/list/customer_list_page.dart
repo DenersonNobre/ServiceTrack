@@ -19,7 +19,8 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
   final void Function(Customer customer)? onDetail;
 
   @override
-  Widget buildPage(BuildContext context, CustomerListController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

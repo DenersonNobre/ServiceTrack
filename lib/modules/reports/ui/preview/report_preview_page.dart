@@ -15,7 +15,8 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
   const ReportPreviewPage({super.key});
 
   @override
-  Widget buildPage(BuildContext context, ReportPreviewController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureInitialized();
 
     return Scaffold(

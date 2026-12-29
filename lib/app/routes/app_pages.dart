@@ -1,11 +1,11 @@
-// Gerador e roteador declarativo de páginas da aplicação ServiceTrack.
+﻿// Gerador e roteador declarativo de páginas da aplicação ServiceTrack.
 
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../modules/auth/ui/auth_routes.dart';

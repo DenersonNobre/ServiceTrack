@@ -54,7 +54,8 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
   ];
 
   @override
-  Widget buildPage(BuildContext context, ScheduleController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
 
     return Scaffold(

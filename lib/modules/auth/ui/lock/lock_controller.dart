@@ -1,12 +1,10 @@
-// Controller da tela de bloqueio/desbloqueio (UC-01.02).
+﻿// Controller da tela de bloqueio/desbloqueio (UC-01.02).
 //
 // SRP: orquestrar biometria e PIN manual, expondo estado reativo para a UI.
 // Não conhece widgets nem local_auth; usa portas/use cases.
 //
 // Pattern: IKortexController + Signals, fail-closed.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/.index.dart';

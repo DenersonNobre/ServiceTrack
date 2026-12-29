@@ -19,7 +19,8 @@ final class LockPage extends IKortexPage<LockController> {
   const LockPage({super.key});
 
   @override
-  Widget buildPage(BuildContext context, LockController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureInitialized();
     return Scaffold(
       backgroundColor: AppColors.surface,

@@ -17,7 +17,8 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
   final void Function(String workOrderId) onOpenReport;
 
   @override
-  Widget buildPage(BuildContext context, ReportHistoryController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
 
     return Scaffold(

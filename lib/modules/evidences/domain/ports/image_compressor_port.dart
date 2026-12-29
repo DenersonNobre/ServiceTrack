@@ -1,9 +1,8 @@
-// Porta de compressão de imagens on-device (DIP / UC-04.03).
+﻿// Porta de compressão de imagens on-device (DIP / UC-04.03).
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 /// Contrato para compressão de fotos antes de salvar em disco.
 abstract interface class IImageCompressorPort {

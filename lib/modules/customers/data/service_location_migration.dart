@@ -1,8 +1,8 @@
-// Migração SQLite de locais de atendimento (UC-02.02).
+﻿// Migração SQLite de locais de atendimento (UC-02.02).
 //
 // SRP: definir schema da tabela service_locations.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 /// Migração v2 da tabela service_locations.
 final class ServiceLocationMigration {

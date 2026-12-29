@@ -1,11 +1,11 @@
-// Limpeza de arquivos temporários e cache de compartilhamento (UC-08.03, C-11).
+﻿// Limpeza de arquivos temporários e cache de compartilhamento (UC-08.03, C-11).
 //
 // SRP: Varrer diretórios de arquivos temporários e remover arquivos expirados
 // ou forçar limpeza completa para mitigar vazamento de PII e economia de espaço local.
 
 import 'dart:io';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 import 'storage_failure_codes.dart';
 

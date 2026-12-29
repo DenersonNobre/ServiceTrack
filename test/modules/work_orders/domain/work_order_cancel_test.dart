@@ -1,8 +1,8 @@
-// Testes de cancelamento de OS (UC-03.04).
+﻿// Testes de cancelamento de OS (UC-03.04).
 //
 // SRP: validar transições e justificativa obrigatória no domínio.
 
-import 'package:kortex_lib/core/models/money.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/geo_point.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/location_capture.dart';

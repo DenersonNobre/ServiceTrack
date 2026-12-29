@@ -1,4 +1,4 @@
-// Contêiner de serviços transversais e infraestrutura (composition root de serviços).
+﻿// Contêiner de serviços transversais e infraestrutura (composition root de serviços).
 //
 // Agrega exclusivamente serviços de infraestrutura e hardware:
 // - Banco de dados (SqliteProvider)
@@ -8,7 +8,7 @@
 //
 // Zero imports de repositórios de módulos!
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../core/security/aes_gcm_document_at_rest_cipher.dart';
 import '../core/security/document_at_rest_cipher_port.dart';

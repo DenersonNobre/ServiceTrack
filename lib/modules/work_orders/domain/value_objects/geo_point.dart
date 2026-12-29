@@ -1,12 +1,11 @@
-// Value Object de geolocalização (UC-03.03, INV-02, INV-SEC-18/20).
+﻿// Value Object de geolocalização (UC-03.03, INV-02, INV-SEC-18/20).
 //
 // SRP: validar e representar coordenada pontual de check-in/check-out.
 // Não captura GPS, não persiste, não loga coordenadas.
 //
 // Dependências: kortex_lib Result/ValidationError.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/work_order_failure_codes.dart';
 

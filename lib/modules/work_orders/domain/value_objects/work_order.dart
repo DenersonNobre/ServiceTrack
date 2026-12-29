@@ -1,12 +1,10 @@
-// Agregado Ordem de Serviço (UC-03.01, UC-03.03, UC-03.04, UC-03.05).
+﻿// Agregado Ordem de Serviço (UC-03.01, UC-03.03, UC-03.04, UC-03.05).
 //
 // SRP: validar e manter estado consistente da OS. Não persiste, não formata UI.
 //
 // Pattern: Entity/Value Object com Result.Fail tipado.
 
-import 'package:kortex_lib/core/models/money.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/work_order_failure_codes.dart';
 import 'check_in_record.dart';

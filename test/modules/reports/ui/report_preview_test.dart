@@ -1,10 +1,10 @@
-// Testes unitários e de widget para UC-05.02 (Preview do Laudo) e UC-05.03 (Compartilhamento Nativo).
+﻿// Testes unitários e de widget para UC-05.02 (Preview do Laudo) e UC-05.03 (Compartilhamento Nativo).
 
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/reports/domain/models/report_data.dart';
 import 'package:service_track/modules/reports/domain/ports/pdf_report_generator_port.dart';
 import 'package:service_track/modules/reports/domain/ports/report_failure_codes.dart';

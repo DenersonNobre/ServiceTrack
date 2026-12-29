@@ -1,9 +1,8 @@
-// Porta de repositório de Ordens de Serviço (UC-03.01).
+﻿// Porta de repositório de Ordens de Serviço (UC-03.01).
 //
 // SRP: contrato de persistência de OS. Não conhece SQLite/UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/work_order.dart';
 

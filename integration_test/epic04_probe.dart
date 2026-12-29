@@ -1,4 +1,4 @@
-// Sonda de ambiente para o E2E de device (EPIC-04).
+﻿// Sonda de ambiente para o E2E de device (EPIC-04).
 //
 // SRP: medir, no aparelho real, as duas premissas que o E2E vai depender —
 // rota inicial do app (onboarding/lock/home) e capacidade real de captura de
@@ -6,7 +6,7 @@
 //
 // Não afirma nada: imprime o resultado medido para decisão. Não é gate.
 
-import 'package:kortex_lib/core/patterns/result.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';

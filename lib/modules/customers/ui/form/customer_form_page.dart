@@ -3,8 +3,8 @@
 // SRP: renderizar formulário e delegar ao controller.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/brlib/brlib.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/ui/app_touch_target.dart';
@@ -121,7 +121,7 @@ class _FormState extends State<_Form> {
           key: const Key('customer-whatsapp'),
           controller: whatsapp,
           onChanged: (v) => c.whatsapp.value = v,
-          inputFormatters: [PhoneBrInputFormatter()],
+          inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) { final formatted = PhoneBrFormatter.format(newValue.text); return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length)); })],
           keyboardType: TextInputType.phone,
           decoration: dec('WhatsApp', hint: '(11) 99999-8888'),
         ),
@@ -141,3 +141,5 @@ class _FormState extends State<_Form> {
     );
   }
 }
+
+

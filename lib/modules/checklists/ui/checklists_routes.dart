@@ -1,10 +1,10 @@
-// Rotas e bindings Kortex do módulo de checklists (UC-04.09).
+﻿// Rotas e bindings Kortex do módulo de checklists (UC-04.09).
 //
 // SRP: compor rotas de listagem e cadastro de modelos de checklist.
 // Não implementa regra de negócio nem conhece o shell do app.
 
 import 'package:flutter/material.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../core/ui/app_scoped_route.dart';
 import '../data/checklist_template_sqlite_repository.dart';

@@ -1,8 +1,7 @@
-// Controller transversal do aplicativo ServiceTrack.
+﻿// Controller transversal do aplicativo ServiceTrack.
 
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
 
 import '../modules/auth/features/app_entry/resolve_initial_route_use_case.dart';
 import 'app_services.dart';

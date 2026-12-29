@@ -46,7 +46,8 @@ final class HomePage extends IKortexPage<HomeController> {
   }
 
   @override
-  Widget buildPage(BuildContext context, HomeController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       appBar: AppBar(title: const Text('ServiceTrack')),

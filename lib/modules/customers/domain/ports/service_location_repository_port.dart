@@ -1,9 +1,8 @@
-// Porta de repositório de locais de atendimento (UC-02.02).
+﻿// Porta de repositório de locais de atendimento (UC-02.02).
 //
 // SRP: contrato de persistência de locais por cliente. Não conhece SQLite/UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/service_location.dart';
 

@@ -15,10 +15,8 @@ final class ChecklistExecutionPage
   const ChecklistExecutionPage({super.key});
 
   @override
-  Widget buildPage(
-    BuildContext context,
-    ChecklistExecutionController controller,
-  ) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

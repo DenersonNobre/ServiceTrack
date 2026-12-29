@@ -1,12 +1,10 @@
-// Repositório SQLite de locais de atendimento (UC-02.02).
+﻿// Repositório SQLite de locais de atendimento (UC-02.02).
 //
 // SRP: persistir e carregar locais em SQLite. Não contém UI.
 //
 // Pattern: Adapter (Port impl) + Result.Fail.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../domain/ports/customer_failure_codes.dart';
 import '../domain/ports/service_location_repository_port.dart';

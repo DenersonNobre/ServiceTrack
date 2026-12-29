@@ -1,9 +1,9 @@
-// Porta desacoplada para compartilhamento de arquivo PDF on-device (UC-05.03).
+﻿// Porta desacoplada para compartilhamento de arquivo PDF on-device (UC-05.03).
 //
 // SRP: Contrato para compartilhamento nativo via Intent (Android) / UIActivityViewController (iOS).
 // NÃO importa share_plus no domínio.
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 /// Contrato para serviço nativo de compartilhamento de laudo PDF.
 abstract interface class IShareServicePort {

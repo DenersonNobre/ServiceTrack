@@ -4,9 +4,7 @@
 //
 // Pattern: Value Objects + Entity com Result.Fail tipado.
 
-import 'package:kortex_lib/brlib/brlib.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/customer_failure_codes.dart';
 
@@ -60,7 +58,7 @@ final class CustomerPhone {
 
   static IResult<CustomerPhone, ValidationError> tryCreate(String raw) {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
-    if (!PhoneBrValidator.hasValidShape(digits)) {
+    if (!PhoneBrValidator.isValid(digits)) {
       return const Failure(
         ValidationError(code: CustomerFailureCodes.invalidWhatsapp, message: 'Informe um WhatsApp válido com DDD.'),
       );
@@ -148,3 +146,4 @@ final class Customer {
   @override
   String toString() => 'Customer(redacted)';
 }
+

@@ -1,8 +1,7 @@
-// Widget raiz do aplicativo ServiceTrack (composição de tema e serviços transversais).
+﻿// Widget raiz do aplicativo ServiceTrack (composição de tema e serviços transversais).
 
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
 
 import 'app_controller.dart';
 import 'app_services.dart';

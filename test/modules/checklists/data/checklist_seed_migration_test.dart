@@ -1,4 +1,4 @@
-// Testes do seed de modelos de checklist embutidos (UC-04.09 / UC-04.01).
+﻿// Testes do seed de modelos de checklist embutidos (UC-04.09 / UC-04.01).
 //
 // SRP: provar que uma instalação limpa nasce com os modelos do épico
 // (Instalação, Manutenção, Vistoria), cada um com itens válidos — sem isso o
@@ -6,7 +6,7 @@
 
 import 'dart:io';
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/app/database/app_database.dart';
 import 'package:service_track/modules/checklists/.index.dart';

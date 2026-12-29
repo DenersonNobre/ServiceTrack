@@ -1,12 +1,11 @@
-// Adaptador de compressão de fotos em Isolate.run (UC-04.03 / RNF-03).
+﻿// Adaptador de compressão de fotos em Isolate.run (UC-04.03 / RNF-03).
 //
 // SRP: decodificar, redimensionar (sem EXIF) e codificar JPEG fora da UI.
 
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:image/image.dart' as img;
 
 import '../domain/entities/photo_evidence.dart';

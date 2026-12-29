@@ -1,8 +1,8 @@
-// Migração SQLite de checklists (UC-04.01, UC-04.06).
+﻿// Migração SQLite de checklists (UC-04.01, UC-04.06).
 //
 // SRP: definir schema das tabelas de templates, itens e respostas por OS.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 /// Migrações das tabelas de checklists.
 abstract final class ChecklistMigration {

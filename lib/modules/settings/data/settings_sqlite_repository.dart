@@ -1,8 +1,6 @@
-import 'dart:developer' as developer;
+﻿import 'dart:developer' as developer;
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 import 'package:sqflite/sqflite.dart' show ConflictAlgorithm;
 
 import '../domain/.index.dart';

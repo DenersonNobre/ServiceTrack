@@ -1,6 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:kortex/kortex.dart';
 import 'package:service_track/app/app.dart';
 import 'package:service_track/app/app_services.dart';
 import 'package:service_track/modules/auth/data/biometric/local_auth_biometric_adapter.dart';

@@ -1,4 +1,4 @@
-// Controller de estado reativo para visualização e preview do laudo PDF (UC-05.02 / UC-05.03).
+﻿// Controller de estado reativo para visualização e preview do laudo PDF (UC-05.02 / UC-05.03).
 //
 // SRP: Gerenciar compilação, ciclo de vida do arquivo temporário e disparo do compartilhamento
 // com reatividade exclusiva kortex (KortexSignal). Não acopla à apresentação visual.
@@ -6,7 +6,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../domain/models/report_data.dart';

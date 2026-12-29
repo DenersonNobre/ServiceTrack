@@ -1,4 +1,4 @@
-// Nome profissional do técnico no onboarding (UC-01.01).
+﻿// Nome profissional do técnico no onboarding (UC-01.01).
 //
 // SRP: valida e carrega o nome exibido no cabeçalho dos laudos.
 // NÃO persiste, NÃO formata documento, NÃO toca em UI.
@@ -6,8 +6,7 @@
 //
 // Dependências: kortex_lib (core/patterns).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/auth_failure_codes.dart';
 

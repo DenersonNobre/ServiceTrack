@@ -11,7 +11,8 @@ final class AppGate extends IKortexPage<AppController> {
   const AppGate({super.key});
 
   @override
-  Widget buildPage(BuildContext context, AppController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.resolveInitialRoute().then((targetRoute) {
       if (context.mounted) {
         Navigator.of(context).pushReplacementNamed(targetRoute);

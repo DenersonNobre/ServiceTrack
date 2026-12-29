@@ -1,9 +1,7 @@
-// Controller da lista de locais de atendimento (UC-02.02).
+﻿// Controller da lista de locais de atendimento (UC-02.02).
 //
 // SRP: carregar e expor locais de um cliente. Não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/service_location_repository_port.dart';

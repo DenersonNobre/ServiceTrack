@@ -1,12 +1,11 @@
-// Resolve a rota inicial do app (UC-01.02, INV-SEC-08/A5).
+﻿// Resolve a rota inicial do app (UC-01.02, INV-SEC-08/A5).
 //
 // SRP: decidir onboarding/lock/home com base em credenciais e sessão lembrada.
 // Não navega nem conhece widgets.
 //
 // Pattern: Use Case; fail-closed em erro/estado desconhecido.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/.index.dart';
 

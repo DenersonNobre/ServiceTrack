@@ -1,4 +1,4 @@
-// Implementação do adaptador de armazenamento local de laudos em PDF (UC-05.04).
+﻿// Implementação do adaptador de armazenamento local de laudos em PDF (UC-05.04).
 //
 // SRP: Gerenciar leitura, escrita e existência de laudos no sistema de arquivos local.
 // Isolado de regras de negócio de visualização e compilação.
@@ -6,7 +6,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../domain/ports/report_failure_codes.dart';

@@ -18,7 +18,8 @@ final class OnboardingPage extends IKortexPage<OnboardingController> {
   const OnboardingPage({super.key});
 
   @override
-  Widget buildPage(BuildContext context, OnboardingController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     return Scaffold(
       backgroundColor: AppColors.surface,
       body: SafeArea(

@@ -1,4 +1,4 @@
-// Entidade de Assinatura Digital canônica (UC-04.04/04.08, INV-03, ADR-001).
+﻿// Entidade de Assinatura Digital canônica (UC-04.04/04.08, INV-03, ADR-001).
 //
 // SRP: validar assinatura PNG, nome e documento opcional por política.
 // Redige PII em toString; não serializa PII/imagem em toJson. Sem I/O.
@@ -6,8 +6,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/evidence_failure_codes.dart';
 

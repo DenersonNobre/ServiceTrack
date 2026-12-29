@@ -1,9 +1,7 @@
-// Controller de detalhes do cliente (UC-02.04).
+﻿// Controller de detalhes do cliente (UC-02.04).
 //
 // SRP: carregar e expor detalhes do cliente. Não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/customer_repository_port.dart';

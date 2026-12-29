@@ -1,11 +1,10 @@
-// Rotas e bindings Kortex do módulo de home.
+﻿// Rotas e bindings Kortex do módulo de home.
 //
 // SRP: compor a rota e widget escopados da tela inicial.
 // Não implementa regra de negócio nem conhece o shell do app.
 
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
 
 import '../../../core/security/document_at_rest_cipher_port.dart';
 import '../../../core/ui/app_scoped_route.dart';

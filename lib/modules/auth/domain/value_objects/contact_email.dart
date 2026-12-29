@@ -1,4 +1,4 @@
-// E-mail de contato do técnico no onboarding (UC-01.01).
+﻿// E-mail de contato do técnico no onboarding (UC-01.01).
 //
 // SRP: valida formato e normaliza (trim + minúsculas) o e-mail.
 // NÃO verifica entrega, NÃO persiste, NÃO toca em UI.
@@ -6,8 +6,7 @@
 //
 // Dependências: kortex_lib (core/patterns).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/auth_failure_codes.dart';
 

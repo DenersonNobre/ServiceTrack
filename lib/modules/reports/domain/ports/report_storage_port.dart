@@ -1,11 +1,11 @@
-// Porta do repositório/armazenamento local de laudos PDF (UC-05.04).
+﻿// Porta do repositório/armazenamento local de laudos PDF (UC-05.04).
 //
 // SRP: Definir o contrato para persistir, verificar e recuperar laudos salvos localmente.
 // Não implementa I/O de disco nem conhece detalhes de UI.
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 /// Contrato para armazenamento local de laudos em PDF de Ordens de Serviço.
 abstract interface class IReportStoragePort {

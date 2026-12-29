@@ -1,7 +1,6 @@
-// Porta de persistência de respostas de checklist por OS (DIP / UC-04.02).
+﻿// Porta de persistência de respostas de checklist por OS (DIP / UC-04.02).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../entities/checklist_answer.dart';
 

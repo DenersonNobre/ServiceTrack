@@ -1,9 +1,8 @@
-// Entidade de Evidência Fotográfica e cota INV-04 (UC-04.03).
+﻿// Entidade de Evidência Fotográfica e cota INV-04 (UC-04.03).
 //
 // SRP: validar metadados, tamanho máximo (<= 400KB) e cota de 6 fotos por OS.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/evidence_failure_codes.dart';
 

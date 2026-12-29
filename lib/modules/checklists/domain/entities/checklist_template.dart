@@ -1,10 +1,9 @@
-// Entidades de Modelo de Checklist (UC-04.01).
+﻿// Entidades de Modelo de Checklist (UC-04.01).
 //
 // SRP: validar e encapsular templates reutilizáveis de checklist técnico.
 // Não persiste, não formata UI, não acessa I/O.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/checklist_failure_codes.dart';
 

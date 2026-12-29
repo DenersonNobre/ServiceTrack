@@ -1,10 +1,9 @@
-// Testes do controller de cadastro de modelo de checklist (UC-04.09).
+﻿// Testes do controller de cadastro de modelo de checklist (UC-04.09).
 //
 // SRP: provar que o cadastro delega a validação ao domínio (título/itens),
 // normaliza itens em branco e persiste apenas modelos válidos.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/checklists/domain/entities/checklist_template.dart';
 import 'package:service_track/modules/checklists/domain/ports/checklist_failure_codes.dart';

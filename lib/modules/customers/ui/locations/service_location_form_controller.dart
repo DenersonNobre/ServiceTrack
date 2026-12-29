@@ -1,9 +1,7 @@
-// Controller do formulário de local de atendimento (UC-02.02).
+﻿// Controller do formulário de local de atendimento (UC-02.02).
 //
 // SRP: orquestrar criação/edição de local. Não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 import 'package:uuid/uuid.dart';
 

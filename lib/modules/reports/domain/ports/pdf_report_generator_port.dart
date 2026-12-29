@@ -1,10 +1,10 @@
-// Porta do motor de renderização de PDF on-device (UC-05.01).
+﻿// Porta do motor de renderização de PDF on-device (UC-05.01).
 //
 // SRP: contrato para geração de arquivo binário PDF a partir de ReportData.
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 import '../models/report_data.dart';
 

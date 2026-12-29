@@ -1,7 +1,7 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 
 import 'package:intl/intl.dart';
-import 'package:kortex_lib/core/models/money.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../checklists/domain/entities/checklist_answer.dart';
 import '../../checklists/domain/entities/checklist_template.dart';

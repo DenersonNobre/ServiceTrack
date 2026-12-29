@@ -1,10 +1,9 @@
-// Porta de geolocalização (UC-03.03, INV-SEC-19/21).
+﻿// Porta de geolocalização (UC-03.03, INV-SEC-19/21).
 //
 // SRP: contrato para captura pontual de localização em foreground.
 // Não conhece geolocator, UI ou persistência.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/geo_point.dart';
 

@@ -1,4 +1,4 @@
-// Porta do repositório de perfil comercial (UC-01.05, INV-SEC-14).
+﻿// Porta do repositório de perfil comercial (UC-01.05, INV-SEC-14).
 //
 // SRP: contrato de persistência do perfil comercial (PII fora do cofre).
 // Não conhece JSON/arquivo/UI.
@@ -7,8 +7,7 @@
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/technician_profile.dart';
 

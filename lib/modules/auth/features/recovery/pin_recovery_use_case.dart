@@ -1,12 +1,11 @@
-// Caso de uso de recuperação de PIN (UC-01.04, INV-SEC-11/12/13).
+﻿// Caso de uso de recuperação de PIN (UC-01.04, INV-SEC-11/12/13).
 //
 // SRP: orquestrar recuperação por senha mestre ou credencial do SO,
 // autorizando resetPin apenas após prova válida. Não conhece UI.
 //
 // Pattern: Use Case fail-closed; sem bypass de autenticação.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/auth_credential_repository_port.dart';
 import '../../domain/ports/auth_failure_codes.dart';

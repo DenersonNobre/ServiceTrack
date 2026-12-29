@@ -1,12 +1,11 @@
-// Repositório em memória de perfil comercial (testes/fallback).
+﻿// Repositório em memória de perfil comercial (testes/fallback).
 //
 // SRP: implementação simples do contrato de perfil para testes.
 // Não normaliza imagem, não acessa disco.
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../domain/ports/profile_failure_codes.dart';
 import '../domain/ports/technician_profile_repository_port.dart';

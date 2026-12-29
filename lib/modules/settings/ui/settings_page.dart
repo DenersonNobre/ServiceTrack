@@ -13,7 +13,8 @@ final class SettingsPage extends IKortexPage<SettingsController> {
   final BackupController? backupController;
 
   @override
-  Widget buildPage(BuildContext context, SettingsController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

@@ -3,8 +3,9 @@
 // SRP: renderizar formulário e delegar ao controller.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/brlib/brlib.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import 'work_order_form_controller.dart';
@@ -136,7 +137,7 @@ class _FormState extends State<_Form> {
           key: const Key('wo-value'),
           controller: value,
           onChanged: (v) => c.estimatedValue.value = v,
-          inputFormatters: [CurrencyInputFormatter()],
+          inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) { final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), ''); final formatted = digits.isEmpty ? '' : NumberFormat('#,##0.00', 'pt_BR').format(int.parse(digits) / 100).replaceAll('.', ''); return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length)); })],
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           decoration: dec('Valor estimado (R\$)', hint: '150,00'),
         ),
@@ -150,7 +151,18 @@ class _FormState extends State<_Form> {
                 key: const Key('wo-date'),
                 controller: date,
                 onChanged: (v) => c.updateScheduledDate(v),
-                inputFormatters: [DateInputFormatter(format: 'dd/MM/yyyy')],
+                inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) {
+                  final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+                  final clipped = digits.length > 8 ? digits.substring(0, 8) : digits;
+                  var formatted = clipped;
+                  if (clipped.length > 2) {
+                    formatted = '${clipped.substring(0, 2)}/${clipped.substring(2)}';
+                  }
+                  if (clipped.length > 4) {
+                    formatted = '${clipped.substring(0, 2)}/${clipped.substring(2, 4)}/${clipped.substring(4)}';
+                  }
+                  return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length));
+                })],
                 keyboardType: TextInputType.datetime,
                 decoration: dec('Data', hint: 'DD/MM/AAAA'),
               ),
@@ -190,3 +202,5 @@ class _FormState extends State<_Form> {
     );
   }
 }
+
+

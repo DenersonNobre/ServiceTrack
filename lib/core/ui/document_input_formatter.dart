@@ -1,22 +1,12 @@
 import 'package:flutter/services.dart';
-import 'package:kortex_lib/brlib/brlib.dart';
+import 'package:kortex/kortex.dart';
 
-/// [TextInputFormatter] para CPF (11 dígitos) ou CNPJ (14 dígitos).
+/// Formats CPF or CNPJ while the user types.
 final class DocumentInputFormatter extends TextInputFormatter {
-  DocumentInputFormatter();
-
-  final CpfInputFormatter _cpf = CpfInputFormatter();
-  final CnpjInputFormatter _cnpj = CnpjInputFormatter();
-
   @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    final digits = newValue.text.replaceAll(RegExp(r'[^0-9A-Za-z]'), '');
-    if (digits.length > 11) {
-      return _cnpj.formatEditUpdate(oldValue, newValue);
-    }
-    return _cpf.formatEditUpdate(oldValue, newValue);
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final raw = newValue.text.replaceAll(RegExp(r'[^0-9A-Za-z]'), '');
+    final formatted = raw.length > 11 ? CnpjFormatter.format(raw) : CpfFormatter.format(raw);
+    return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length));
   }
 }

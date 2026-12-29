@@ -1,4 +1,4 @@
-// Controller Kortex do canvas de assinatura do recebedor (UC-04.04 / UC-06.03).
+﻿// Controller Kortex do canvas de assinatura do recebedor (UC-04.04 / UC-06.03).
 //
 // SRP: manter o estado efêmero de captura (canvas + campos de texto), o flag de
 // processamento e a mensagem de erro de validação; delegar a regra de negócio
@@ -9,10 +9,8 @@
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
+import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 
 import '../../../../app/theme/app_colors.dart';

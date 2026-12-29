@@ -1,10 +1,9 @@
-// Adapter de composição: prova real de checklist para conclusão de OS (UC-04.07, D-05).
+﻿// Adapter de composição: prova real de checklist para conclusão de OS (UC-04.07, D-05).
 //
 // SRP: compor repositórios de checklist para calcular ChecklistCompletionProof.
 // Camada de app (composição) - pode depender de módulos.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../modules/checklists/domain/ports/checklist_answer_repository_port.dart';
 import '../../modules/checklists/domain/ports/checklist_failure_codes.dart';

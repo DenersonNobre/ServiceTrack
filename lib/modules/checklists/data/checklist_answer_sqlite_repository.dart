@@ -1,11 +1,9 @@
-// Repositório SQLite de respostas de checklist por OS (UC-04.06).
+﻿// Repositório SQLite de respostas de checklist por OS (UC-04.06).
 //
 // SRP: persistir e carregar respostas de checklist por work_order_id.
 // Não valida regra de negócio de completude (domínio).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../domain/entities/checklist_answer.dart';
 import '../domain/ports/checklist_answer_repository_port.dart';

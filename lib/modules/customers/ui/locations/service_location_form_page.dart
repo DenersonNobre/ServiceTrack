@@ -3,8 +3,8 @@
 // SRP: renderizar formulário e delegar ao controller.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/brlib/brlib.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/ui/app_touch_target.dart';
@@ -118,7 +118,7 @@ class _FormState extends State<_Form> {
           key: const Key('location-cep'),
           controller: cep,
           onChanged: (v) => c.cep.value = v,
-          inputFormatters: [CepInputFormatter()],
+          inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) { final formatted = CepFormatter.format(newValue.text); return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length)); })],
           keyboardType: TextInputType.number,
           decoration: dec('CEP', hint: '00000-000'),
         ),
@@ -136,3 +136,5 @@ class _FormState extends State<_Form> {
     );
   }
 }
+
+

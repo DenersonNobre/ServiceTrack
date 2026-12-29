@@ -1,10 +1,9 @@
-// Value Object Prova de completude do checklist (UC-03.05, INV-SEC-22).
+﻿// Value Object Prova de completude do checklist (UC-03.05, INV-SEC-22).
 //
 // SRP: representar prova fail-closed de que checklist obrigatório está completo.
 // Não persiste, não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../ports/work_order_failure_codes.dart';
 

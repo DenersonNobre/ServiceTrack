@@ -1,12 +1,10 @@
-// Rotas e bindings Kortex do módulo de Agenda / Calendário.
+﻿// Rotas e bindings Kortex do módulo de Agenda / Calendário.
 //
 // SRP: compor rotas escopadas da Agenda. Não implementa regra de negócio
 // nem conhece o shell do app.
 
 import 'package:flutter/material.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../core/security/document_at_rest_cipher_port.dart';
 import '../../../core/ui/app_scoped_route.dart';

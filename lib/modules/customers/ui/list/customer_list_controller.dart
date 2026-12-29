@@ -1,9 +1,7 @@
-// Controller da lista de clientes (UC-02.01/02.03 base).
+﻿// Controller da lista de clientes (UC-02.01/02.03 base).
 //
 // SRP: carregar e expor lista de clientes. Não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/customer_repository_port.dart';

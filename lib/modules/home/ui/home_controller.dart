@@ -1,4 +1,4 @@
-// Controller Kortex da home (MVP operacional).
+﻿// Controller Kortex da home (MVP operacional).
 //
 // SRP: carregar OS e expor KPIs/agenda do dia para a home. Não renderiza UI,
 // não persiste, não navega.
@@ -7,8 +7,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:kortex/kortex.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 
 import '../../work_orders/domain/ports/work_order_repository_port.dart';
 import '../../work_orders/domain/value_objects/work_order.dart';

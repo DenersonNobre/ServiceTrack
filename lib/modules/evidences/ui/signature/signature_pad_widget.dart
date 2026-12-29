@@ -1,12 +1,11 @@
-// Widget de coleta de assinatura digital em canvas (UC-04.04 / DESIGN.md §4.3).
+﻿// Widget de coleta de assinatura digital em canvas (UC-04.04 / DESIGN.md §4.3).
 //
 // SRP: renderizar canvas + nome + documento e emitir DigitalSignature validada.
 // Estado de tela vive no SignaturePadController (KortexSignal); este widget é
 // stateless e não guarda estado próprio (UC-06.03).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
+import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 
 import '../../../../app/theme/app_colors.dart';

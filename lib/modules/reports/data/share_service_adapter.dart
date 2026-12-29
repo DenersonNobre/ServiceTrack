@@ -1,11 +1,11 @@
-// Adaptador do serviço nativo de compartilhamento de laudo técnico (UC-05.03).
+﻿// Adaptador do serviço nativo de compartilhamento de laudo técnico (UC-05.03).
 //
 // SRP: Acoplar ao plugin share_plus para invocar a folha nativa de compartilhamento
 // sem vazar detalhes para o domínio ou UI.
 
 import 'dart:io';
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../domain/ports/report_failure_codes.dart';

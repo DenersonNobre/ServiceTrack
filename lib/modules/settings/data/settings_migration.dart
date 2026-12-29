@@ -1,8 +1,8 @@
-// Migração SQLite de configurações locais (UC-07.01).
+﻿// Migração SQLite de configurações locais (UC-07.01).
 //
 // SRP: definir schema key/value tipado das políticas locais.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 /// Migrações das configurações locais.
 abstract final class SettingsMigration {

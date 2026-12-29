@@ -29,7 +29,8 @@ final class ProfilePage extends IKortexPage<ProfileController> {
   }
 
   @override
-  Widget buildPage(BuildContext context, ProfileController controller) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
       backgroundColor: AppColors.surface,

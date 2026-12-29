@@ -1,9 +1,9 @@
-// Controller do histórico visual de laudos (UC-05.04).
+﻿// Controller do histórico visual de laudos (UC-05.04).
 //
 // SRP: carregar e expor estado reativo da lista de OS concluídas elegíveis.
 // Não acessa SQLite diretamente; recebe loader injetado.
 
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../domain/models/report_history_item.dart';
 

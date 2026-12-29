@@ -1,10 +1,10 @@
-// Rotas e bindings Kortex do módulo de clientes.
+﻿// Rotas e bindings Kortex do módulo de clientes.
 //
 // SRP: compor rotas escopadas e navegação das telas de clientes/local.
 // Não implementa regra de negócio nem conhece o shell do app.
 
 import 'package:flutter/material.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../core/ui/app_scoped_route.dart';
 import '../data/customer_sqlite_repository.dart';

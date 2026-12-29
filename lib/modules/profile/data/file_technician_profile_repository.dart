@@ -1,4 +1,4 @@
-// Repositório de perfil comercial em arquivo local (UC-01.05, INV-SEC-14/15/16).
+﻿// Repositório de perfil comercial em arquivo local (UC-01.05, INV-SEC-14/15/16).
 //
 // SRP: persistir perfil comercial e logo normalizado em diretório privado do app.
 // Não contém regras de UI, não usa secure storage.
@@ -9,8 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 

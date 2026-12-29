@@ -1,4 +1,4 @@
-// Porta do repositório de credenciais locais (UC-01.01, TASK-02).
+﻿// Porta do repositório de credenciais locais (UC-01.01, TASK-02).
 //
 // SRP: contrato de cadastro, verificação e limpeza das credenciais.
 // NÃO implementa hash, KDF ou I/O de plataforma.
@@ -6,8 +6,7 @@
 //
 // Dependências: kortex_lib (core/patterns), value_objects desta fatia.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/auth_credentials.dart';
 

@@ -1,9 +1,9 @@
-// Composição do banco SQLite local (EPIC-02+).
+﻿// Composição do banco SQLite local (EPIC-02+).
 //
 // SRP: criar e expor SqliteProvider do app com migrations registradas.
 // Não contém regra de negócio.
 
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../modules/checklists/data/checklist_migration.dart';
 import '../../modules/customers/data/customer_migration.dart';

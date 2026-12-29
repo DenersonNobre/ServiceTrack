@@ -1,9 +1,8 @@
-// Porta de repositório de clientes (UC-02.01).
+﻿// Porta de repositório de clientes (UC-02.01).
 //
 // SRP: contrato de persistência de clientes. Não conhece SQLite/UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../value_objects/customer.dart';
 

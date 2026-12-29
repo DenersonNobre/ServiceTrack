@@ -1,11 +1,10 @@
-// Rotas e bindings Kortex do módulo de Ordens de Serviço.
+﻿// Rotas e bindings Kortex do módulo de Ordens de Serviço.
 //
 // SRP: compor rotas escopadas de OS e execução de checklist.
 // Não implementa regra de negócio nem conhece o shell do app.
 
 import 'package:flutter/material.dart';
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/sqlite/sqlite.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../app/adapters/checklist_proof_adapter.dart';
 import '../../../core/security/document_at_rest_cipher_port.dart';

@@ -1,7 +1,6 @@
-// Repositório em memória de OS (testes/fallback).
+﻿// Repositório em memória de OS (testes/fallback).
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 
 import '../../../core/security/document_at_rest_cipher_port.dart';
 import '../domain/ports/work_order_failure_codes.dart';

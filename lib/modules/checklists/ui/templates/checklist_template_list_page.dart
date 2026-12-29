@@ -25,10 +25,8 @@ final class ChecklistTemplateListPage
   final void Function(ChecklistTemplate template)? onSelect;
 
   @override
-  Widget buildPage(
-    BuildContext context,
-    ChecklistTemplateListController controller,
-  ) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     // ignore: discarded_futures
     controller.ensureLoaded();
     return Scaffold(

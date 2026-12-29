@@ -1,10 +1,10 @@
-import 'dart:typed_data';
+﻿import 'dart:typed_data';
 // Testes de conclusão e imutabilidade de OS (UC-03.05, INV-01/INV-03/INV-06).
 //
 // SRP: validar complete/check-out/assinatura e travamento pós-conclusão.
 
 
-import 'package:kortex_lib/core/models/money.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/checklist_completion_proof.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/digital_signature.dart';

@@ -21,10 +21,8 @@ final class ChecklistTemplateFormPage
   final VoidCallback? onSaved;
 
   @override
-  Widget buildPage(
-    BuildContext context,
-    ChecklistTemplateFormController controller,
-  ) {
+  Widget buildPage(BuildContext context) {
+    final controller = this.controller;
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(

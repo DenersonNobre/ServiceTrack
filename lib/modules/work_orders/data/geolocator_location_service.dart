@@ -1,12 +1,11 @@
-// Adapter de geolocalização via geolocator (UC-03.03, INV-SEC-19/21).
+﻿// Adapter de geolocalização via geolocator (UC-03.03, INV-SEC-19/21).
 //
 // SRP: capturar localização foreground sob demanda. Não conhece UI.
 // Não rastreia em background. Não loga coordenadas.
 
 import 'dart:async';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+import 'package:kortex/kortex.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../domain/ports/location_service_port.dart';

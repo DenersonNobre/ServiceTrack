@@ -1,5 +1,4 @@
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
+﻿import 'package:kortex/kortex.dart';
 
 import '../entities/.index.dart';
 import '../value_objects/.index.dart';

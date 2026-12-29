@@ -1,9 +1,7 @@
-// Controller da lista de OS (UC-03.01 base, UC-03.02 filtros, UC-03.03 check-in).
+﻿// Controller da lista de OS (UC-03.01 base, UC-03.02 filtros, UC-03.03 check-in).
 //
 // SRP: carregar, filtrar e iniciar atendimento de OS. Não renderiza UI.
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../../evidences/domain/ports/evidence_failure_codes.dart';

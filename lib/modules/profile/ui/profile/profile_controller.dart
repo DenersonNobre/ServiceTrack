@@ -1,4 +1,4 @@
-// Controller do perfil comercial (UC-01.05).
+﻿// Controller do perfil comercial (UC-01.05).
 //
 // SRP: orquestrar carga/edição/salvamento do perfil comercial.
 // Não conhece widgets, não faz picker, não acessa File diretamente.
@@ -7,8 +7,6 @@
 
 import 'dart:typed_data';
 
-import 'package:kortex_lib/core/patterns/result.dart';
-import 'package:kortex_lib/core/patterns/validation_error.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../domain/ports/technician_profile_repository_port.dart';

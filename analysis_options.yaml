@@ -1,7 +1,7 @@
 include: package:flutter_lints/flutter.yaml
 
 plugins:
-  kortex_lint: ^0.1.2
+  kortex_lint: ^0.2.0
 
 analyzer:
   language:

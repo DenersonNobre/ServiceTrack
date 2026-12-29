@@ -1,4 +1,4 @@
-// Adaptador do motor de renderização de PDF on-device (UC-05.01 / INV-05).
+﻿// Adaptador do motor de renderização de PDF on-device (UC-05.01 / INV-05).
 //
 // SRP: compilar o Laudo Técnico em PDF no padrão executivo Styleguide v2.1
 // (Deep Petrol Green #115E59) usando package:pdf dentro de Isolate.run(...).
@@ -6,7 +6,7 @@
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
-import 'package:kortex_lib/kortex_lib.dart';
+import 'package:kortex/kortex.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
