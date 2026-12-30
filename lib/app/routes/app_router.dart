@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
 import '../../modules/auth/auth_context.dart';
-import '../../modules/auth/features/auth_routes.dart';
 import '../../modules/checklists/ui/checklists_routes.dart';
 import '../../modules/customers/ui/customers_routes.dart';
 import '../../modules/home/ui/home_routes.dart';
@@ -31,7 +30,6 @@ final class AppRouter {
 
   final KortexRouter router;
   final AuthContext authContext;
-  AuthRoutes get authRoutes => authContext.routes;
   final HomeRoutes? homeRoutes;
   final CustomersRoutes? customersRoutes;
   final WorkOrdersRoutes? workOrdersRoutes;
@@ -82,18 +80,18 @@ final class AppRouter {
     return switch (settings.name) {
       AppRoutes.initial => const AppShell(),
       AppRoutes.onboarding => _asPage(
-        authRoutes.onboarding(
+        authContext.onboarding(
           onCompleted: () => _pushNamedReplacement(AppRoutes.home),
         ),
       ),
       AppRoutes.lock => _asPage(
-        authRoutes.lock(
+        authContext.lock(
           onUnlocked: () => _pushNamedReplacement(AppRoutes.home),
           onForgotPin: () => _pushNamed(AppRoutes.recovery),
         ),
       ),
       AppRoutes.recovery => _asPage(
-        authRoutes.recovery(
+        authContext.recovery(
           onRecovered: () => _popAndPushNamedReplacement(AppRoutes.home),
         ),
       ),
