@@ -55,6 +55,10 @@
 - **INV-05 (Autocontenção da Geração de PDF)**: O gerador de laudo técnico em PDF deve ser executado 100% no dispositivo (Isolate em background do Dart para não congelar a UI), sem requisição a nenhuma API externa.
 - **INV-06 (Imutabilidade Pós-Conclusão)**: Uma `WorkOrder` com status `COMPLETED` é travada para edições no banco local, assegurando a integridade do laudo emitido.
 
+### 3.1 Invariante Arquitetural
+
+- **INV-07 (Fronteira de Dependência da Aplicação)**: Nenhum arquivo em `lib/modules/**` pode importar qualquer arquivo de `lib/app/**`, por URI `package:service_track/app/...` ou caminho relativo. `app` pode importar módulos para compô-los; dependências compartilhadas usadas por módulos vivem em `core` ou são entregues aos módulos por portas explícitas.
+
 ---
 
 ## 4. Modelos de Domínio & Agregados
@@ -133,12 +137,15 @@ abstract class IAuthCredentialRepositoryPort {
 
 ### 5.1 Composition Root & Route Bindings
 
-- **`AppDependencies`** (`lib/app/app_dependencies.dart`) é o composition root: agrega portas/adaptadores e políticas e é injetado no `AppEntry`. Não é um service locator; dependências continuam explícitas por construtor.
+- **`AppModule`** (`lib/app/app_module.dart`) é o composition root Kortex: implementa `IKortexAppModule`, declara dependências globais em `coreProviders` e compõe os módulos. A implementação pode manter a classe `AppServices` como aggregate privado dentro de `app`, mas não a registra como `KortexProvider<AppServices>` global nem a passa a módulos; Kortex não exige essa unit. A raiz pode injetar o aggregate diretamente em componentes de `app`, como `AppController`; para `AuthContext` e factories de rotas dos módulos, extrai e passa somente as portas explícitas necessárias.
+- **Direção de dependência**: `app` conhece e compõe módulos; módulos não conhecem `app`. Shared UI/design tokens usados por módulos residem em `core`; serviços necessários a um módulo são passados como portas explícitas (`I...Port`) e adaptadores concretos são ligados na raiz ou na fronteira de integração apropriada.
+- **Composição Kortex**: providers globais entram em `IKortexAppModule.coreProviders`; cada `IKortexModule` declara repositories, use cases e controllers da feature. Kortex oferece esses contratos e não determina que exista uma classe `AppServices`.
 - **Cada módulo expõe `*Routes`** em `lib/modules/<modulo>/ui/` (ex.: `CustomersRoutes`, `ProfileRoutes`), recebendo apenas as portas que usa.
 - **`appScopedRoute<T, R>`** (`lib/core/ui/app_scoped_route.dart`) é o binding canônico para rota com um controller: encapsula `MaterialPageRoute`, `KortexScope`, `KortexProvider`, `readKortex` e auto-dispose.
 - **`KortexScope` manual** é exceção justificada para rotas com múltiplos providers; não é o padrão.
-- **`AppEntry`** mantém gate de rota inicial, lifecycle/relock e dispatch; não compõe controllers de módulo nem contém regra de negócio.
+- **Shell da aplicação** mantém gate de rota inicial, lifecycle/relock e dispatch; não importa detalhes internos de features além das APIs de composição/rotas dos módulos.
 - **GetX/service locator** permanecem proibidos (`AGENTS.md`).
+- **Gate arquitetural INV-07**: varrer `lib/modules/**/*.dart` e reprovar qualquer import de `lib/app/**`, absoluto ou relativo. A exceção para recursos compartilhados é movê-los para `core`, não criar allowlist.
 
 Decisão completa e plano de migração: [ADR-002](adr-002-app-shell-di-route-bindings.md).
 

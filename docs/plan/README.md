@@ -1,7 +1,7 @@
 # Plano Mestre de Implementação — ServiceTrack (Mobile Standalone)
 
 > **Responsável do Plano (DevOps / Arch)**: Denerson Nobre  
-> **Status Geral**: `Em execução — EPIC-00/01/02/03/05/06/07 concluídos; EPIC-04 implementado com E2E device verde (M2010J19CG, Android 10, 2026-11-25) e D-01/C-01 parcialmente mitigado (cifragem de campo AES-GCM; residual LGPD/full-db/iOS). EPIC-08 proposto (hardening residual, backup e compliance).`
+> **Status Geral**: `Em execução — EPIC-00/01/02/03/05/06/07 concluídos; EPIC-04 implementado com E2E device verde (M2010J19CG, Android 10, 2026-11-25) e D-01/C-01 parcialmente mitigado (cifragem de campo AES-GCM; residual LGPD/full-db/iOS). EPIC-08 em andamento; EPIC-09 proposto para fronteiras App/módulos.`
 >
 > **Arquitetura**: Flutter 100% Autocontido (Zero Backend / Zero Infraestrutura de Nuvem)  
 > **Referências**: [PRD](../product/PRD.md) \| [SPEC](../architecture/SPEC.md) \| [DESIGN](../architecture/DESIGN.md)
@@ -21,6 +21,7 @@
 | **06 — Hardening Técnico & Qualidade Transversal** | [epic-06-hardening-qualidade.md](epics/epic-06-hardening-qualidade.md) | EPIC00, EPIC03 | Média | `Concluído` |
 | **07 — Configurações & Políticas Locais** | [epic-07-configuracoes-politicas.md](epics/epic-07-configuracoes-politicas.md) | EPIC00, EPIC01 | Média | `Concluído (G4 c/ ressalvas)` |
 | **08 — Hardening Residual, Backup & Compliance Operacional** | [epic-08-hardening-residual-backup-compliance.md](epics/epic-08-hardening-residual-backup-compliance.md) | EPIC00, EPIC01, EPIC05, EPIC07 | Média | `Em andamento (UC-08.04 concluído localmente)` |
+| **09 — Fronteiras Arquiteturais entre App e Módulos** | [epic-09-boundaries-app-modules.md](epics/epic-09-boundaries-app-modules.md) | EPIC00, EPIC06 | Alta | `Proposto (UC-09.00 em documentação)` |
 
 ---
 
@@ -42,6 +43,7 @@ graph TD
     EPIC06["EPIC-06: Hardening Técnico & Qualidade Transversal"]:::ready
     EPIC07["EPIC-07: Configurações & Políticas Locais"]:::ready
     EPIC08["EPIC-08: Hardening Residual, Backup & Compliance"]:::blocked
+    EPIC09["EPIC-09: Fronteiras Arquiteturais App/Módulos"]:::ready
 
     EPIC00 --> EPIC01
     EPIC01 --> EPIC02
@@ -54,6 +56,8 @@ graph TD
     EPIC07 --> EPIC04
     EPIC05 --> EPIC08
     EPIC07 --> EPIC08
+    EPIC00 --> EPIC09
+    EPIC06 --> EPIC09
 ```
 
 ---
@@ -69,3 +73,4 @@ graph TD
 7. **EPIC06 (Hardening Técnico & Qualidade)**: Concluído — UC-06.01..06.05 (catálogos de falha + gate com prova negativa; tokens 48dp; `SignaturePadWidget` em Kortex com `setState` zero; `AppDependencies` + `*Routes`; `qa-review-v0.20.0.md`). A suíte tinha **210 testes verdes** no Gate 4 original; o checkpoint posterior registra 296.
 8. **EPIC05 (Laudo PDF & WhatsApp)**: Concluído (evidência local/device 2026-11-25). Gerador PDF, preview, share adapter, cache local, wiring em `AppPages`, `ReportDataAssembler`, histórico visual dedicado e asserções de conteúdo do PDF implementados; INV-05 validado on-device (M2010J19CG, Android 10). Ausência de congelamento de UI permanece observação qualitativa. Detalhes no [épico 05](epics/epic-05-laudo-pdf-share.md).
 9. **EPIC08 (Hardening Residual, Backup & Compliance — Em andamento)**: UC-08.04 concluído localmente (D-03 fechado por evidência; D-02 rotina reproduzível `security-audit.sh` + workflow Security Audit). Restam UC-08.01 (full-db/iOS/Keystore fabricante), UC-08.02 (RF-13 backup/export seguro), UC-08.03 (residual C-01 LGPD). Ver [épico 08](epics/epic-08-hardening-residual-backup-compliance.md).
+10. **EPIC09 (Fronteiras App/Módulos — Proposto)**: formaliza `INV-07`: `lib/modules/**` não importa `lib/app/**`. `UC-09.01` extrai tokens visuais; `.02` injeta a porta de prova de checklist; `.03`, serial após `.02` por compartilhar `AppModule`, injeta portas auth e remove `KortexProvider<AppServices>` de `coreProviders`. A classe `AppServices` pode permanecer interna à raiz, inclusive para injeção direta em `AppController`; o Kortex não exige essa unit. `.04` integra e adiciona gate estático. Ver [épico 09](epics/epic-09-boundaries-app-modules.md).
