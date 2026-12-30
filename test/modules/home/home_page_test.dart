@@ -1,17 +1,18 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/modules/home/ui/home_controller.dart';
-import 'package:service_track/modules/home/ui/home_page.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_controller.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_usecases.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_page.dart';
 import 'package:service_track/modules/work_orders/domain/ports/work_order_repository_port.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/work_order.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/work_order_status.dart';
 
 class _FakeWorkOrderRepository implements IWorkOrderRepositoryPort {
   _FakeWorkOrderRepository({List<WorkOrder>? initialData, this.failWith})
-      : _data = initialData ?? [];
+    : _data = initialData ?? [];
 
   final List<WorkOrder> _data;
   final String? failWith;
@@ -103,7 +104,7 @@ void main() {
     ) async {
       final repo = _FakeWorkOrderRepository();
       repo.completer = Completer<IResult<List<WorkOrder>, ValidationError>>();
-      controller = HomeController(repository: repo);
+      controller = HomeController(useCases: HomeUseCases(repo));
 
       await tester.pumpWidget(buildTestHarness(controller));
       await tester.pump();
@@ -117,26 +118,33 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsNothing);
     });
 
-    testWidgets('exibe mensagem de erro e botão Tentar novamente se repository falhar', (
+    testWidgets(
+      'exibe mensagem de erro e botão Tentar novamente se repository falhar',
+      (
+        tester,
+      ) async {
+        final repo = _FakeWorkOrderRepository(
+          failWith: 'Erro ao carregar banco',
+        );
+        controller = HomeController(useCases: HomeUseCases(repo));
+
+        await tester.pumpWidget(buildTestHarness(controller));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Erro ao carregar banco'), findsOneWidget);
+        expect(find.text('Tentar novamente'), findsOneWidget);
+
+        await tester.tap(find.text('Tentar novamente'));
+        await tester.pump();
+        expect(find.text('Erro ao carregar banco'), findsOneWidget);
+      },
+    );
+
+    testWidgets('renderiza painel com dados vazios (empty state)', (
       tester,
     ) async {
-      final repo = _FakeWorkOrderRepository(failWith: 'Erro ao carregar banco');
-      controller = HomeController(repository: repo);
-
-      await tester.pumpWidget(buildTestHarness(controller));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Erro ao carregar banco'), findsOneWidget);
-      expect(find.text('Tentar novamente'), findsOneWidget);
-
-      await tester.tap(find.text('Tentar novamente'));
-      await tester.pump();
-      expect(find.text('Erro ao carregar banco'), findsOneWidget);
-    });
-
-    testWidgets('renderiza painel com dados vazios (empty state)', (tester) async {
       final repo = _FakeWorkOrderRepository(initialData: []);
-      controller = HomeController(repository: repo);
+      controller = HomeController(useCases: HomeUseCases(repo));
 
       await tester.pumpWidget(buildTestHarness(controller));
       await tester.pumpAndSettle();
@@ -167,7 +175,7 @@ void main() {
           ),
         ],
       );
-      controller = HomeController(repository: repo);
+      controller = HomeController(useCases: HomeUseCases(repo));
 
       await tester.pumpWidget(buildTestHarness(controller));
       await tester.pumpAndSettle();
@@ -185,77 +193,80 @@ void main() {
       expect(workOrdersTapped, isTrue);
     });
 
-    testWidgets('abre o drawer e navega para clientes, ordens, checklists, perfil e configs', (
-      tester,
-    ) async {
-      final repo = _FakeWorkOrderRepository(initialData: []);
-      controller = HomeController(repository: repo);
+    testWidgets(
+      'abre o drawer e navega para clientes, ordens, checklists, perfil e configs',
+      (
+        tester,
+      ) async {
+        final repo = _FakeWorkOrderRepository(initialData: []);
+        controller = HomeController(useCases: HomeUseCases(repo));
 
-      await tester.pumpWidget(buildTestHarness(controller));
-      await tester.pumpAndSettle();
+        await tester.pumpWidget(buildTestHarness(controller));
+        await tester.pumpAndSettle();
 
-      // Abrir o Drawer
-      final ScaffoldState state = tester.firstState(find.byType(Scaffold));
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Abrir o Drawer
+        final ScaffoldState state = tester.firstState(find.byType(Scaffold));
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      expect(find.text('ServiceTrack'), findsWidgets);
-      expect(find.text('Gestão de visitas técnicas'), findsOneWidget);
+        expect(find.text('ServiceTrack'), findsWidgets);
+        expect(find.text('Gestão de visitas técnicas'), findsOneWidget);
 
-      // Tap Clientes
-      await tester.tap(find.byKey(const Key('drawer-customers')));
-      await tester.pumpAndSettle();
-      expect(customersTapped, isTrue);
+        // Tap Clientes
+        await tester.tap(find.byKey(const Key('drawer-customers')));
+        await tester.pumpAndSettle();
+        expect(customersTapped, isTrue);
 
-      // Reabrir Drawer
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Reabrir Drawer
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      // Tap Ordens de Serviço
-      await tester.tap(find.byKey(const Key('drawer-work-orders')));
-      await tester.pumpAndSettle();
-      expect(workOrdersTapped, isTrue);
+        // Tap Ordens de Serviço
+        await tester.tap(find.byKey(const Key('drawer-work-orders')));
+        await tester.pumpAndSettle();
+        expect(workOrdersTapped, isTrue);
 
-      // Reabrir Drawer
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Reabrir Drawer
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      // Tap Modelos de Checklist
-      await tester.tap(find.byKey(const Key('drawer-checklists')));
-      await tester.pumpAndSettle();
-      expect(checklistsTapped, isTrue);
+        // Tap Modelos de Checklist
+        await tester.tap(find.byKey(const Key('drawer-checklists')));
+        await tester.pumpAndSettle();
+        expect(checklistsTapped, isTrue);
 
-      // Reabrir Drawer
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Reabrir Drawer
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      // Tap Histórico de Laudos
-      await tester.tap(find.byKey(const Key('drawer-report-history')));
-      await tester.pumpAndSettle();
-      expect(reportHistoryTapped, isTrue);
+        // Tap Histórico de Laudos
+        await tester.tap(find.byKey(const Key('drawer-report-history')));
+        await tester.pumpAndSettle();
+        expect(reportHistoryTapped, isTrue);
 
-      // Reabrir Drawer
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Reabrir Drawer
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      // Tap Perfil comercial
-      await tester.tap(find.byKey(const Key('drawer-profile')));
-      await tester.pumpAndSettle();
-      expect(profileTapped, isTrue);
+        // Tap Perfil comercial
+        await tester.tap(find.byKey(const Key('drawer-profile')));
+        await tester.pumpAndSettle();
+        expect(profileTapped, isTrue);
 
-      // Reabrir Drawer
-      state.openDrawer();
-      await tester.pumpAndSettle();
+        // Reabrir Drawer
+        state.openDrawer();
+        await tester.pumpAndSettle();
 
-      // Tap Configurações
-      await tester.tap(find.byKey(const Key('drawer-settings')));
-      await tester.pumpAndSettle();
-      expect(settingsTapped, isTrue);
-    });
+        // Tap Configurações
+        await tester.tap(find.byKey(const Key('drawer-settings')));
+        await tester.pumpAndSettle();
+        expect(settingsTapped, isTrue);
+      },
+    );
 
     testWidgets('tocar em cards de KPI chama onWorkOrders', (tester) async {
       final repo = _FakeWorkOrderRepository(initialData: []);
-      controller = HomeController(repository: repo);
+      controller = HomeController(useCases: HomeUseCases(repo));
 
       await tester.pumpWidget(buildTestHarness(controller));
       await tester.pumpAndSettle();
@@ -268,7 +279,7 @@ void main() {
       'renderiza BottomNavigationBar com 4 itens e dispara callbacks correspondentes',
       (tester) async {
         final repo = _FakeWorkOrderRepository(initialData: []);
-        controller = HomeController(repository: repo);
+        controller = HomeController(useCases: HomeUseCases(repo));
 
         await tester.pumpWidget(buildTestHarness(controller));
         await tester.pumpAndSettle();

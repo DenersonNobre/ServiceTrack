@@ -3,19 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../app/app_services.dart';
-import '../../core/ui/app_scoped_route.dart';
-import 'domain/ports/auth_credential_repository_port.dart';
-import 'domain/ports/biometric_auth_port.dart';
-import 'features/presentation/lock/lock_controller.dart';
-import 'features/presentation/lock/lock_page.dart';
-import 'features/presentation/lock/lock_usecases.dart';
-import 'features/presentation/onboarding/onboarding_controller.dart';
-import 'features/presentation/onboarding/onboarding_page.dart';
-import 'features/presentation/onboarding/onboarding_usecases.dart';
-import 'features/presentation/recovery/pin_recovery_controller.dart';
-import 'features/presentation/recovery/pin_recovery_page.dart';
-import 'features/presentation/recovery/pin_recovery_usecases.dart';
+import 'package:service_track/app/app_services.dart';
+import 'package:service_track/core/.index.dart';
+
+import 'domain/.index.dart';
+import 'features/.index.dart';
 
 /// Kortex module composition and route bindings for local authentication.
 ///
@@ -41,7 +33,9 @@ final class AuthContext extends IKortexModule {
   /// Route for initial account setup.
   Route<void> onboarding({required VoidCallback onCompleted}) {
     return appScopedRoute<OnboardingController, void>(
-      create: (_) => _createOnboardingController(onCompleted: onCompleted),
+      create: (_) => _createOnboardingController(
+        onCompleted: onCompleted,
+      ),
       builder: (_, _) => const OnboardingPage(),
     );
   }
@@ -51,7 +45,9 @@ final class AuthContext extends IKortexModule {
     return KortexScope(
       providers: [
         KortexProvider<OnboardingController>(
-          create: (_) => _createOnboardingController(onCompleted: onCompleted),
+          create: (_) => _createOnboardingController(
+            onCompleted: onCompleted,
+          ),
           dispose: (controller) => controller.dispose(),
         ),
       ],
@@ -110,9 +106,13 @@ final class AuthContext extends IKortexModule {
     required VoidCallback onCompleted,
   }) {
     return OnboardingController(
-      useCases: OnboardingUseCases(credentialRepository),
+      useCases: OnboardingUseCases(
+        credentialRepository,
+      ),
       onCompleted: () {
-        unawaited(credentialRepository.markUnlocked());
+        unawaited(
+          credentialRepository.markUnlocked(),
+        );
         onCompleted();
       },
     );

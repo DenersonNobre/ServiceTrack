@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
 import 'home_controller.dart';
-import 'widgets/home_drawer.dart';
-import 'widgets/home_kpi_grid.dart';
-import 'widgets/home_upcoming_section.dart';
+import 'home_drawer.dart';
+import 'home_kpi_grid.dart';
+import 'home_upcoming_section.dart';
 
 /// Tela principal após desbloqueio do aplicativo.
 final class HomePage extends IKortexPage<HomeController> {
@@ -137,7 +137,10 @@ final class HomePage extends IKortexPage<HomeController> {
             return RefreshIndicator(
               onRefresh: controller.load,
               child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
                 children: [
                   Text(
                     'Painel do dia',

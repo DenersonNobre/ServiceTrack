@@ -4,7 +4,7 @@ import 'package:kortex/kortex.dart';
 import '../modules/auth/auth_context.dart';
 import '../modules/checklists/ui/checklists_routes.dart';
 import '../modules/customers/ui/customers_routes.dart';
-import '../modules/home/ui/home_routes.dart';
+import '../modules/home/home_context.dart';
 import '../modules/profile/ui/profile_routes.dart';
 import '../modules/reports/ui/reports_routes.dart';
 import '../modules/schedule/ui/schedule_routes.dart';
@@ -41,15 +41,16 @@ class AppModule implements IKortexAppModule {
 
     final db = _services.database;
     authContext = AuthContext.fromServices(_services);
+    homeContext = db == null
+        ? null
+        : HomeContext.fromDatabase(
+            db,
+            documentCipher: _services.documentCipher,
+          );
     appRouter = AppRouter(
       router: this.router,
       authContext: authContext,
-      homeRoutes: db == null
-          ? null
-          : HomeRoutes.fromDatabase(
-              db,
-              documentCipher: _services.documentCipher,
-            ),
+      homeRoutes: homeContext,
       customersRoutes: db == null ? null : CustomersRoutes.fromDatabase(db),
       workOrdersRoutes: db == null
           ? null
@@ -81,6 +82,7 @@ class AppModule implements IKortexAppModule {
   final AppServices _services;
   final AppController? controller;
   late final AuthContext authContext;
+  late final HomeContext? homeContext;
 
   /// Router instance shared with the application controller and pages.
   final KortexRouter router;
@@ -110,7 +112,10 @@ class AppModule implements IKortexAppModule {
   ];
 
   @override
-  List<IKortexModule> get modules => [authContext];
+  List<IKortexModule> get modules => [
+    authContext,
+    if (homeContext case final HomeContext home) home,
+  ];
 
   @override
   KortexProvider<T> bind<T extends Object>(

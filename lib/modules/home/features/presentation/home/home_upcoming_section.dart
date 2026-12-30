@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../work_orders/domain/value_objects/work_order.dart';
-import '../../../work_orders/domain/value_objects/work_order_status.dart';
+import '../../../../work_orders/domain/value_objects/work_order.dart';
+import '../../../../work_orders/domain/value_objects/work_order_status.dart';
 
 /// Seção com a lista das próximas visitas da Home.
 final class HomeUpcomingSection extends StatelessWidget {
@@ -87,7 +87,8 @@ final class HomeUpcomingCard extends StatelessWidget {
                       children: [
                         Text(
                           workOrder.serviceDescription,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
                           maxLines: 1,
@@ -96,8 +97,11 @@ final class HomeUpcomingCard extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           dateFmt.format(local),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
                               ),
                         ),
                       ],

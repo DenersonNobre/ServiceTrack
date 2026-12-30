@@ -1,8 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/modules/home/ui/home_page.dart';
-import 'package:service_track/modules/home/ui/home_routes.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_page.dart';
+import 'package:service_track/modules/home/home_context.dart';
 import 'package:service_track/modules/work_orders/domain/ports/work_order_repository_port.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/work_order.dart';
 
@@ -56,7 +56,9 @@ void main() {
       expect(find.byType(HomePage), findsOneWidget);
     });
 
-    testWidgets('homeWidget() monta HomePage com KortexScope provido', (tester) async {
+    testWidgets('homeWidget() monta HomePage com KortexScope provido', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: routes.homeWidget(

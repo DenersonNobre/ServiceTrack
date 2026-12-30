@@ -1,8 +1,10 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
-import 'package:service_track/modules/home/ui/home_controller.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_controller.dart';
+import 'package:service_track/modules/home/features/presentation/home/home_usecases.dart';
+import 'package:service_track/modules/home/features/usecases/home_read_query.dart';
 import 'package:service_track/modules/work_orders/domain/ports/work_order_repository_port.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/work_order.dart';
 import 'package:service_track/modules/work_orders/domain/value_objects/work_order_status.dart';
@@ -52,7 +54,7 @@ void main() {
         repo.findAllCompleter =
             Completer<IResult<List<WorkOrder>, ValidationError>>();
 
-        final controller = HomeController(repository: repo);
+        final controller = HomeController(useCases: HomeUseCases(repo));
 
         // Inicia a carga assíncrona
         final loadFuture = controller.load();
@@ -70,29 +72,34 @@ void main() {
       },
     );
 
-    test('load() aborta imediatamente se controller já estiver disposed', () async {
-      final repo = _FakeWorkOrderRepository();
-      final controller = HomeController(repository: repo);
+    test(
+      'load() aborta imediatamente se controller já estiver disposed',
+      () async {
+        final repo = _FakeWorkOrderRepository();
+        final controller = HomeController(useCases: HomeUseCases(repo));
 
-      controller.dispose();
+        controller.dispose();
 
-      // Chamada a load com controller já disposed não deve tentar mutar loading nem chamar repo
-      await expectLater(controller.load(), completes);
-    });
+        // Chamada a load com controller já disposed não deve tentar mutar loading nem chamar repo
+        await expectLater(controller.load(), completes);
+      },
+    );
 
     test(
       'load() captura exceções não tratadas do repositório, preenche error e desliga loading',
       () async {
         final repo = _FakeWorkOrderRepository();
         repo.findAllError = Exception('Falha de conexão com SQLite');
-        final controller = HomeController(repository: repo);
+        final controller = HomeController(useCases: HomeUseCases(repo));
 
         await controller.load();
 
         expect(controller.loading.value, isFalse);
         expect(
           controller.error.value,
-          contains('Falha ao carregar dados: Exception: Falha de conexão com SQLite'),
+          contains(
+            'Falha ao carregar dados: Exception: Falha de conexão com SQLite',
+          ),
         );
       },
     );
@@ -105,7 +112,7 @@ void main() {
       final tomorrow = DateTime(2026, 11, 24, 9, 0);
       final yesterday = DateTime(2026, 11, 22, 9, 0);
 
-      final data = HomeController.compute([
+      final data = HomeReadQuery.compute([
         _wo(id: '1', status: WorkOrderStatus.scheduled, scheduledAt: today),
         _wo(
           id: '2',
@@ -140,7 +147,7 @@ void main() {
         ),
       );
 
-      final data = HomeController.compute(items, now);
+      final data = HomeReadQuery.compute(items, now);
 
       expect(data.upcoming, hasLength(5));
       expect(data.upcoming.first.id, '0');
