@@ -9,7 +9,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'onboarding_controller.dart';
 
 /// Página de onboarding com cadastro de credenciais locais.
@@ -21,7 +22,7 @@ final class OnboardingPage extends IKortexPage<OnboardingController> {
   Widget buildPage(BuildContext context) {
     final controller = this.controller;
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -47,15 +48,16 @@ final class OnboardingPage extends IKortexPage<OnboardingController> {
                         'Crie seu acesso',
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: AppColors.gray900,
+                              color: context.serviceTrackColors.gray900,
                               fontWeight: FontWeight.w700,
                             ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         'Configure seus dados para proteger o app e personalizar seus laudos.',
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: AppColors.gray700),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: context.serviceTrackColors.gray700,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       _Field(
@@ -98,15 +100,17 @@ final class OnboardingPage extends IKortexPage<OnboardingController> {
                       if (controller.submitError.value != null) ...[
                         Text(
                           controller.submitError.value!,
-                          style: const TextStyle(color: AppColors.error),
+                          style: TextStyle(
+                            color: context.serviceTrackColors.error,
+                          ),
                         ),
                         const SizedBox(height: 12),
                       ],
                       if (controller.submitted.value) ...[
-                        const Text(
+                        Text(
                           'Conta criada com sucesso.',
                           style: TextStyle(
-                            color: AppColors.primaryAction,
+                            color: context.serviceTrackColors.primaryAction,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -117,7 +121,8 @@ final class OnboardingPage extends IKortexPage<OnboardingController> {
                         child: FilledButton(
                           key: const Key('onboarding-submit'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.primaryAction,
+                            backgroundColor:
+                                context.serviceTrackColors.primaryAction,
                             foregroundColor: Colors.white,
                             minimumSize: const Size.fromHeight(48),
                             shape: RoundedRectangleBorder(
@@ -185,7 +190,7 @@ final class _Field extends StatelessWidget {
         labelText: label,
         errorText: error,
         filled: true,
-        fillColor: AppColors.surfaceCard,
+        fillColor: context.serviceTrackColors.surfaceCard,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,
@@ -193,16 +198,20 @@ final class _Field extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 48),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(
+            color: context.serviceTrackColors.border,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(
+            color: context.serviceTrackColors.border,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(
-            color: AppColors.primaryAction,
+          borderSide: BorderSide(
+            color: context.serviceTrackColors.primaryAction,
             width: 1.5,
           ),
         ),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/customers/data/memory_customer_repository.dart';
@@ -7,19 +10,29 @@ import 'package:service_track/modules/customers/ui/detail/customer_detail_contro
 import 'package:service_track/modules/customers/ui/detail/customer_detail_page.dart';
 
 void main() {
-  testWidgets('UC-02.04 - exibe detalhes do cliente e histórico vazio', (tester) async {
+  testWidgets('UC-02.04 - exibe detalhes do cliente e histórico vazio', (
+    tester,
+  ) async {
     final repo = MemoryCustomerRepository();
-    await repo.save(Customer.tryCreate(
-      id: 'c1', name: 'Maria Silva', document: '52998224725',
-      whatsapp: '11999998888', email: 'maria@exemplo.com', notes: 'Obs',
-    ).getOrNull()!);
+    await repo.save(
+      Customer.tryCreate(
+        id: 'c1',
+        name: 'Maria Silva',
+        document: '52998224725',
+        whatsapp: '11999998888',
+        email: 'maria@exemplo.com',
+        notes: 'Obs',
+      ).getOrNull()!,
+    );
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: KortexScope(
           providers: [
             KortexProvider<CustomerDetailController>(
-              create: (_) => CustomerDetailController(repository: repo, customerId: 'c1'),
+              create: (_) =>
+                  CustomerDetailController(repository: repo, customerId: 'c1'),
               dispose: (c) => c.dispose(),
             ),
           ],

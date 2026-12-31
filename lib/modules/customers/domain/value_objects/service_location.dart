@@ -17,12 +17,18 @@ final class LocationLabel {
     final normalized = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normalized.isEmpty) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidLocationLabel, message: 'Informe um rótulo para o local.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidLocationLabel,
+          message: 'Informe um rótulo para o local.',
+        ),
       );
     }
     if (normalized.length > 60) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidLocationLabel, message: 'Rótulo do local muito longo.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidLocationLabel,
+          message: 'Rótulo do local muito longo.',
+        ),
       );
     }
     return Success(LocationLabel._(normalized));
@@ -42,7 +48,10 @@ final class BrazilianCep {
     if (digits.isEmpty) return const Success(null);
     if (!CepValidator.isValid(digits)) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidCep, message: 'CEP inválido.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidCep,
+          message: 'CEP inválido.',
+        ),
       );
     }
     return Success(BrazilianCep._(digits));
@@ -92,7 +101,10 @@ final class ServiceLocation {
   }) {
     if (id.trim().isEmpty || customerId.trim().isEmpty) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidLocationId, message: 'Identificador inválido.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidLocationId,
+          message: 'Identificador inválido.',
+        ),
       );
     }
     final labelR = LocationLabel.tryCreate(label);
@@ -104,22 +116,27 @@ final class ServiceLocation {
     final cityN = city.trim();
     if (streetN.isEmpty || cityN.isEmpty) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidAddress, message: 'Informe logradouro e cidade.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidAddress,
+          message: 'Informe logradouro e cidade.',
+        ),
       );
     }
 
-    return Success(ServiceLocation._(
-      id: id.trim(),
-      customerId: customerId.trim(),
-      label: labelR.getOrNull()!,
-      street: streetN,
-      number: number.trim(),
-      neighborhood: neighborhood.trim(),
-      city: cityN,
-      state: state.trim().toUpperCase(),
-      cep: cepR.getOrNull(),
-      reference: reference.trim(),
-    ));
+    return Success(
+      ServiceLocation._(
+        id: id.trim(),
+        customerId: customerId.trim(),
+        label: labelR.getOrNull()!,
+        street: streetN,
+        number: number.trim(),
+        neighborhood: neighborhood.trim(),
+        city: cityN,
+        state: state.trim().toUpperCase(),
+        cep: cepR.getOrNull(),
+        reference: reference.trim(),
+      ),
+    );
   }
 
   @override

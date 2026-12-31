@@ -12,12 +12,15 @@ import '../domain/value_objects/service_location.dart';
 import 'service_location_migration.dart';
 
 /// Repositório SQLite de locais de atendimento.
-final class ServiceLocationSqliteRepository implements IServiceLocationRepositoryPort {
+final class ServiceLocationSqliteRepository
+    implements IServiceLocationRepositoryPort {
   ServiceLocationSqliteRepository({required this.provider});
   final SqliteProvider provider;
 
   @override
-  Future<IResult<ServiceLocation, ValidationError>> save(ServiceLocation location) async {
+  Future<IResult<ServiceLocation, ValidationError>> save(
+    ServiceLocation location,
+  ) async {
     try {
       final db = await provider.db;
       final now = DateTime.now().toUtc().toIso8601String();
@@ -45,17 +48,27 @@ final class ServiceLocationSqliteRepository implements IServiceLocationRepositor
         await db.insert(ServiceLocationMigration.table, data);
         return Success(location);
       }
-      await db.update(ServiceLocationMigration.table, data, where: 'id = ?', whereArgs: [location.id]);
+      await db.update(
+        ServiceLocationMigration.table,
+        data,
+        where: 'id = ?',
+        whereArgs: [location.id],
+      );
       return Success(location);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.locationPersistence, message: 'Não foi possível salvar o local.'),
+        ValidationError(
+          code: ICustomerFailureCodes.locationPersistence,
+          message: 'Não foi possível salvar o local.',
+        ),
       );
     }
   }
 
   @override
-  Future<IResult<List<ServiceLocation>, ValidationError>> findByCustomerId(String customerId) async {
+  Future<IResult<List<ServiceLocation>, ValidationError>> findByCustomerId(
+    String customerId,
+  ) async {
     try {
       final db = await provider.db;
       final rows = await db.query(
@@ -73,7 +86,10 @@ final class ServiceLocationSqliteRepository implements IServiceLocationRepositor
       return Success(locations);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.locationPersistence, message: 'Não foi possível carregar os locais.'),
+        ValidationError(
+          code: ICustomerFailureCodes.locationPersistence,
+          message: 'Não foi possível carregar os locais.',
+        ),
       );
     }
   }
@@ -82,11 +98,18 @@ final class ServiceLocationSqliteRepository implements IServiceLocationRepositor
   Future<IResult<bool, ValidationError>> delete(String id) async {
     try {
       final db = await provider.db;
-      await db.delete(ServiceLocationMigration.table, where: 'id = ?', whereArgs: [id]);
+      await db.delete(
+        ServiceLocationMigration.table,
+        where: 'id = ?',
+        whereArgs: [id],
+      );
       return const Success(true);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.locationPersistence, message: 'Não foi possível remover o local.'),
+        ValidationError(
+          code: ICustomerFailureCodes.locationPersistence,
+          message: 'Não foi possível remover o local.',
+        ),
       );
     }
   }

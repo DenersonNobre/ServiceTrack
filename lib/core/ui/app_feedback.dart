@@ -5,23 +5,35 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'service_track_colors.dart';
 
 /// Utilitário de feedback visual padronizado para telas do ServiceTrack.
 abstract final class AppFeedback {
-  /// Exibe uma mensagem de erro com destaque semântico [AppColors.error].
+  /// Exibe uma mensagem de erro com destaque semântico [context.serviceTrackColors.error].
   static void showError(BuildContext context, String message) {
-    _show(context, message: message, backgroundColor: AppColors.error);
+    _show(
+      context,
+      message: message,
+      backgroundColor: context.serviceTrackColors.error,
+    );
   }
 
-  /// Exibe uma mensagem de sucesso com destaque [AppColors.primaryAction].
+  /// Exibe uma mensagem de sucesso com destaque [context.serviceTrackColors.primaryAction].
   static void showSuccess(BuildContext context, String message) {
-    _show(context, message: message, backgroundColor: AppColors.primaryAction);
+    _show(
+      context,
+      message: message,
+      backgroundColor: context.serviceTrackColors.primaryAction,
+    );
   }
 
-  /// Exibe uma mensagem informativa neutra com destaque [AppColors.gray900].
+  /// Exibe uma mensagem informativa neutra com destaque [context.serviceTrackColors.gray900].
   static void showInfo(BuildContext context, String message) {
-    _show(context, message: message, backgroundColor: AppColors.gray900);
+    _show(
+      context,
+      message: message,
+      backgroundColor: context.serviceTrackColors.gray900,
+    );
   }
 
   static void _show(

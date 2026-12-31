@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'report_history_controller.dart';
 
 /// Tela de histórico de laudos técnicos.
@@ -22,19 +22,21 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
     controller.ensureLoaded();
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
         title: const Text('Histórico de Laudos'),
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.gray900,
+        backgroundColor: context.serviceTrackColors.surface,
+        foregroundColor: context.serviceTrackColors.gray900,
         elevation: 0,
       ),
       body: SafeArea(
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: AppColors.primaryAction),
+              return Center(
+                child: CircularProgressIndicator(
+                  color: context.serviceTrackColors.primaryAction,
+                ),
               );
             }
 
@@ -46,18 +48,18 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline,
                         size: 56,
-                        color: AppColors.error,
+                        color: context.serviceTrackColors.error,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         error,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
-                          color: AppColors.gray900,
+                          color: context.serviceTrackColors.gray900,
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -66,7 +68,8 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                         child: FilledButton.icon(
                           key: const Key('report-history-retry'),
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.primaryAction,
+                            backgroundColor:
+                                context.serviceTrackColors.primaryAction,
                             foregroundColor: Colors.white,
                             minimumSize: kMinTouchTargetSize,
                           ),
@@ -83,32 +86,34 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
 
             final items = controller.items.value;
             if (items.isEmpty) {
-              return const Center(
+              return Center(
                 child: Padding(
-                  padding: EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(24),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.picture_as_pdf_outlined,
                         size: 64,
-                        color: AppColors.gray500,
+                        color: context.serviceTrackColors.gray500,
                       ),
-                      SizedBox(height: 16),
+                      const SizedBox(height: 16),
                       Text(
                         'Nenhum laudo disponível.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.gray900,
+                          color: context.serviceTrackColors.gray900,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         'Conclua uma Ordem de Serviço para gerar e reabrir laudos aqui.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: AppColors.gray500),
+                        style: TextStyle(
+                          color: context.serviceTrackColors.gray500,
+                        ),
                       ),
                     ],
                   ),
@@ -124,10 +129,12 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                 final item = items[index];
                 return Card(
                   key: Key('report-history-item-${item.workOrderId}'),
-                  color: AppColors.surfaceCard,
+                  color: context.serviceTrackColors.surfaceCard,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(
+                      color: context.serviceTrackColors.border,
+                    ),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -139,10 +146,11 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                             Expanded(
                               child: Text(
                                 'OS #${item.workOrderId}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: AppColors.primaryAction,
+                                  color:
+                                      context.serviceTrackColors.primaryAction,
                                 ),
                               ),
                             ),
@@ -152,18 +160,19 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.successBg,
+                                color: context.serviceTrackColors.successBg,
                                 borderRadius: BorderRadius.circular(6),
                                 border: Border.all(
-                                  color: AppColors.successBorder,
+                                  color:
+                                      context.serviceTrackColors.successBorder,
                                 ),
                               ),
                               child: Text(
                                 item.status,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: AppColors.successText,
+                                  color: context.serviceTrackColors.successText,
                                 ),
                               ),
                             ),
@@ -172,10 +181,10 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                         const SizedBox(height: 8),
                         Text(
                           item.serviceDescription,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.gray900,
+                            color: context.serviceTrackColors.gray900,
                           ),
                         ),
                         if (item.customerName != null &&
@@ -183,20 +192,26 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                           const SizedBox(height: 4),
                           Text(
                             'Cliente: ${item.customerName}',
-                            style: const TextStyle(color: AppColors.gray700),
+                            style: TextStyle(
+                              color: context.serviceTrackColors.gray700,
+                            ),
                           ),
                         ],
                         const SizedBox(height: 4),
                         Text(
                           'Agendada: ${item.scheduledDateFormatted}',
-                          style: const TextStyle(color: AppColors.gray700),
+                          style: TextStyle(
+                            color: context.serviceTrackColors.gray700,
+                          ),
                         ),
                         if (item.completedDateFormatted != null &&
                             item.completedDateFormatted!.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(
                             'Conclusão: ${item.completedDateFormatted}',
-                            style: const TextStyle(color: AppColors.gray700),
+                            style: TextStyle(
+                              color: context.serviceTrackColors.gray700,
+                            ),
                           ),
                         ],
                         const SizedBox(height: 12),
@@ -209,7 +224,8 @@ final class ReportHistoryPage extends IKortexPage<ReportHistoryController> {
                                 'report-history-open-${item.workOrderId}',
                               ),
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.primaryAction,
+                                backgroundColor:
+                                    context.serviceTrackColors.primaryAction,
                                 foregroundColor: Colors.white,
                                 minimumSize: kMinTouchTargetSize,
                               ),

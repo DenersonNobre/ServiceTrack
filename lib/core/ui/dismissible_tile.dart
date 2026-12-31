@@ -5,7 +5,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'service_track_colors.dart';
 
 /// Item de lista com swipe para exclusão e confirmação.
 class DismissibleTile extends StatelessWidget {
@@ -52,7 +52,7 @@ class DismissibleTile extends StatelessWidget {
     return Dismissible(
       key: itemKey,
       direction: DismissDirection.endToStart,
-      background: background ?? _buildDefaultBackground(),
+      background: background ?? _buildDefaultBackground(context),
       confirmDismiss: (direction) async {
         if (onConfirmDismiss != null) {
           final customResult = await onConfirmDismiss!();
@@ -72,9 +72,9 @@ class DismissibleTile extends StatelessWidget {
     );
   }
 
-  Widget _buildDefaultBackground() {
+  Widget _buildDefaultBackground(BuildContext context) {
     return Card(
-      color: AppColors.error,
+      color: context.serviceTrackColors.error,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -114,7 +114,7 @@ class DismissibleTile extends StatelessWidget {
           ),
           FilledButton(
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.error,
+              backgroundColor: context.serviceTrackColors.error,
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),

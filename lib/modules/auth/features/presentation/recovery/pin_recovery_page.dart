@@ -8,8 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../../app/theme/app_colors.dart';
-import '../../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../lock/widgets/pin_keypad.dart';
 import 'pin_recovery_controller.dart';
 
@@ -22,9 +22,9 @@ final class PinRecoveryPage extends IKortexPage<PinRecoveryController> {
   Widget buildPage(BuildContext context) {
     final controller = this.controller;
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Recuperar PIN'),
       ),
       body: SafeArea(
@@ -72,7 +72,7 @@ class _ChooseMethod extends StatelessWidget {
         Text(
           'Esqueceu seu PIN?',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            color: AppColors.gray900,
+            color: context.serviceTrackColors.gray900,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -86,7 +86,7 @@ class _ChooseMethod extends StatelessWidget {
           child: FilledButton(
             key: const Key('recover-master-password'),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
             ),
@@ -114,7 +114,7 @@ class _ChooseMethod extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             controller.pinError.value!,
-            style: const TextStyle(color: AppColors.error),
+            style: TextStyle(color: context.serviceTrackColors.error),
           ),
         ],
       ],
@@ -140,7 +140,7 @@ class _MasterPassword extends StatelessWidget {
           decoration: InputDecoration(
             errorText: controller.passwordError.value,
             filled: true,
-            fillColor: AppColors.surfaceCard,
+            fillColor: context.serviceTrackColors.surfaceCard,
             constraints: const BoxConstraints(minHeight: 48),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -151,7 +151,7 @@ class _MasterPassword extends StatelessWidget {
           child: FilledButton(
             key: const Key('recover-password-submit'),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(48),
             ),
@@ -192,7 +192,7 @@ class _NewPin extends StatelessWidget {
         Text(
           'Cadastre um novo PIN',
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            color: AppColors.gray900,
+            color: context.serviceTrackColors.gray900,
             fontWeight: FontWeight.w700,
           ),
         ),
@@ -204,15 +204,17 @@ class _NewPin extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             controller.pinError.value!,
-            style: const TextStyle(color: AppColors.error),
+            style: TextStyle(color: context.serviceTrackColors.error),
           ),
         ],
         const SizedBox(height: 16),
         if (controller.loading.value)
-          const Center(
+          Center(
             child: Padding(
-              padding: EdgeInsets.all(16),
-              child: CircularProgressIndicator(color: AppColors.primaryAction),
+              padding: const EdgeInsets.all(16),
+              child: CircularProgressIndicator(
+                color: context.serviceTrackColors.primaryAction,
+              ),
             ),
           )
         else
@@ -236,11 +238,15 @@ class _Done extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        Icon(Icons.check_circle, color: AppColors.primaryAction, size: 48),
-        SizedBox(height: 12),
-        Text('PIN redefinido com sucesso.'),
+        Icon(
+          Icons.check_circle,
+          color: context.serviceTrackColors.primaryAction,
+          size: 48,
+        ),
+        const SizedBox(height: 12),
+        const Text('PIN redefinido com sucesso.'),
       ],
     );
   }
@@ -261,8 +267,13 @@ class _PinDots extends StatelessWidget {
           width: 14,
           height: 14,
           decoration: BoxDecoration(
-            color: filled ? AppColors.primaryAction : Colors.transparent,
-            border: Border.all(color: AppColors.primaryAction, width: 1.5),
+            color: filled
+                ? context.serviceTrackColors.primaryAction
+                : Colors.transparent,
+            border: Border.all(
+              color: context.serviceTrackColors.primaryAction,
+              width: 1.5,
+            ),
             shape: BoxShape.circle,
           ),
         );

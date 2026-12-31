@@ -88,9 +88,9 @@ class AppController extends IKortexController with WidgetsBindingObserver {
     ).execute();
 
     return switch (route) {
-      AppEntryRoute.onboarding => AppRoutes.onboarding,
-      AppEntryRoute.lock => AppRoutes.lock,
-      AppEntryRoute.home => AppRoutes.home,
+      AppEntryRoute.onboarding => IAppRoutes.onboarding,
+      AppEntryRoute.lock => IAppRoutes.lock,
+      AppEntryRoute.home => IAppRoutes.home,
     };
   }
 
@@ -116,7 +116,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
       return;
     }
 
-    router.goRouter.go(AppRoutes.lock);
+    router.goRouter.go(IAppRoutes.lock);
   }
 
   /// Replaces the current location after resolving the application entry.

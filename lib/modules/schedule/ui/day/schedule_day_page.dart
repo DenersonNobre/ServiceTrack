@@ -5,9 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_status_badge.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../work_orders/domain/value_objects/work_order.dart';
 import '../../../work_orders/domain/value_objects/work_order_status.dart';
 import 'schedule_day_controller.dart';
@@ -57,9 +56,9 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
     controller.ensureLoaded();
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Agenda Diária'),
         actions: [
           TextButton.icon(
@@ -67,7 +66,7 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
             icon: const Icon(Icons.today_outlined, size: 20),
             label: const Text('Hoje'),
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryAction,
+              foregroundColor: context.serviceTrackColors.primaryAction,
               minimumSize: const Size(48, 48),
             ),
             onPressed: controller.jumpToToday,
@@ -87,7 +86,9 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
                 children: [
                   Text(
                     controller.error.value!,
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(
+                      color: context.serviceTrackColors.error,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton(
@@ -101,10 +102,13 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
 
           return Column(
             children: [
-              _buildDateNavigation(controller),
-              const Divider(height: 1, color: AppColors.border),
+              _buildDateNavigation(context, controller),
+              Divider(
+                height: 1,
+                color: context.serviceTrackColors.border,
+              ),
               Expanded(
-                child: _buildTimeline(controller),
+                child: _buildTimeline(context, controller),
               ),
             ],
           );
@@ -113,7 +117,10 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
     );
   }
 
-  Widget _buildDateNavigation(ScheduleDayController controller) {
+  Widget _buildDateNavigation(
+    BuildContext context,
+    ScheduleDayController controller,
+  ) {
     final date = controller.selectedDate.value;
     final weekday = _weekDayNames[date.weekday] ?? '';
     final month = _monthNames[date.month] ?? '';
@@ -121,7 +128,7 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      color: AppColors.surface,
+      color: context.serviceTrackColors.surface,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -136,10 +143,10 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
             child: Text(
               formatted,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: AppColors.gray900,
+                color: context.serviceTrackColors.gray900,
               ),
             ),
           ),
@@ -155,14 +162,17 @@ final class ScheduleDayPage extends IKortexPage<ScheduleDayController> {
     );
   }
 
-  Widget _buildTimeline(ScheduleDayController controller) {
+  Widget _buildTimeline(
+    BuildContext context,
+    ScheduleDayController controller,
+  ) {
     final slots = controller.timeSlots.value;
 
     if (slots.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Nenhum horário configurado para a jornada.',
-          style: TextStyle(color: AppColors.gray500),
+          style: TextStyle(color: context.serviceTrackColors.gray500),
         ),
       );
     }
@@ -232,10 +242,10 @@ class _TimelineSlotRow extends StatelessWidget {
               padding: const EdgeInsets.only(top: 14, left: 16),
               child: Text(
                 timeSlot,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.gray700,
+                  color: context.serviceTrackColors.gray700,
                 ),
               ),
             ),
@@ -243,7 +253,9 @@ class _TimelineSlotRow extends StatelessWidget {
           // Linha divisória vertical
           Container(
             width: 2,
-            color: hasAppointments ? AppColors.primaryAction : AppColors.border,
+            color: hasAppointments
+                ? context.serviceTrackColors.primaryAction
+                : context.serviceTrackColors.border,
             margin: const EdgeInsets.symmetric(horizontal: 8),
           ),
           // Conteúdo do slot (compromissos ou área livre)
@@ -259,10 +271,14 @@ class _TimelineSlotRow extends StatelessWidget {
                           key: Key('schedule-appointment-${wo.id}'),
                           elevation: 0,
                           margin: const EdgeInsets.only(bottom: 6),
-                          color: AppColors.primaryContainer.withAlpha(50),
+                          color: context.serviceTrackColors.primaryContainer
+                              .withAlpha(50),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
-                            side: const BorderSide(color: AppColors.primaryAction, width: 1),
+                            side: BorderSide(
+                              color: context.serviceTrackColors.primaryAction,
+                              width: 1,
+                            ),
                           ),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
@@ -275,15 +291,18 @@ class _TimelineSlotRow extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Row(
-                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Expanded(
                                         child: Text(
                                           wo.serviceDescription,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
-                                            color: AppColors.gray900,
+                                            color: context
+                                                .serviceTrackColors
+                                                .gray900,
                                           ),
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
@@ -299,9 +318,9 @@ class _TimelineSlotRow extends StatelessWidget {
                                   const SizedBox(height: 6),
                                   Text(
                                     'OS #${wo.id}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12,
-                                      color: AppColors.gray500,
+                                      color: context.serviceTrackColors.gray500,
                                     ),
                                   ),
                                 ],
@@ -323,11 +342,11 @@ class _TimelineSlotRow extends StatelessWidget {
                           color: Colors.transparent,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Text(
+                        child: Text(
                           'Livre — Toque para agendar',
                           style: TextStyle(
                             fontSize: 13,
-                            color: AppColors.gray500,
+                            color: context.serviceTrackColors.gray500,
                             fontStyle: FontStyle.italic,
                           ),
                         ),

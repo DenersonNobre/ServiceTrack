@@ -1,4 +1,4 @@
-﻿// Widget de coleta de assinatura digital em canvas (UC-04.04 / DESIGN.md §4.3).
+// Widget de coleta de assinatura digital em canvas (UC-04.04 / DESIGN.md §4.3).
 //
 // SRP: renderizar canvas + nome + documento e emitir DigitalSignature validada.
 // Estado de tela vive no SignaturePadController (KortexSignal); este widget é
@@ -8,9 +8,8 @@ import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_primary_button.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../domain/entities/digital_signature.dart';
 import 'signature_pad_controller.dart';
 
@@ -45,6 +44,7 @@ final class SignaturePadWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.serviceTrackColors;
     return KortexWatch(
       builder: (context, _) {
         final saving = controller.saving.value;
@@ -55,8 +55,8 @@ final class SignaturePadWidget extends StatelessWidget {
             Container(
               height: 180,
               decoration: BoxDecoration(
-                color: AppColors.surfaceCard,
-                border: Border.all(color: AppColors.border),
+                color: colors.surfaceCard,
+                border: Border.all(color: colors.border),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: ClipRRect(
@@ -64,7 +64,7 @@ final class SignaturePadWidget extends StatelessWidget {
                 child: Signature(
                   key: const Key('signature-canvas'),
                   controller: controller.signatureController,
-                  backgroundColor: AppColors.surfaceCard,
+                  backgroundColor: colors.surfaceCard,
                 ),
               ),
             ),
@@ -75,7 +75,7 @@ final class SignaturePadWidget extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: 'Nome completo do recebedor',
                 filled: true,
-                fillColor: AppColors.surfaceCard,
+                fillColor: colors.surfaceCard,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -89,7 +89,7 @@ final class SignaturePadWidget extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Documento (CPF/RG)',
                   filled: true,
-                  fillColor: AppColors.surfaceCard,
+                  fillColor: colors.surfaceCard,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -98,7 +98,7 @@ final class SignaturePadWidget extends StatelessWidget {
             ],
             if (error != null) ...[
               const SizedBox(height: 8),
-              Text(error, style: const TextStyle(color: AppColors.error)),
+              Text(error, style: TextStyle(color: colors.error)),
             ],
             const SizedBox(height: 16),
             Row(

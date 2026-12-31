@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'profile_controller.dart';
 
 /// Página de edição de perfil comercial.
@@ -20,7 +20,10 @@ final class ProfilePage extends IKortexPage<ProfileController> {
   /// Cria a página.
   const ProfilePage({super.key});
 
-  Future<void> _pickImage(BuildContext context, ProfileController controller) async {
+  Future<void> _pickImage(
+    BuildContext context,
+    ProfileController controller,
+  ) async {
     final picker = ImagePicker();
     final file = await picker.pickImage(source: ImageSource.gallery);
     if (file == null) return;
@@ -33,17 +36,19 @@ final class ProfilePage extends IKortexPage<ProfileController> {
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Perfil Comercial'),
       ),
       body: SafeArea(
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: AppColors.primaryAction),
+              return Center(
+                child: CircularProgressIndicator(
+                  color: context.serviceTrackColors.primaryAction,
+                ),
               );
             }
             // Subscribe to signals used by the form.
@@ -53,7 +58,10 @@ final class ProfilePage extends IKortexPage<ProfileController> {
             controller.logoPath.value;
             controller.commercialName.value;
             controller.whatsapp.value;
-            return _ProfileForm(controller: controller, onPickImage: () => _pickImage(context, controller));
+            return _ProfileForm(
+              controller: controller,
+              onPickImage: () => _pickImage(context, controller),
+            );
           },
         ),
       ),
@@ -62,7 +70,11 @@ final class ProfilePage extends IKortexPage<ProfileController> {
 }
 
 class _LogoSection extends StatelessWidget {
-  const _LogoSection({required this.logoPath, required this.onPick, required this.onRemove});
+  const _LogoSection({
+    required this.logoPath,
+    required this.onPick,
+    required this.onRemove,
+  });
   final String? logoPath;
   final VoidCallback onPick;
   final VoidCallback onRemove;
@@ -74,9 +86,17 @@ class _LogoSection extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 44,
-          backgroundColor: AppColors.surfaceCard,
-          backgroundImage: path != null && File(path).existsSync() ? FileImage(File(path)) : null,
-          child: path == null ? const Icon(Icons.storefront, color: AppColors.primaryAction, size: 36) : null,
+          backgroundColor: context.serviceTrackColors.surfaceCard,
+          backgroundImage: path != null && File(path).existsSync()
+              ? FileImage(File(path))
+              : null,
+          child: path == null
+              ? Icon(
+                  Icons.storefront,
+                  color: context.serviceTrackColors.primaryAction,
+                  size: 36,
+                )
+              : null,
         ),
         const SizedBox(height: 12),
         Wrap(
@@ -154,7 +174,9 @@ class _ProfileFormState extends State<_ProfileForm> {
   Widget build(BuildContext context) {
     final controller = widget.controller;
     // sync once when loaded with data
-    if (!_synced && (controller.commercialName.value.isNotEmpty || controller.whatsapp.value.isNotEmpty)) {
+    if (!_synced &&
+        (controller.commercialName.value.isNotEmpty ||
+            controller.whatsapp.value.isNotEmpty)) {
       _name.text = controller.commercialName.value;
       _whatsapp.text = controller.whatsapp.value;
       _synced = true;
@@ -177,12 +199,12 @@ class _ProfileFormState extends State<_ProfileForm> {
                 key: const Key('profile-name'),
                 controller: _name,
                 onChanged: (v) => controller.commercialName.value = v,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Nome comercial',
                   filled: true,
-                  fillColor: AppColors.surfaceCard,
-                  constraints: BoxConstraints(minHeight: 48),
-                  border: OutlineInputBorder(),
+                  fillColor: context.serviceTrackColors.surfaceCard,
+                  constraints: const BoxConstraints(minHeight: 48),
+                  border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 16),
@@ -191,22 +213,32 @@ class _ProfileFormState extends State<_ProfileForm> {
                 controller: _whatsapp,
                 keyboardType: TextInputType.phone,
                 onChanged: (v) => controller.whatsapp.value = v,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'WhatsApp',
                   hintText: '(11) 99999-8888',
                   filled: true,
-                  fillColor: AppColors.surfaceCard,
-                  constraints: BoxConstraints(minHeight: 48),
-                  border: OutlineInputBorder(),
+                  fillColor: context.serviceTrackColors.surfaceCard,
+                  constraints: const BoxConstraints(minHeight: 48),
+                  border: const OutlineInputBorder(),
                 ),
               ),
               if (controller.error.value != null) ...[
                 const SizedBox(height: 12),
-                Text(controller.error.value!, style: const TextStyle(color: AppColors.error)),
+                Text(
+                  controller.error.value!,
+                  style: TextStyle(
+                    color: context.serviceTrackColors.error,
+                  ),
+                ),
               ],
               if (controller.success.value != null) ...[
                 const SizedBox(height: 12),
-                Text(controller.success.value!, style: const TextStyle(color: AppColors.primaryAction)),
+                Text(
+                  controller.success.value!,
+                  style: TextStyle(
+                    color: context.serviceTrackColors.primaryAction,
+                  ),
+                ),
               ],
               const SizedBox(height: 24),
               SizedBox(
@@ -214,13 +246,20 @@ class _ProfileFormState extends State<_ProfileForm> {
                 child: FilledButton(
                   key: const Key('profile-save'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.primaryAction,
+                    backgroundColor: context.serviceTrackColors.primaryAction,
                     foregroundColor: Colors.white,
                     minimumSize: kMinTouchTargetHeight,
                   ),
                   onPressed: controller.saving.value ? null : controller.save,
                   child: controller.saving.value
-                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
                       : const Text('Salvar perfil'),
                 ),
               ),

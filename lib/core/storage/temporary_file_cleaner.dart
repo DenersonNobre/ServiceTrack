@@ -87,7 +87,7 @@ final class TemporaryFileCleaner {
     } catch (e) {
       return Failure(
         ValidationError(
-          code: StorageFailureCodes.cleanupFailed,
+          code: IStorageFailureCodes.cleanupFailed,
           message: 'Falha durante a limpeza de arquivos temporários: $e',
         ),
       );

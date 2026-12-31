@@ -1,4 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/schedule/ui/schedule_controller.dart';
@@ -47,6 +50,7 @@ WorkOrder _makeWorkOrder({
 
 Widget _wrap(ScheduleController controller) {
   return MaterialApp(
+    theme: serviceTrackTestTheme,
     home: KortexScope(
       providers: [KortexProvider<ScheduleController>.value(value: controller)],
       child: const SchedulePage(),
@@ -77,7 +81,9 @@ void main() {
       controller.dispose();
     });
 
-    testWidgets('renders calendar header, week days, and day cells', (tester) async {
+    testWidgets('renders calendar header, week days, and day cells', (
+      tester,
+    ) async {
       await tester.pumpWidget(_wrap(controller));
       await tester.pumpAndSettle();
 
@@ -93,25 +99,28 @@ void main() {
       expect(find.text('Revisão Elétrica'), findsOneWidget);
     });
 
-    testWidgets('tap on day cell selects that day and updates appointment list', (tester) async {
-      await tester.pumpWidget(_wrap(controller));
-      await tester.pumpAndSettle();
+    testWidgets(
+      'tap on day cell selects that day and updates appointment list',
+      (tester) async {
+        await tester.pumpWidget(_wrap(controller));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Revisão Elétrica'), findsOneWidget);
+        expect(find.text('Revisão Elétrica'), findsOneWidget);
 
-      // Clica no dia 20 (que não tem OS)
-      final day20 = find.widgetWithText(InkWell, '20');
-      if (day20.evaluate().isNotEmpty) {
-        await tester.tap(day20.first);
-      } else {
-        await tester.tap(find.text('20').first);
-      }
-      await tester.pumpAndSettle();
+        // Clica no dia 20 (que não tem OS)
+        final day20 = find.widgetWithText(InkWell, '20');
+        if (day20.evaluate().isNotEmpty) {
+          await tester.tap(day20.first);
+        } else {
+          await tester.tap(find.text('20').first);
+        }
+        await tester.pumpAndSettle();
 
-      expect(controller.selectedDate.value?.day, 20);
-      expect(find.text('Revisão Elétrica'), findsNothing);
-      expect(find.textContaining('Nenhum atendimento'), findsOneWidget);
-    });
+        expect(controller.selectedDate.value?.day, 20);
+        expect(find.text('Revisão Elétrica'), findsNothing);
+        expect(find.textContaining('Nenhum atendimento'), findsOneWidget);
+      },
+    );
 
     testWidgets('horizontal swipe advances and recedes months', (tester) async {
       await tester.pumpWidget(_wrap(controller));
@@ -120,14 +129,20 @@ void main() {
       expect(find.textContaining('Novembro 2026'), findsOneWidget);
 
       // Swipe para a esquerda (drag left) -> avança para Dezembro
-      await tester.drag(find.byKey(const Key('schedule-gesture-detector')), const Offset(-300, 0));
+      await tester.drag(
+        find.byKey(const Key('schedule-gesture-detector')),
+        const Offset(-300, 0),
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Dezembro 2026'), findsOneWidget);
       expect(controller.currentMonth.value.month, 12);
 
       // Swipe para a direita (drag right) -> volta para Novembro
-      await tester.drag(find.byKey(const Key('schedule-gesture-detector')), const Offset(300, 0));
+      await tester.drag(
+        find.byKey(const Key('schedule-gesture-detector')),
+        const Offset(300, 0),
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Novembro 2026'), findsOneWidget);
@@ -141,21 +156,29 @@ void main() {
       expect(find.textContaining('Novembro 2026'), findsOneWidget);
 
       // Swipe para cima (drag up) -> avança ano (+1)
-      await tester.drag(find.byKey(const Key('schedule-gesture-detector')), const Offset(0, -300));
+      await tester.drag(
+        find.byKey(const Key('schedule-gesture-detector')),
+        const Offset(0, -300),
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Novembro 2027'), findsOneWidget);
       expect(controller.currentMonth.value.year, 2027);
 
       // Swipe para baixo (drag down) -> recua ano (-1)
-      await tester.drag(find.byKey(const Key('schedule-gesture-detector')), const Offset(0, 300));
+      await tester.drag(
+        find.byKey(const Key('schedule-gesture-detector')),
+        const Offset(0, 300),
+      );
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Novembro 2026'), findsOneWidget);
       expect(controller.currentMonth.value.year, 2026);
     });
 
-    testWidgets('tap on Hoje button resets month and selection', (tester) async {
+    testWidgets('tap on Hoje button resets month and selection', (
+      tester,
+    ) async {
       await tester.pumpWidget(_wrap(controller));
       await tester.pumpAndSettle();
 

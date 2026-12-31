@@ -1,7 +1,11 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/checklists/data/memory_checklist_answer_repository.dart';
 import 'package:service_track/modules/checklists/data/memory_checklist_template_repository.dart';
@@ -31,6 +35,28 @@ final class _FakeChecklistProofPort implements IChecklistProofPort {
 }
 
 void main() {
+  test('fromDatabase rejects calls without the checklist proof port', () {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    final database = SqliteProvider(
+      dbName: 'work-orders-routes-proof-port-test.db',
+      dbVersion: 1,
+      migrations: const [],
+    );
+
+    expect(
+      () => Function.apply(
+        WorkOrdersRoutes.fromDatabase,
+        const [],
+        {
+          #database: database,
+          #locationService: _FakeLocationService(),
+        },
+      ),
+      throwsA(anything),
+    );
+  });
+
   testWidgets(
     'OPS-APP-SHELL-ROUTES - rota de ordens de serviço monta escopo Kortex',
     (tester) async {
@@ -46,6 +72,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(
@@ -84,6 +111,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(
@@ -108,7 +136,9 @@ void main() {
       await tester.tap(find.byKey(const Key('open-work-orders-with-report')));
       await tester.pumpAndSettle();
 
-      final listPage = tester.widget<WorkOrderListPage>(find.byType(WorkOrderListPage));
+      final listPage = tester.widget<WorkOrderListPage>(
+        find.byType(WorkOrderListPage),
+      );
       expect(listPage.onReport, isNotNull);
       listPage.onReport!('test-wo-id');
       expect(reportedId, 'test-wo-id');

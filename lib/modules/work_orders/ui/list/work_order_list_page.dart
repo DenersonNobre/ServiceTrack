@@ -7,7 +7,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:kortex/kortex.dart';
 import 'package:signature/signature.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../../core/.index.dart';
 import '../../domain/ports/work_order_failure_codes.dart';
 import '../../domain/value_objects/check_in_bypass_reason.dart';
@@ -38,9 +39,9 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Ordens de Serviço'),
         actions: [
           if (onTemplates != null)
@@ -55,7 +56,7 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('wo-add'),
-        backgroundColor: AppColors.primaryAction,
+        backgroundColor: context.serviceTrackColors.primaryAction,
         foregroundColor: Colors.white,
         onPressed: onAdd,
         child: const Icon(Icons.add),
@@ -64,9 +65,9 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(
+              return Center(
                 child: CircularProgressIndicator(
-                  color: AppColors.primaryAction,
+                  color: context.serviceTrackColors.primaryAction,
                 ),
               );
             }
@@ -96,11 +97,12 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
                               label: Text(_filterLabel(f)),
                               selected: controller.filter.value == f,
                               onSelected: (_) => controller.filter.value = f,
-                              selectedColor: AppColors.primaryAction,
+                              selectedColor:
+                                  context.serviceTrackColors.primaryAction,
                               labelStyle: TextStyle(
                                 color: controller.filter.value == f
                                     ? Colors.white
-                                    : AppColors.gray700,
+                                    : context.serviceTrackColors.gray700,
                               ),
                             ),
                           ),
@@ -133,132 +135,129 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
                               minTileHeight: 56,
                               trailing:
                                   (wo.status == WorkOrderStatus.scheduled ||
-                                          wo.status ==
-                                              WorkOrderStatus.inProgress ||
-                                          wo.status == WorkOrderStatus.paused ||
-                                          wo.status ==
-                                              WorkOrderStatus.completed)
-                                      ? isBusy
-                                          ? const SizedBox(
-                                              width: 48,
-                                              height: 48,
-                                              child: Padding(
-                                                padding: EdgeInsets.all(12),
-                                                child:
-                                                    CircularProgressIndicator(
-                                                  strokeWidth: 2,
-                                                ),
+                                      wo.status == WorkOrderStatus.inProgress ||
+                                      wo.status == WorkOrderStatus.paused ||
+                                      wo.status == WorkOrderStatus.completed)
+                                  ? isBusy
+                                        ? const SizedBox(
+                                            width: 48,
+                                            height: 48,
+                                            child: Padding(
+                                              padding: EdgeInsets.all(12),
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
                                               ),
-                                            )
-                                          : PopupMenuButton<String>(
-                                              key: Key('wo-actions-${wo.id}'),
-                                              icon: const Icon(Icons.more_vert),
-                                              tooltip: 'Ações',
-                                              onSelected: (v) {
-                                                if (v == 'start') {
-                                                  _startService(
-                                                    context,
-                                                    controller,
-                                                    wo.id,
-                                                  );
+                                            ),
+                                          )
+                                        : PopupMenuButton<String>(
+                                            key: Key('wo-actions-${wo.id}'),
+                                            icon: const Icon(Icons.more_vert),
+                                            tooltip: 'Ações',
+                                            onSelected: (v) {
+                                              if (v == 'start') {
+                                                _startService(
+                                                  context,
+                                                  controller,
+                                                  wo.id,
+                                                );
+                                              }
+                                              if (v == 'pause') {
+                                                _pauseWorkOrder(
+                                                  context,
+                                                  controller,
+                                                  wo.id,
+                                                );
+                                              }
+                                              if (v == 'resume') {
+                                                _resumeWorkOrder(
+                                                  context,
+                                                  controller,
+                                                  wo.id,
+                                                );
+                                              }
+                                              if (v == 'complete') {
+                                                _completeWorkOrder(
+                                                  context,
+                                                  controller,
+                                                  wo.id,
+                                                );
+                                              }
+                                              if (v == 'cancel') {
+                                                _cancelWorkOrder(
+                                                  context,
+                                                  controller,
+                                                  wo.id,
+                                                );
+                                              }
+                                              if (v == 'checklist') {
+                                                final tpl =
+                                                    wo.checklistTemplateId;
+                                                if (tpl != null) {
+                                                  onChecklist?.call(wo.id, tpl);
                                                 }
-                                                if (v == 'pause') {
-                                                  _pauseWorkOrder(
-                                                    context,
-                                                    controller,
-                                                    wo.id,
-                                                  );
-                                                }
-                                                if (v == 'resume') {
-                                                  _resumeWorkOrder(
-                                                    context,
-                                                    controller,
-                                                    wo.id,
-                                                  );
-                                                }
-                                                if (v == 'complete') {
-                                                  _completeWorkOrder(
-                                                    context,
-                                                    controller,
-                                                    wo.id,
-                                                  );
-                                                }
-                                                if (v == 'cancel') {
-                                                  _cancelWorkOrder(
-                                                    context,
-                                                    controller,
-                                                    wo.id,
-                                                  );
-                                                }
-                                                if (v == 'checklist') {
-                                                  final tpl =
-                                                      wo.checklistTemplateId;
-                                                  if (tpl != null) {
-                                                    onChecklist?.call(wo.id, tpl);
-                                                  }
-                                                }
-                                                if (v == 'report') {
-                                                  onReport?.call(wo.id);
-                                                }
-                                              },
-                                              itemBuilder: (_) => [
-                                                if (wo.status ==
-                                                    WorkOrderStatus.scheduled)
+                                              }
+                                              if (v == 'report') {
+                                                onReport?.call(wo.id);
+                                              }
+                                            },
+                                            itemBuilder: (_) => [
+                                              if (wo.status ==
+                                                  WorkOrderStatus.scheduled)
+                                                const PopupMenuItem(
+                                                  value: 'start',
+                                                  child: Text(
+                                                    'Iniciar atendimento',
+                                                  ),
+                                                ),
+                                              if (wo.status ==
+                                                  WorkOrderStatus
+                                                      .inProgress) ...[
+                                                if (wo.checklistTemplateId !=
+                                                    null)
                                                   const PopupMenuItem(
-                                                    value: 'start',
-                                                    child: Text(
-                                                      'Iniciar atendimento',
-                                                    ),
+                                                    value: 'checklist',
+                                                    child: Text('Checklist'),
                                                   ),
-                                                if (wo.status ==
-                                                    WorkOrderStatus
-                                                        .inProgress) ...[
-                                                  if (wo.checklistTemplateId !=
-                                                      null)
-                                                    const PopupMenuItem(
-                                                      value: 'checklist',
-                                                      child: Text('Checklist'),
-                                                    ),
-                                                  const PopupMenuItem(
-                                                    value: 'pause',
-                                                    child: Text('Pausar OS'),
-                                                  ),
-                                                  const PopupMenuItem(
-                                                    value: 'complete',
-                                                    child: Text('Concluir OS'),
-                                                  ),
-                                                ],
-                                                if (wo.status ==
-                                                    WorkOrderStatus.paused)
-                                                  const PopupMenuItem(
-                                                    value: 'resume',
-                                                    child: Text(
-                                                      'Retomar atendimento',
-                                                    ),
-                                                  ),
-                                                if (wo.status ==
-                                                    WorkOrderStatus.completed)
-                                                  PopupMenuItem(
-                                                    key: Key(
-                                                      'wo-action-report-${wo.id}',
-                                                    ),
-                                                    value: 'report',
-                                                    child: const Text(
-                                                      'Visualizar Laudo',
-                                                    ),
-                                                  ),
-                                                if (wo.status !=
-                                                        WorkOrderStatus
-                                                            .completed &&
-                                                    wo.status !=
-                                                        WorkOrderStatus.cancelled)
-                                                  const PopupMenuItem(
-                                                    value: 'cancel',
-                                                    child: Text('Cancelar OS'),
-                                                  ),
+                                                const PopupMenuItem(
+                                                  value: 'pause',
+                                                  child: Text('Pausar OS'),
+                                                ),
+                                                const PopupMenuItem(
+                                                  value: 'complete',
+                                                  child: Text('Concluir OS'),
+                                                ),
                                               ],
-                                            )
-                                      : null,
+                                              if (wo.status ==
+                                                  WorkOrderStatus.paused)
+                                                const PopupMenuItem(
+                                                  value: 'resume',
+                                                  child: Text(
+                                                    'Retomar atendimento',
+                                                  ),
+                                                ),
+                                              if (wo.status ==
+                                                  WorkOrderStatus.completed)
+                                                PopupMenuItem(
+                                                  key: Key(
+                                                    'wo-action-report-${wo.id}',
+                                                  ),
+                                                  value: 'report',
+                                                  child: const Text(
+                                                    'Visualizar Laudo',
+                                                  ),
+                                                ),
+                                              if (wo.status !=
+                                                      WorkOrderStatus
+                                                          .completed &&
+                                                  wo.status !=
+                                                      WorkOrderStatus.cancelled)
+                                                const PopupMenuItem(
+                                                  value: 'cancel',
+                                                  child: Text('Cancelar OS'),
+                                                ),
+                                            ],
+                                          )
+                                  : null,
                             );
                           },
                         ),
@@ -316,7 +315,7 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
             key: const Key('wo-bypass-confirm'),
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
             ),
             child: const Text('Registrar bypass'),
           ),
@@ -365,62 +364,69 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
           width: double.maxFinite,
           child: SingleChildScrollView(
             child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextField(
-                key: const Key('wo-complete-name'),
-                controller: nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Nome do recebedor',
-                  hintText: 'Informe o nome de quem recebeu',
-                ),
-                textCapitalization: TextCapitalization.words,
-              ),
-              if (requireDoc) ...[
-                const SizedBox(height: 12),
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
                 TextField(
-                  key: const Key('wo-complete-doc'),
-                  controller: docController,
+                  key: const Key('wo-complete-name'),
+                  controller: nameController,
                   decoration: const InputDecoration(
-                    labelText: 'Documento do recebedor (CPF/RG)',
-                    hintText: 'Informe o documento',
+                    labelText: 'Nome do recebedor',
+                    hintText: 'Informe o nome de quem recebeu',
+                  ),
+                  textCapitalization: TextCapitalization.words,
+                ),
+                if (requireDoc) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    key: const Key('wo-complete-doc'),
+                    controller: docController,
+                    decoration: const InputDecoration(
+                      labelText: 'Documento do recebedor (CPF/RG)',
+                      hintText: 'Informe o documento',
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Text(
+                  'A conclusão exige checklist válido conforme política (INV-03/D-05).',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: context.serviceTrackColors.gray500,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Assinatura do recebedor',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 8),
+                Container(
+                  height: 160,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: context.serviceTrackColors.border,
+                    ),
+                  ),
+                  child: Signature(
+                    controller: sigController,
+                    backgroundColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: sigController.clear,
+                    style: TextButton.styleFrom(
+                      minimumSize: kMinTouchTargetSize,
+                    ),
+                    child: const Text('Limpar assinatura'),
                   ),
                 ),
               ],
-              const SizedBox(height: 12),
-              const Text(
-                'A conclusão exige checklist válido conforme política (INV-03/D-05).',
-                style: TextStyle(fontSize: 12, color: AppColors.gray500),
-              ),
-              const SizedBox(height: 12),
-              const Text(
-                'Assinatura do recebedor',
-                style: TextStyle(fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 8),
-              Container(
-                height: 160,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Signature(
-                  controller: sigController,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: sigController.clear,
-                  style: TextButton.styleFrom(minimumSize: kMinTouchTargetSize),
-                  child: const Text('Limpar assinatura'),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
         ),
         actions: [
           TextButton(
@@ -432,7 +438,7 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
             key: const Key('wo-complete-confirm'),
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               minimumSize: kMinTouchTargetSize,
             ),
             child: const Text('Concluir OS'),
@@ -523,7 +529,7 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
             key: const Key('wo-pause-confirm'),
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               minimumSize: kMinTouchTargetSize,
             ),
             child: const Text('Pausar OS'),
@@ -582,7 +588,7 @@ final class WorkOrderListPage extends IKortexPage<WorkOrderListController> {
             key: const Key('wo-cancel-confirm'),
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(
-              backgroundColor: AppColors.error,
+              backgroundColor: context.serviceTrackColors.error,
               minimumSize: kMinTouchTargetSize,
             ),
             child: const Text('Cancelar OS'),

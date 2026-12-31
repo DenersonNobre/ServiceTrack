@@ -123,7 +123,7 @@ void main() {
       final controllerOnboarding = AppController(services: servicesOnboarding);
       expect(
         await controllerOnboarding.resolveInitialRoute(),
-        AppRoutes.onboarding,
+        IAppRoutes.onboarding,
       );
       controllerOnboarding.dispose();
 
@@ -136,7 +136,7 @@ void main() {
         locationService: _FakeLocationService(),
       );
       final controllerLock = AppController(services: servicesLock);
-      expect(await controllerLock.resolveInitialRoute(), AppRoutes.lock);
+      expect(await controllerLock.resolveInitialRoute(), IAppRoutes.lock);
       controllerLock.dispose();
 
       final servicesHome = AppServices(
@@ -148,7 +148,7 @@ void main() {
         locationService: _FakeLocationService(),
       );
       final controllerHome = AppController(services: servicesHome);
-      expect(await controllerHome.resolveInitialRoute(), AppRoutes.home);
+      expect(await controllerHome.resolveInitialRoute(), IAppRoutes.home);
       controllerHome.dispose();
     });
 
@@ -261,9 +261,13 @@ void main() {
           navigatorKey: GlobalKey<NavigatorState>(),
         );
 
-        await tester.pumpWidget(
-          KortexApp(module: AppModule(controller: controller)),
+        final module = AppModule(controller: controller);
+        expect(
+          module.coreProviders.whereType<KortexProvider<AppServices>>(),
+          isEmpty,
         );
+
+        await tester.pumpWidget(KortexApp(module: module));
         await tester.pumpAndSettle();
         expect(find.text('Crie seu acesso'), findsOneWidget);
 
@@ -296,12 +300,11 @@ void main() {
           find.byType(MaterialApp),
         );
         final resolvedController = element.readKortex<AppController>();
-        final resolvedServices = element.readKortex<AppServices>();
 
         expect(materialApp.routerConfig, isNotNull);
         expect(materialApp.onGenerateRoute, isNull);
         expect(resolvedController, same(controller));
-        expect(resolvedServices, same(services));
+        expect(controller.services, same(services));
 
         await tester.pumpAndSettle();
         controller.dispose();

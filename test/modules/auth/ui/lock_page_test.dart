@@ -1,5 +1,8 @@
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
@@ -83,6 +86,7 @@ final class _FakeRepo implements IAuthCredentialRepositoryPort {
 
 Widget _build(_FakeBio bio, _FakeRepo repo, {void Function()? onUnlocked}) {
   return MaterialApp(
+    theme: serviceTrackTestTheme,
     home: KortexScope(
       providers: [
         KortexProvider<LockController>(

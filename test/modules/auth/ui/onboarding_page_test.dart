@@ -5,6 +5,9 @@
 // nem plugin; usa dublê da porta de credenciais.
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
@@ -76,6 +79,7 @@ final class _FakeCredentialRepository implements IAuthCredentialRepositoryPort {
 
 Widget _buildApp(_FakeCredentialRepository repo) {
   return MaterialApp(
+    theme: serviceTrackTestTheme,
     home: KortexScope(
       providers: [
         KortexProvider<OnboardingController>(

@@ -1,14 +1,22 @@
 // Testes de rotas e navegação de checklists (UC-04.01 / UC-04.09).
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/checklists/.index.dart';
 
 void main() {
   group('ChecklistsRoutes', () {
-    testWidgets('list() navega para form() ao selecionar template', (tester) async {
+    testWidgets('list() navega para form() ao selecionar template', (
+      tester,
+    ) async {
       final repo = MemoryChecklistTemplateRepository();
-      final item = ChecklistItem.tryCreate(id: 'i1', title: 'Item 1').getOrNull()!;
+      final item = ChecklistItem.tryCreate(
+        id: 'i1',
+        title: 'Item 1',
+      ).getOrNull()!;
       final template = ChecklistTemplate.tryCreate(
         id: 't1',
         title: 'Modelo para Edição',
@@ -20,6 +28,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(

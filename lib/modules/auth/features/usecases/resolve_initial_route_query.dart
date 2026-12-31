@@ -36,6 +36,7 @@ final class ResolveInitialRouteQuery {
       Success<bool, ValidationError>(:final value) => value,
       Failure<bool, ValidationError>() => null,
     };
+
     if (credsExist == null) return AppEntryRoute.lock;
     if (!credsExist) return AppEntryRoute.onboarding;
 
@@ -44,7 +45,9 @@ final class ResolveInitialRouteQuery {
       Success<bool, ValidationError>(:final value) => value,
       Failure<bool, ValidationError>() => false,
     };
+
     if (rememberedValid) return AppEntryRoute.home;
+
     return AppEntryRoute.lock;
   }
 }

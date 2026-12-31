@@ -14,6 +14,8 @@
 // Fica fora do glob de `flutter test` (sem sufixo `_test`) para o gate headless
 // não tentar rodar um E2E sem plugin nativo.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -35,7 +37,7 @@ void main() {
   testWidgets('EPIC-04: onboarding, cliente, OS, checklist e conclusão', (
     tester,
   ) async {
-    app.main();
+    unawaited(app.main());
     await esperarPor(
       tester,
       _chave('onboarding-submit'),

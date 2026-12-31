@@ -10,6 +10,9 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/evidences/domain/entities/digital_signature.dart';
 import 'package:service_track/modules/evidences/ui/signature/signature_pad_controller.dart';
@@ -32,14 +35,17 @@ final class _FakeSignatureController extends SignatureController {
   Future<Uint8List?> toPngBytes({int? height, int? width}) async => _png;
 }
 
-Widget _host(SignaturePadWidget widget) =>
-    MaterialApp(home: Scaffold(body: widget));
+Widget _host(SignaturePadWidget widget) => MaterialApp(
+  theme: serviceTrackTestTheme,
+  home: Scaffold(body: widget),
+);
 
 void main() {
   testWidgets('UC-04.04 - canvas vazio reprova sem emitir assinatura', (
     tester,
   ) async {
     final controller = SignaturePadController(
+      penColor: Colors.black,
       signatureController: _FakeSignatureController(hasStroke: false),
     );
     DigitalSignature? confirmed;
@@ -74,6 +80,7 @@ void main() {
     tester,
   ) async {
     final controller = SignaturePadController(
+      penColor: Colors.black,
       signatureController: _FakeSignatureController(hasStroke: true),
     );
     DigitalSignature? confirmed;
@@ -105,6 +112,7 @@ void main() {
     tester,
   ) async {
     final controller = SignaturePadController(
+      penColor: Colors.black,
       signatureController: _FakeSignatureController(hasStroke: false),
     );
     await tester.pumpWidget(
@@ -129,6 +137,7 @@ void main() {
 
   testWidgets('UC-06.02 - controles do canvas respeitam 48dp', (tester) async {
     final controller = SignaturePadController(
+      penColor: Colors.black,
       signatureController: _FakeSignatureController(hasStroke: false),
     );
     await tester.pumpWidget(

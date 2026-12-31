@@ -1,6 +1,9 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+
+import '../../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/reports/domain/models/report_data.dart';
@@ -48,6 +51,7 @@ void main() {
     required void Function(String workOrderId) onOpenReport,
   }) {
     return MaterialApp(
+      theme: serviceTrackTestTheme,
       home: KortexScope(
         providers: [
           KortexProvider<ReportHistoryController>(
@@ -73,7 +77,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Nenhum laudo disponível.'), findsOneWidget);
-
     });
 
     testWidgets('renderiza item e aciona abertura do laudo', (tester) async {
@@ -149,13 +152,16 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () {
                 Navigator.of(context).push(
                   routes.history(
-                    loadHistory: () async => const Success<
-                        List<ReportHistoryItem>, ValidationError>(items),
+                    loadHistory: () async =>
+                        const Success<List<ReportHistoryItem>, ValidationError>(
+                          items,
+                        ),
                     onOpenReport: opened.add,
                   ),
                 );

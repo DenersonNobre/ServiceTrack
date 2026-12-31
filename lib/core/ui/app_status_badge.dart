@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'service_track_colors.dart';
 
 /// Variantes semânticas de status do Styleguide v2.1.
 enum AppStatusTone {
@@ -38,7 +38,7 @@ final class AppStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (bg, border, fg) = _paletteOf(tone);
+    final (bg, border, fg) = _paletteOf(tone, context.serviceTrackColors);
     return DecoratedBox(
       decoration: BoxDecoration(
         color: bg,
@@ -59,28 +59,31 @@ final class AppStatusBadge extends StatelessWidget {
     );
   }
 
-  static (Color, Color, Color) _paletteOf(AppStatusTone tone) {
+  static (Color, Color, Color) _paletteOf(
+    AppStatusTone tone,
+    IServiceTrackPalette colors,
+  ) {
     return switch (tone) {
       AppStatusTone.success => (
-          AppColors.successBg,
-          AppColors.successBorder,
-          AppColors.successText,
-        ),
+        colors.successBg,
+        colors.successBorder,
+        colors.successText,
+      ),
       AppStatusTone.info => (
-          AppColors.infoBg,
-          AppColors.infoBorder,
-          AppColors.infoText,
-        ),
+        colors.infoBg,
+        colors.infoBorder,
+        colors.infoText,
+      ),
       AppStatusTone.warning => (
-          AppColors.warningBg,
-          AppColors.warningBorder,
-          AppColors.warningText,
-        ),
+        colors.warningBg,
+        colors.warningBorder,
+        colors.warningText,
+      ),
       AppStatusTone.error => (
-          AppColors.errorBg,
-          AppColors.errorBorder,
-          AppColors.error,
-        ),
+        colors.errorBg,
+        colors.errorBorder,
+        colors.error,
+      ),
     };
   }
 }

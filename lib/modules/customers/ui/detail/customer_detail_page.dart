@@ -5,7 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../domain/value_objects/customer.dart';
 import 'customer_detail_controller.dart';
 
@@ -20,9 +21,9 @@ final class CustomerDetailPage extends IKortexPage<CustomerDetailController> {
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Detalhes do Cliente'),
         actions: [
           if (onEdit != null)
@@ -47,23 +48,32 @@ final class CustomerDetailPage extends IKortexPage<CustomerDetailController> {
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(child: CircularProgressIndicator(color: AppColors.primaryAction));
+              return Center(
+                child: CircularProgressIndicator(
+                  color: context.serviceTrackColors.primaryAction,
+                ),
+              );
             }
             if (controller.error.value != null) {
               return Center(child: Text(controller.error.value!));
             }
             final c = controller.customer.value;
-            if (c == null) return const Center(child: Text('Cliente não encontrado.'));
+            if (c == null) {
+              return const Center(child: Text('Cliente não encontrado.'));
+            }
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 _InfoCard(customer: c),
                 const SizedBox(height: 16),
-                Text('Histórico de Ordens de Serviço', style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  'Histórico de Ordens de Serviço',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 8),
-                const Card(
-                  color: AppColors.surfaceCard,
-                  child: Padding(
+                Card(
+                  color: context.serviceTrackColors.surfaceCard,
+                  child: const Padding(
                     padding: EdgeInsets.all(16),
                     child: Text('Nenhuma OS emitida.'),
                   ),
@@ -84,24 +94,39 @@ class _InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget row(String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 120, child: Text(label, style: const TextStyle(fontWeight: FontWeight.w600))),
-            Expanded(child: Text(value.isEmpty ? '-' : value)),
-          ]),
-        );
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 120,
+            child: Text(
+              label,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+          Expanded(child: Text(value.isEmpty ? '-' : value)),
+        ],
+      ),
+    );
     return Card(
-      color: AppColors.surfaceCard,
+      color: context.serviceTrackColors.surfaceCard,
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(customer.name.value, style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 12),
-          row('Documento', customer.document?.digits ?? ''),
-          row('WhatsApp', customer.whatsapp.digits),
-          row('E-mail', customer.email?.value ?? ''),
-          row('Observações', customer.notes),
-        ]),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              customer.name.value,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 12),
+            row('Documento', customer.document?.digits ?? ''),
+            row('WhatsApp', customer.whatsapp.digits),
+            row('E-mail', customer.email?.value ?? ''),
+            row('Observações', customer.notes),
+          ],
+        ),
       ),
     );
   }

@@ -1,6 +1,6 @@
 // Constantes canônicas de rotas da aplicação ServiceTrack.
 
-abstract final class AppRoutes {
+abstract final class IAppRoutes {
   static const initial = '/';
   static const onboarding = '/onboarding';
   static const lock = '/lock';

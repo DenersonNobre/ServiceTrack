@@ -1,6 +1,9 @@
-﻿import 'dart:typed_data';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/settings/.index.dart';
@@ -48,7 +51,11 @@ void main() {
           customerId: 'c1',
           serviceDescription: 'Manutenção Preventiva Concluída',
           scheduledAt: DateTime.utc(2026, 11, 22, 14),
-          estimatedValue: Money.fromMinorUnits(15000, currencyCode: 'BRL', scale: 2),
+          estimatedValue: Money.fromMinorUnits(
+            15000,
+            currencyCode: 'BRL',
+            scale: 2,
+          ),
         ).getOrNull()!;
 
         final geo = GeoPoint.tryCreate(
@@ -60,18 +67,33 @@ void main() {
         final started = base.startService(LocationCaptured(geo)).getOrNull()!;
 
         final sig = DigitalSignature.tryCreate(
-          signatureBytes: Uint8List.fromList([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13]),
+          signatureBytes: Uint8List.fromList([
+            137,
+            80,
+            78,
+            71,
+            13,
+            10,
+            26,
+            10,
+            0,
+            0,
+            0,
+            13,
+          ]),
           signerName: 'João da Silva',
         ).getOrNull()!;
 
-        final completed = started.complete(
-          checkOut: geo,
-          signature: sig,
-          checklistProof: ChecklistCompletionProof.tryCreate(
-            mandatoryTotal: 1,
-            answeredMandatory: 1,
-          ).getOrNull()!,
-        ).getOrNull()!;
+        final completed = started
+            .complete(
+              checkOut: geo,
+              signature: sig,
+              checklistProof: ChecklistCompletionProof.tryCreate(
+                mandatoryTotal: 1,
+                answeredMandatory: 1,
+              ).getOrNull()!,
+            )
+            .getOrNull()!;
 
         await repo.save(completed);
 
@@ -86,6 +108,7 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
+            theme: serviceTrackTestTheme,
             home: KortexScope(
               providers: [
                 KortexProvider<WorkOrderListController>(
@@ -114,7 +137,9 @@ void main() {
         await tester.pumpAndSettle();
 
         // Verifica se o item "Visualizar Laudo" está presente
-        final reportMenuItem = find.byKey(const Key('wo-action-report-wo-completed-1'));
+        final reportMenuItem = find.byKey(
+          const Key('wo-action-report-wo-completed-1'),
+        );
         expect(reportMenuItem, findsOneWidget);
         expect(find.text('Visualizar Laudo'), findsOneWidget);
 

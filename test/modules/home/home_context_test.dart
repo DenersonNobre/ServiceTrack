@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/home/home_context.dart';
 import 'package:service_track/modules/work_orders/domain/ports/work_order_repository_port.dart';
@@ -20,7 +21,13 @@ void main() {
       workOrderRepository: _FakeWorkOrderRepository(),
     );
 
-    expect(context, isA<IKortexModule>());
+    expect(context, isA<IKortexRoutedModule>());
     expect(context.workOrderRepository, isA<IWorkOrderRepositoryPort>());
+    expect(context.kortexRoutes, hasLength(1));
+    expect(context.routes, hasLength(1));
+    expect(
+      context.routes.map((route) => (route as GoRoute).path),
+      context.kortexRoutes.map((route) => route.path),
+    );
   });
 }

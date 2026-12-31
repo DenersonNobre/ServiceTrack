@@ -1,5 +1,8 @@
-﻿import 'package:kortex/kortex.dart';
+import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/settings/.index.dart';
 import 'package:service_track/modules/work_orders/data/memory_work_order_repository.dart';
@@ -76,6 +79,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: KortexScope(
             providers: [
               KortexProvider<WorkOrderListController>(

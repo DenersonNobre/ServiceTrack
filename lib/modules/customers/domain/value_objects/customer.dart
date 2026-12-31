@@ -17,12 +17,18 @@ final class CustomerName {
     final normalized = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normalized.isEmpty) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidCustomerName, message: 'Informe o nome do cliente.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidCustomerName,
+          message: 'Informe o nome do cliente.',
+        ),
       );
     }
     if (normalized.length > 120) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidCustomerName, message: 'Nome do cliente muito longo.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidCustomerName,
+          message: 'Nome do cliente muito longo.',
+        ),
       );
     }
     return Success(CustomerName._(normalized));
@@ -40,10 +46,17 @@ final class BrazilianDocument {
 
   static IResult<BrazilianDocument, ValidationError> tryCreate(String raw) {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
-    if (CpfValidator.isValid(digits)) return Success(BrazilianDocument._(digits, true));
-    if (CnpjValidator.isValid(digits)) return Success(BrazilianDocument._(digits, false));
+    if (CpfValidator.isValid(digits)) {
+      return Success(BrazilianDocument._(digits, true));
+    }
+    if (CnpjValidator.isValid(digits)) {
+      return Success(BrazilianDocument._(digits, false));
+    }
     return const Failure(
-      ValidationError(code: CustomerFailureCodes.invalidDocument, message: 'CPF ou CNPJ inválido.'),
+      ValidationError(
+        code: ICustomerFailureCodes.invalidDocument,
+        message: 'CPF ou CNPJ inválido.',
+      ),
     );
   }
 
@@ -60,7 +73,10 @@ final class CustomerPhone {
     final digits = raw.replaceAll(RegExp(r'\D'), '');
     if (!PhoneBrValidator.isValid(digits)) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidWhatsapp, message: 'Informe um WhatsApp válido com DDD.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidWhatsapp,
+          message: 'Informe um WhatsApp válido com DDD.',
+        ),
       );
     }
     return Success(CustomerPhone._(digits));
@@ -81,7 +97,10 @@ final class CustomerEmail {
     final ok = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(normalized);
     if (!ok) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.invalidEmail, message: 'E-mail inválido.'),
+        ValidationError(
+          code: ICustomerFailureCodes.invalidEmail,
+          message: 'E-mail inválido.',
+        ),
       );
     }
     return Success(CustomerEmail._(normalized));
@@ -118,7 +137,12 @@ final class Customer {
     required String notes,
   }) {
     if (id.trim().isEmpty) {
-      return const Failure(ValidationError(code: CustomerFailureCodes.invalidCustomerId, message: 'Identificador inválido.'));
+      return const Failure(
+        ValidationError(
+          code: ICustomerFailureCodes.invalidCustomerId,
+          message: 'Identificador inválido.',
+        ),
+      );
     }
     final nameR = CustomerName.tryCreate(name);
     if (nameR.isFailure) return Failure(nameR.getOrNullFailure()!);
@@ -133,17 +157,18 @@ final class Customer {
     final emailR = CustomerEmail.tryCreate(email);
     if (emailR.isFailure) return Failure(emailR.getOrNullFailure()!);
 
-    return Success(Customer._(
-      id: id.trim(),
-      name: nameR.getOrNull()!,
-      document: doc,
-      whatsapp: phoneR.getOrNull()!,
-      email: emailR.getOrNull(),
-      notes: notes.trim(),
-    ));
+    return Success(
+      Customer._(
+        id: id.trim(),
+        name: nameR.getOrNull()!,
+        document: doc,
+        whatsapp: phoneR.getOrNull()!,
+        email: emailR.getOrNull(),
+        notes: notes.trim(),
+      ),
+    );
   }
 
   @override
   String toString() => 'Customer(redacted)';
 }
-

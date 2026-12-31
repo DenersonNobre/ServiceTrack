@@ -7,7 +7,7 @@
 // Dependências: nenhuma.
 
 /// Códigos de falha do domínio e repositórios de clientes e locais de atendimento.
-abstract final class CustomerFailureCodes {
+abstract final class ICustomerFailureCodes {
   /// Falha de persistência SQLite para cliente.
   static const customerPersistence = 'ERR_CLIENTE_PERSISTENCIA';
 

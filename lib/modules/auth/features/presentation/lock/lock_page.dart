@@ -8,8 +8,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../../app/theme/app_colors.dart';
-import '../../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'lock_controller.dart';
 import 'widgets/pin_keypad.dart';
 
@@ -23,7 +23,7 @@ final class LockPage extends IKortexPage<LockController> {
     final controller = this.controller;
     controller.ensureInitialized();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -34,14 +34,14 @@ final class LockPage extends IKortexPage<LockController> {
                 builder: (context, _) {
                   if (controller.checkingBiometric.value &&
                       !controller.showPin.value) {
-                    return const Column(
+                    return Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         CircularProgressIndicator(
-                          color: AppColors.primaryAction,
+                          color: context.serviceTrackColors.primaryAction,
                         ),
-                        SizedBox(height: 16),
-                        Text('Verificando identidade...'),
+                        const SizedBox(height: 16),
+                        const Text('Verificando identidade...'),
                       ],
                     );
                   }
@@ -62,7 +62,7 @@ final class LockPage extends IKortexPage<LockController> {
                         'App bloqueado',
                         style: Theme.of(context).textTheme.headlineMedium
                             ?.copyWith(
-                              color: AppColors.gray900,
+                              color: context.serviceTrackColors.gray900,
                               fontWeight: FontWeight.w700,
                             ),
                       ),
@@ -70,7 +70,7 @@ final class LockPage extends IKortexPage<LockController> {
                       Text(
                         'Digite seu PIN para continuar.',
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppColors.gray700,
+                          color: context.serviceTrackColors.gray700,
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -81,16 +81,18 @@ final class LockPage extends IKortexPage<LockController> {
                         const SizedBox(height: 8),
                         Text(
                           controller.pinError.value!,
-                          style: const TextStyle(color: AppColors.error),
+                          style: TextStyle(
+                            color: context.serviceTrackColors.error,
+                          ),
                         ),
                       ],
                       const SizedBox(height: 16),
                       if (controller.submittingPin.value)
-                        const Center(
+                        Center(
                           child: Padding(
-                            padding: EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(16),
                             child: CircularProgressIndicator(
-                              color: AppColors.primaryAction,
+                              color: context.serviceTrackColors.primaryAction,
                             ),
                           ),
                         )
@@ -105,7 +107,7 @@ final class LockPage extends IKortexPage<LockController> {
                         CheckboxListTile(
                           key: const Key('lock-toggle-biometrics'),
                           value: controller.biometricsEnabled.value,
-                          activeColor: AppColors.primaryAction,
+                          activeColor: context.serviceTrackColors.primaryAction,
                           contentPadding: EdgeInsets.zero,
                           controlAffinity: ListTileControlAffinity.leading,
                           title: const Text('Ativar biometria'),
@@ -117,7 +119,7 @@ final class LockPage extends IKortexPage<LockController> {
                         CheckboxListTile(
                           key: const Key('lock-toggle-remember-me'),
                           value: controller.rememberMeEnabled.value,
-                          activeColor: AppColors.primaryAction,
+                          activeColor: context.serviceTrackColors.primaryAction,
                           contentPadding: EdgeInsets.zero,
                           controlAffinity: ListTileControlAffinity.leading,
                           title: const Text('Lembrar de mim'),
@@ -132,7 +134,8 @@ final class LockPage extends IKortexPage<LockController> {
                           key: const Key('lock-forgot-pin'),
                           style: TextButton.styleFrom(
                             minimumSize: kMinTouchTargetSize,
-                            foregroundColor: AppColors.primaryAction,
+                            foregroundColor:
+                                context.serviceTrackColors.primaryAction,
                           ),
                           onPressed: controller.forgotPin,
                           child: const Text('Esqueci meu PIN / senha'),
@@ -166,8 +169,13 @@ class _PinDots extends StatelessWidget {
           width: 14,
           height: 14,
           decoration: BoxDecoration(
-            color: filled ? AppColors.primaryAction : Colors.transparent,
-            border: Border.all(color: AppColors.primaryAction, width: 1.5),
+            color: filled
+                ? context.serviceTrackColors.primaryAction
+                : Colors.transparent,
+            border: Border.all(
+              color: context.serviceTrackColors.primaryAction,
+              width: 1.5,
+            ),
             shape: BoxShape.circle,
           ),
         );

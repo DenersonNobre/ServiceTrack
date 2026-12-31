@@ -1,8 +1,11 @@
-﻿// Testes unitários e de widget para UC-05.02 (Preview do Laudo) e UC-05.03 (Compartilhamento Nativo).
+// Testes unitários e de widget para UC-05.02 (Preview do Laudo) e UC-05.03 (Compartilhamento Nativo).
 
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/reports/domain/models/report_data.dart';
@@ -21,7 +24,9 @@ final class FakePdfReportGenerator implements IPdfReportGeneratorPort {
   int callCount = 0;
 
   @override
-  Future<IResult<Uint8List, ValidationError>> generatePdf(ReportData data) async {
+  Future<IResult<Uint8List, ValidationError>> generatePdf(
+    ReportData data,
+  ) async {
     callCount++;
     return result ?? Success(Uint8List.fromList([1, 2, 3, 4]));
   }
@@ -69,7 +74,9 @@ final class FakeReportStorage implements IReportStoragePort {
   }
 
   @override
-  Future<IResult<Uint8List, ValidationError>> getSavedReport(String workOrderId) async {
+  Future<IResult<Uint8List, ValidationError>> getSavedReport(
+    String workOrderId,
+  ) async {
     getCount++;
     if (savedBytes != null) {
       return Success(savedBytes!);
@@ -149,45 +156,48 @@ void main() {
       controller.dispose();
     });
 
-    test('Trata erro ao gerar PDF e expõe mensagem amigável com retry', () async {
-      final fakeGenerator = FakePdfReportGenerator(
-        result: const Failure(
-          ValidationError(
-            code: ReportFailureCodes.pdfGenerationFailed,
-            message: 'Falha ao processar fontes ou memória insuficiente.',
+    test(
+      'Trata erro ao gerar PDF e expõe mensagem amigável com retry',
+      () async {
+        final fakeGenerator = FakePdfReportGenerator(
+          result: const Failure(
+            ValidationError(
+              code: ReportFailureCodes.pdfGenerationFailed,
+              message: 'Falha ao processar fontes ou memória insuficiente.',
+            ),
           ),
-        ),
-      );
-      final fakeShare = FakeShareService();
+        );
+        final fakeShare = FakeShareService();
 
-      final controller = ReportPreviewController(
-        reportData: sampleData,
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        tempPathResolver: () async => '/tmp/laudo_retry.pdf',
-        fileSaver: (path, bytes) async {},
-      );
+        final controller = ReportPreviewController(
+          reportData: sampleData,
+          pdfGenerator: fakeGenerator,
+          shareService: fakeShare,
+          tempPathResolver: () async => '/tmp/laudo_retry.pdf',
+          fileSaver: (path, bytes) async {},
+        );
 
-      await controller.generate();
+        await controller.generate();
 
-      expect(controller.loading.value, isFalse);
-      expect(controller.generatedBytes.value, isNull);
-      expect(controller.errorMessage.value, isNotNull);
-      expect(
-        controller.errorMessage.value,
-        'Falha ao processar fontes ou memória insuficiente.',
-      );
+        expect(controller.loading.value, isFalse);
+        expect(controller.generatedBytes.value, isNull);
+        expect(controller.errorMessage.value, isNotNull);
+        expect(
+          controller.errorMessage.value,
+          'Falha ao processar fontes ou memória insuficiente.',
+        );
 
-      // Retry com sucesso
-      fakeGenerator.result = Success(Uint8List.fromList([1, 2, 3]));
-      await controller.generate();
+        // Retry com sucesso
+        fakeGenerator.result = Success(Uint8List.fromList([1, 2, 3]));
+        await controller.generate();
 
-      expect(controller.loading.value, isFalse);
-      expect(controller.generatedBytes.value, isNotNull);
-      expect(controller.errorMessage.value, isNull);
+        expect(controller.loading.value, isFalse);
+        expect(controller.generatedBytes.value, isNotNull);
+        expect(controller.errorMessage.value, isNull);
 
-      controller.dispose();
-    });
+        controller.dispose();
+      },
+    );
 
     test('UC-05.04: Quando laudo já existe no storage, carrega direto sem chamar generator', () async {
       final cachedBytes = Uint8List.fromList([37, 80, 68, 70, 99, 99]);
@@ -211,7 +221,11 @@ void main() {
 
       expect(fakeStorage.hasCount, 1);
       expect(fakeStorage.getCount, 1);
-      expect(fakeGenerator.callCount, 0, reason: 'Não deve recompilar se já existe em storage');
+      expect(
+        fakeGenerator.callCount,
+        0,
+        reason: 'Não deve recompilar se já existe em storage',
+      );
       expect(controller.generatedBytes.value, equals(cachedBytes));
       expect(controller.loading.value, isFalse);
       expect(controller.errorMessage.value, isNull);
@@ -242,7 +256,11 @@ void main() {
 
       expect(fakeStorage.hasCount, 1);
       expect(fakeGenerator.callCount, 1, reason: 'Deve compilar via generator');
-      expect(fakeStorage.saveCount, 1, reason: 'Deve salvar laudo compilado no storage');
+      expect(
+        fakeStorage.saveCount,
+        1,
+        reason: 'Deve salvar laudo compilado no storage',
+      );
       expect(fakeStorage.lastSavedWorkOrderId, 'OS-1001');
       expect(fakeStorage.lastSavedBytes, equals(generatedBytes));
       expect(controller.generatedBytes.value, equals(generatedBytes));
@@ -251,36 +269,41 @@ void main() {
       controller.dispose();
     });
 
-    test('Carrega ReportData por loader quando workOrderId é informado', () async {
-      final generatedBytes = Uint8List.fromList([37, 80, 68, 70, 77]);
-      final fakeGenerator = FakePdfReportGenerator(result: Success(generatedBytes));
-      final fakeShare = FakeShareService();
-      var loaderCalls = 0;
+    test(
+      'Carrega ReportData por loader quando workOrderId é informado',
+      () async {
+        final generatedBytes = Uint8List.fromList([37, 80, 68, 70, 77]);
+        final fakeGenerator = FakePdfReportGenerator(
+          result: Success(generatedBytes),
+        );
+        final fakeShare = FakeShareService();
+        var loaderCalls = 0;
 
-      final controller = ReportPreviewController(
-        workOrderId: 'OS-1001',
-        reportDataLoader: (id) async {
-          loaderCalls++;
-          expect(id, 'OS-1001');
-          return const Success(sampleData);
-        },
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        tempPathResolver: () async => '/tmp/laudo_loader.pdf',
-        fileSaver: (_, _) async {},
-      );
+        final controller = ReportPreviewController(
+          workOrderId: 'OS-1001',
+          reportDataLoader: (id) async {
+            loaderCalls++;
+            expect(id, 'OS-1001');
+            return const Success(sampleData);
+          },
+          pdfGenerator: fakeGenerator,
+          shareService: fakeShare,
+          tempPathResolver: () async => '/tmp/laudo_loader.pdf',
+          fileSaver: (_, _) async {},
+        );
 
-      await controller.generate();
+        await controller.generate();
 
-      expect(loaderCalls, 1);
-      expect(fakeGenerator.callCount, 1);
-      expect(controller.reportData.workOrderId, 'OS-1001');
-      expect(controller.generatedBytes.value, equals(generatedBytes));
-      expect(controller.errorMessage.value, isNull);
-      expect(controller.loading.value, isFalse);
+        expect(loaderCalls, 1);
+        expect(fakeGenerator.callCount, 1);
+        expect(controller.reportData.workOrderId, 'OS-1001');
+        expect(controller.generatedBytes.value, equals(generatedBytes));
+        expect(controller.errorMessage.value, isNull);
+        expect(controller.loading.value, isFalse);
 
-      controller.dispose();
-    });
+        controller.dispose();
+      },
+    );
 
     test('Expõe erro amigável quando loader falha', () async {
       final fakeGenerator = FakePdfReportGenerator();
@@ -311,184 +334,217 @@ void main() {
     });
   });
 
-  group('UC-05.02 / UC-05.03 - ReportPreviewPage & ReportsRoutes (Widget Test)', () {
-    testWidgets('Exibe cabeçalho do laudo, CTA de compartilhar com min 48dp', (tester) async {
-      final fakeGenerator = FakePdfReportGenerator(
-        result: Success(Uint8List.fromList([37, 80, 68, 70, 45])),
-      );
-      final fakeShare = FakeShareService();
+  group(
+    'UC-05.02 / UC-05.03 - ReportPreviewPage & ReportsRoutes (Widget Test)',
+    () {
+      testWidgets(
+        'Exibe cabeçalho do laudo, CTA de compartilhar com min 48dp',
+        (tester) async {
+          final fakeGenerator = FakePdfReportGenerator(
+            result: Success(Uint8List.fromList([37, 80, 68, 70, 45])),
+          );
+          final fakeShare = FakeShareService();
 
-      final controller = ReportPreviewController(
-        reportData: sampleData,
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        tempPathResolver: () async => '/tmp/laudo_preview.pdf',
-        fileSaver: (_, _) async {},
-      );
+          final controller = ReportPreviewController(
+            reportData: sampleData,
+            pdfGenerator: fakeGenerator,
+            shareService: fakeShare,
+            tempPathResolver: () async => '/tmp/laudo_preview.pdf',
+            fileSaver: (_, _) async {},
+          );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: KortexScope(
-            providers: [
-              KortexProvider<ReportPreviewController>(
-                create: (_) => controller,
-                dispose: (c) => c.dispose(),
-              ),
-            ],
-            child: const ReportPreviewPage(),
-          ),
-        ),
-      );
-
-      // Durante carregamento inicial
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-
-      await tester.pumpAndSettle();
-
-      // Conteúdo do laudo
-      expect(find.text('Laudo Técnico'), findsOneWidget);
-      expect(find.text('OS #OS-1001'), findsOneWidget);
-      expect(find.text('Supermercado Central'), findsOneWidget);
-      expect(find.text('Troca de compressor e recarga de fluido'), findsOneWidget);
-
-      // Botão CTA de Compartilhar
-      final shareBtnFinder = find.widgetWithText(FilledButton, 'Compartilhar Laudo PDF');
-      expect(shareBtnFinder, findsOneWidget);
-
-      final shareSize = tester.getSize(shareBtnFinder);
-      expect(shareSize.height, greaterThanOrEqualTo(48.0));
-      expect(shareSize.width, greaterThanOrEqualTo(48.0));
-
-      // Dispara compartilhamento ao tocar
-      await tester.tap(shareBtnFinder);
-      await tester.pumpAndSettle();
-
-      expect(fakeShare.shareCount, 1);
-    });
-
-    testWidgets('Exibe estado de erro e botão Tentar Novamente com min 48dp', (tester) async {
-      final fakeGenerator = FakePdfReportGenerator(
-        result: const Failure(
-          ValidationError(
-            code: ReportFailureCodes.pdfGenerationFailed,
-            message: 'Erro simulado na compilação do laudo.',
-          ),
-        ),
-      );
-      final fakeShare = FakeShareService();
-
-      final controller = ReportPreviewController(
-        reportData: sampleData,
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        tempPathResolver: () async => '/tmp/laudo_err.pdf',
-        fileSaver: (_, _) async {},
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: KortexScope(
-            providers: [
-              KortexProvider<ReportPreviewController>(
-                create: (_) => controller,
-                dispose: (c) => c.dispose(),
-              ),
-            ],
-            child: const ReportPreviewPage(),
-          ),
-        ),
-      );
-
-      await tester.pumpAndSettle();
-
-      expect(find.text('Erro simulado na compilação do laudo.'), findsOneWidget);
-
-      final retryBtnFinder = find.widgetWithText(FilledButton, 'Tentar Novamente');
-      expect(retryBtnFinder, findsOneWidget);
-
-      final retrySize = tester.getSize(retryBtnFinder);
-      expect(retrySize.height, greaterThanOrEqualTo(48.0));
-      expect(retrySize.width, greaterThanOrEqualTo(48.0));
-    });
-
-    testWidgets('ReportsRoutes monta escopo appScopedRoute e navega para preview', (tester) async {
-      final fakeGenerator = FakePdfReportGenerator();
-      final fakeShare = FakeShareService();
-
-      final routes = ReportsRoutes(
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        tempPathResolver: () async => '/tmp/laudo_route.pdf',
-        fileSaver: (_, _) async {},
-      );
-
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: ElevatedButton(
-                  key: const Key('btn-open-preview'),
-                  onPressed: () {
-                    Navigator.of(context).push(routes.preview(sampleData));
-                  },
-                  child: const Text('Abrir Preview'),
-                ),
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: serviceTrackTestTheme,
+              home: KortexScope(
+                providers: [
+                  KortexProvider<ReportPreviewController>(
+                    create: (_) => controller,
+                    dispose: (c) => c.dispose(),
+                  ),
+                ],
+                child: const ReportPreviewPage(),
               ),
             ),
-          ),
-        ),
-      );
+          );
 
-      await tester.tap(find.byKey(const Key('btn-open-preview')));
-      await tester.pump(); // Inicia transição e montagem da rota escopada
-      await tester.pump(const Duration(milliseconds: 300)); // Animação de rota
-      await tester.pumpAndSettle(); // Aguarda estabilizar
+          // Durante carregamento inicial
+          expect(find.byType(CircularProgressIndicator), findsOneWidget);
 
-      expect(find.text('Laudo Técnico'), findsOneWidget);
-      expect(find.text('OS #OS-1001'), findsOneWidget);
-    });
+          await tester.pumpAndSettle();
 
-    testWidgets('ReportsRoutes aceita workOrderId com loader e monta preview', (tester) async {
-      final fakeGenerator = FakePdfReportGenerator();
-      final fakeShare = FakeShareService();
+          // Conteúdo do laudo
+          expect(find.text('Laudo Técnico'), findsOneWidget);
+          expect(find.text('OS #OS-1001'), findsOneWidget);
+          expect(find.text('Supermercado Central'), findsOneWidget);
+          expect(
+            find.text('Troca de compressor e recarga de fluido'),
+            findsOneWidget,
+          );
 
-      final routes = ReportsRoutes(
-        pdfGenerator: fakeGenerator,
-        shareService: fakeShare,
-        reportDataLoader: (id) async {
-          expect(id, 'OS-1001');
-          return const Success(sampleData);
+          // Botão CTA de Compartilhar
+          final shareBtnFinder = find.widgetWithText(
+            FilledButton,
+            'Compartilhar Laudo PDF',
+          );
+          expect(shareBtnFinder, findsOneWidget);
+
+          final shareSize = tester.getSize(shareBtnFinder);
+          expect(shareSize.height, greaterThanOrEqualTo(48.0));
+          expect(shareSize.width, greaterThanOrEqualTo(48.0));
+
+          // Dispara compartilhamento ao tocar
+          await tester.tap(shareBtnFinder);
+          await tester.pumpAndSettle();
+
+          expect(fakeShare.shareCount, 1);
         },
-        tempPathResolver: () async => '/tmp/laudo_route_loader.pdf',
-        fileSaver: (_, _) async {},
       );
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Builder(
-            builder: (context) => Scaffold(
-              body: Center(
-                child: ElevatedButton(
-                  key: const Key('btn-open-preview-by-id'),
-                  onPressed: () {
-                    Navigator.of(context).push(routes.preview('OS-1001'));
-                  },
-                  child: const Text('Abrir Preview'),
+      testWidgets(
+        'Exibe estado de erro e botão Tentar Novamente com min 48dp',
+        (tester) async {
+          final fakeGenerator = FakePdfReportGenerator(
+            result: const Failure(
+              ValidationError(
+                code: ReportFailureCodes.pdfGenerationFailed,
+                message: 'Erro simulado na compilação do laudo.',
+              ),
+            ),
+          );
+          final fakeShare = FakeShareService();
+
+          final controller = ReportPreviewController(
+            reportData: sampleData,
+            pdfGenerator: fakeGenerator,
+            shareService: fakeShare,
+            tempPathResolver: () async => '/tmp/laudo_err.pdf',
+            fileSaver: (_, _) async {},
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: serviceTrackTestTheme,
+              home: KortexScope(
+                providers: [
+                  KortexProvider<ReportPreviewController>(
+                    create: (_) => controller,
+                    dispose: (c) => c.dispose(),
+                  ),
+                ],
+                child: const ReportPreviewPage(),
+              ),
+            ),
+          );
+
+          await tester.pumpAndSettle();
+
+          expect(
+            find.text('Erro simulado na compilação do laudo.'),
+            findsOneWidget,
+          );
+
+          final retryBtnFinder = find.widgetWithText(
+            FilledButton,
+            'Tentar Novamente',
+          );
+          expect(retryBtnFinder, findsOneWidget);
+
+          final retrySize = tester.getSize(retryBtnFinder);
+          expect(retrySize.height, greaterThanOrEqualTo(48.0));
+          expect(retrySize.width, greaterThanOrEqualTo(48.0));
+        },
+      );
+
+      testWidgets(
+        'ReportsRoutes monta escopo appScopedRoute e navega para preview',
+        (tester) async {
+          final fakeGenerator = FakePdfReportGenerator();
+          final fakeShare = FakeShareService();
+
+          final routes = ReportsRoutes(
+            pdfGenerator: fakeGenerator,
+            shareService: fakeShare,
+            tempPathResolver: () async => '/tmp/laudo_route.pdf',
+            fileSaver: (_, _) async {},
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: serviceTrackTestTheme,
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: Center(
+                    child: ElevatedButton(
+                      key: const Key('btn-open-preview'),
+                      onPressed: () {
+                        Navigator.of(context).push(routes.preview(sampleData));
+                      },
+                      child: const Text('Abrir Preview'),
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
+          );
+
+          await tester.tap(find.byKey(const Key('btn-open-preview')));
+          await tester.pump(); // Inicia transição e montagem da rota escopada
+          await tester.pump(
+            const Duration(milliseconds: 300),
+          ); // Animação de rota
+          await tester.pumpAndSettle(); // Aguarda estabilizar
+
+          expect(find.text('Laudo Técnico'), findsOneWidget);
+          expect(find.text('OS #OS-1001'), findsOneWidget);
+        },
       );
 
-      await tester.tap(find.byKey(const Key('btn-open-preview-by-id')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
-      await tester.pumpAndSettle();
+      testWidgets(
+        'ReportsRoutes aceita workOrderId com loader e monta preview',
+        (tester) async {
+          final fakeGenerator = FakePdfReportGenerator();
+          final fakeShare = FakeShareService();
 
-      expect(find.text('Laudo Técnico'), findsOneWidget);
-      expect(find.text('OS #OS-1001'), findsOneWidget);
-    });
-  });
+          final routes = ReportsRoutes(
+            pdfGenerator: fakeGenerator,
+            shareService: fakeShare,
+            reportDataLoader: (id) async {
+              expect(id, 'OS-1001');
+              return const Success(sampleData);
+            },
+            tempPathResolver: () async => '/tmp/laudo_route_loader.pdf',
+            fileSaver: (_, _) async {},
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: serviceTrackTestTheme,
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: Center(
+                    child: ElevatedButton(
+                      key: const Key('btn-open-preview-by-id'),
+                      onPressed: () {
+                        Navigator.of(context).push(routes.preview('OS-1001'));
+                      },
+                      child: const Text('Abrir Preview'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+
+          await tester.tap(find.byKey(const Key('btn-open-preview-by-id')));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 300));
+          await tester.pumpAndSettle();
+
+          expect(find.text('Laudo Técnico'), findsOneWidget);
+          expect(find.text('OS #OS-1001'), findsOneWidget);
+        },
+      );
+    },
+  );
 }

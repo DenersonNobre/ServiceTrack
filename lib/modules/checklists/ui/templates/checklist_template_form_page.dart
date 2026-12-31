@@ -7,8 +7,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'checklist_template_form_controller.dart';
 
 /// Página de criação de modelo de checklist.
@@ -24,9 +24,9 @@ final class ChecklistTemplateFormPage
   Widget buildPage(BuildContext context) {
     final controller = this.controller;
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: Text(controller.isEditing ? 'Editar modelo' : 'Novo modelo'),
       ),
       body: SafeArea(
@@ -45,15 +45,16 @@ final class ChecklistTemplateFormPage
                     initialValue: controller.title.value,
                     onChanged: (value) => controller.title.value = value,
                     decoration: _decoration(
+                      context: context,
                       label: 'Título do modelo',
                       hint: 'Instalação Split',
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const Text(
+                  Text(
                     'Itens do checklist',
                     style: TextStyle(
-                      color: AppColors.gray900,
+                      color: context.serviceTrackColors.gray900,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -67,22 +68,26 @@ final class ChecklistTemplateFormPage
                         initialValue: drafts[index].title,
                         onChanged: (value) =>
                             controller.updateItem(index, value),
-                        decoration: _decoration(
-                          label: 'Item ${index + 1}',
-                        ).copyWith(
-                          suffixIcon: IconButton(
-                            key: Key('checklist-template-item-remove-$index'),
-                            tooltip: 'Remover item',
-                            constraints: kMinTouchTargetConstraints,
-                            icon: const Icon(
-                              Icons.delete_outline,
-                              color: AppColors.error,
+                        decoration:
+                            _decoration(
+                              context: context,
+                              label: 'Item ${index + 1}',
+                            ).copyWith(
+                              suffixIcon: IconButton(
+                                key: Key(
+                                  'checklist-template-item-remove-$index',
+                                ),
+                                tooltip: 'Remover item',
+                                constraints: kMinTouchTargetConstraints,
+                                icon: Icon(
+                                  Icons.delete_outline,
+                                  color: context.serviceTrackColors.error,
+                                ),
+                                onPressed: saving
+                                    ? null
+                                    : () => controller.removeItem(index),
+                              ),
                             ),
-                            onPressed: saving
-                                ? null
-                                : () => controller.removeItem(index),
-                          ),
-                        ),
                       ),
                     ),
                   OutlinedButton.icon(
@@ -96,7 +101,12 @@ final class ChecklistTemplateFormPage
                   ),
                   if (error != null) ...[
                     const SizedBox(height: 12),
-                    Text(error, style: const TextStyle(color: AppColors.error)),
+                    Text(
+                      error,
+                      style: TextStyle(
+                        color: context.serviceTrackColors.error,
+                      ),
+                    ),
                   ],
                   const SizedBox(height: 20),
                   SizedBox(
@@ -104,7 +114,8 @@ final class ChecklistTemplateFormPage
                     child: FilledButton(
                       key: const Key('checklist-template-save'),
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primaryAction,
+                        backgroundColor:
+                            context.serviceTrackColors.primaryAction,
                         foregroundColor: Colors.white,
                         minimumSize: kMinTouchTargetHeight,
                       ),
@@ -141,13 +152,16 @@ final class ChecklistTemplateFormPage
     if (controller.saved.value) onSaved?.call();
   }
 
-  InputDecoration _decoration({required String label, String? hint}) =>
-      InputDecoration(
-        labelText: label,
-        hintText: hint,
-        filled: true,
-        fillColor: AppColors.surfaceCard,
-        constraints: const BoxConstraints(minHeight: 48),
-        border: const OutlineInputBorder(),
-      );
+  InputDecoration _decoration({
+    required BuildContext context,
+    required String label,
+    String? hint,
+  }) => InputDecoration(
+    labelText: label,
+    hintText: hint,
+    filled: true,
+    fillColor: context.serviceTrackColors.surfaceCard,
+    constraints: const BoxConstraints(minHeight: 48),
+    border: const OutlineInputBorder(),
+  );
 }

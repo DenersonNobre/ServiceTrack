@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/customers/data/memory_customer_repository.dart';
@@ -8,7 +11,9 @@ import 'package:service_track/modules/work_orders/ui/form/work_order_form_contro
 import 'package:service_track/modules/work_orders/ui/form/work_order_form_page.dart';
 
 void main() {
-  testWidgets('formata moeda, data e permite seleção de horário', (tester) async {
+  testWidgets('formata moeda, data e permite seleção de horário', (
+    tester,
+  ) async {
     final woRepo = MemoryWorkOrderRepository();
     final custRepo = MemoryCustomerRepository();
     await custRepo.save(
@@ -24,6 +29,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: KortexScope(
           providers: [
             KortexProvider<WorkOrderFormController>(

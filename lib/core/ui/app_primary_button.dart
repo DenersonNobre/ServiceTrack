@@ -4,7 +4,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'service_track_colors.dart';
+
 import 'app_touch_target.dart';
 
 /// Botão primário canônico do ServiceTrack (alvo tátil >= 48dp).
@@ -62,11 +63,13 @@ final class AppPrimaryButton extends StatelessWidget {
       constraints: kMinTouchTargetConstraints,
       child: FilledButton(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primaryAction,
+          backgroundColor: context.serviceTrackColors.primaryAction,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: loading ? AppColors.primaryAction : null,
+          disabledBackgroundColor: loading
+              ? context.serviceTrackColors.primaryAction
+              : null,
           disabledForegroundColor: loading ? Colors.white : null,
-          overlayColor: AppColors.primaryHover,
+          overlayColor: context.serviceTrackColors.primaryHover,
           elevation: 1,
           minimumSize: kMinTouchTargetSize,
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),

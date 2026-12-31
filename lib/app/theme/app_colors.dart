@@ -6,7 +6,7 @@
 import 'package:flutter/material.dart';
 
 /// Cores canônicas do ServiceTrack.
-abstract final class AppColors {
+abstract final class IAppColors {
   // === Primárias & Superfícies (Light) ===
 
   /// Ação primária / CTA (Deep Petrol Green).

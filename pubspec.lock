@@ -560,7 +560,7 @@ packages:
     source: hosted
     version: "2.2.0"
   go_router:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: go_router
       sha256: e6a22be350fee0b36b17cbb9f786fec804d314b9187149353877a575ef25ef2c

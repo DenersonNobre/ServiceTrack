@@ -1,4 +1,4 @@
-﻿// Teste de alcançabilidade do cadastro de modelos (UC-04.09).
+// Teste de alcançabilidade do cadastro de modelos (UC-04.09).
 //
 // SRP: provar que a lista de modelos deixou de ser código morto — a rota é
 // montada pela lista de OS, o cadastro cria um modelo real e esse modelo fica
@@ -9,6 +9,9 @@ import 'dart:async';
 
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/checklists/.index.dart';
 import 'package:service_track/modules/customers/data/memory_customer_repository.dart';
@@ -47,6 +50,7 @@ WorkOrdersRoutes _routes(IChecklistTemplateRepositoryPort templateRepository) =>
     );
 
 Widget _host(WorkOrdersRoutes routes) => MaterialApp(
+  theme: serviceTrackTestTheme,
   home: Builder(
     builder: (context) => Scaffold(
       body: Center(

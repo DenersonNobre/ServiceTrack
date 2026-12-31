@@ -1,4 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/schedule/ui/day/schedule_day_controller.dart';
@@ -28,7 +31,7 @@ class _FakeWorkOrderRepository implements IWorkOrderRepositoryPort {
 
 class _FakeSettingsRepository implements ISettingsRepositoryPort {
   _FakeSettingsRepository({SettingsSnapshot? snapshot})
-      : _snapshot = snapshot ?? SettingsSnapshot.defaults();
+    : _snapshot = snapshot ?? SettingsSnapshot.defaults();
   final SettingsSnapshot _snapshot;
 
   @override
@@ -160,53 +163,65 @@ void main() {
       controller.dispose();
     });
 
-    testWidgets('renders top date header, previous/next buttons and vertical timeline slots', (tester) async {
-      String? tappedWoId;
-      DateTime? tappedSlotDate;
-      String? tappedSlotTime;
+    testWidgets(
+      'renders top date header, previous/next buttons and vertical timeline slots',
+      (tester) async {
+        String? tappedWoId;
+        DateTime? tappedSlotDate;
+        String? tappedSlotTime;
 
-      await tester.pumpWidget(
-        MaterialApp(
-          home: KortexScope(
-            providers: [KortexProvider<ScheduleDayController>.value(value: controller)],
-            child: ScheduleDayPage(
-              onWorkOrderTapped: (id) => tappedWoId = id,
-              onEmptySlotTapped: (date, time) {
-                tappedSlotDate = date;
-                tappedSlotTime = time;
-              },
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: serviceTrackTestTheme,
+            home: KortexScope(
+              providers: [
+                KortexProvider<ScheduleDayController>.value(value: controller),
+              ],
+              child: ScheduleDayPage(
+                onWorkOrderTapped: (id) => tappedWoId = id,
+                onEmptySlotTapped: (date, time) {
+                  tappedSlotDate = date;
+                  tappedSlotTime = time;
+                },
+              ),
             ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      // Top bar header: data e navegação
-      expect(find.byKey(const Key('schedule-day-prev')), findsOneWidget);
-      expect(find.byKey(const Key('schedule-day-next')), findsOneWidget);
-      expect(find.textContaining('25'), findsWidgets);
+        // Top bar header: data e navegação
+        expect(find.byKey(const Key('schedule-day-prev')), findsOneWidget);
+        expect(find.byKey(const Key('schedule-day-next')), findsOneWidget);
+        expect(find.textContaining('25'), findsWidgets);
 
-      // Timeline vertical slots
-      expect(find.text('08:00'), findsOneWidget);
-      expect(find.text('09:30'), findsOneWidget);
+        // Timeline vertical slots
+        expect(find.text('08:00'), findsOneWidget);
+        expect(find.text('09:30'), findsOneWidget);
 
-      // Scroll para encontrar '18:00' no final da lista
-      await tester.scrollUntilVisible(find.text('18:00'), 500);
-      expect(find.text('18:00'), findsOneWidget);
+        // Scroll para encontrar '18:00' no final da lista
+        await tester.scrollUntilVisible(find.text('18:00'), 500);
+        expect(find.text('18:00'), findsOneWidget);
 
-      // Compromisso agendado para 09:30
-      await tester.scrollUntilVisible(find.text('Manutenção Preventiva'), -500);
-      expect(find.text('Manutenção Preventiva'), findsOneWidget);
+        // Compromisso agendado para 09:30
+        await tester.scrollUntilVisible(
+          find.text('Manutenção Preventiva'),
+          -500,
+        );
+        expect(find.text('Manutenção Preventiva'), findsOneWidget);
 
-      // Ao tocar no compromisso, aciona callback
-      await tester.tap(find.text('Manutenção Preventiva'));
-      expect(tappedWoId, 'wo-1');
+        // Ao tocar no compromisso, aciona callback
+        await tester.tap(find.text('Manutenção Preventiva'));
+        expect(tappedWoId, 'wo-1');
 
-      // Ao tocar em um slot livre (ex: 08:00)
-      await tester.scrollUntilVisible(find.byKey(const Key('schedule-slot-08:00')), -500);
-      await tester.tap(find.byKey(const Key('schedule-slot-08:00')));
-      expect(tappedSlotDate?.day, 25);
-      expect(tappedSlotTime, '08:00');
-    });
+        // Ao tocar em um slot livre (ex: 08:00)
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('schedule-slot-08:00')),
+          -500,
+        );
+        await tester.tap(find.byKey(const Key('schedule-slot-08:00')));
+        expect(tappedSlotDate?.day, 25);
+        expect(tappedSlotTime, '08:00');
+      },
+    );
   });
 }

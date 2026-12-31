@@ -5,8 +5,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_feedback.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'checklist_execution_controller.dart';
 import 'checklist_item_widget.dart';
 
@@ -19,9 +19,9 @@ final class ChecklistExecutionPage
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: KortexWatch(
           builder: (context, _) =>
               Text(controller.template.value?.title ?? 'Checklist'),
@@ -31,8 +31,10 @@ final class ChecklistExecutionPage
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(
-                child: CircularProgressIndicator(color: AppColors.primaryAction),
+              return Center(
+                child: CircularProgressIndicator(
+                  color: context.serviceTrackColors.primaryAction,
+                ),
               );
             }
             if (controller.error.value != null) {

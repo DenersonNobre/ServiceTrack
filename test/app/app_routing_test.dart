@@ -96,19 +96,19 @@ final class _FakeLocationService implements ILocationServicePort {
 void main() {
   group('AppRoutes', () {
     test('declara rotas canônicas', () {
-      expect(AppRoutes.initial, '/');
-      expect(AppRoutes.onboarding, '/onboarding');
-      expect(AppRoutes.lock, '/lock');
-      expect(AppRoutes.home, '/home');
-      expect(AppRoutes.recovery, '/recovery');
-      expect(AppRoutes.profile, '/profile');
-      expect(AppRoutes.customers, '/customers');
-      expect(AppRoutes.workOrders, '/work-orders');
-      expect(AppRoutes.newWorkOrder, '/work-orders/new');
-      expect(AppRoutes.checklists, '/checklists');
-      expect(AppRoutes.settings, '/settings');
-      expect(AppRoutes.reportPreview, '/report-preview');
-      expect(AppRoutes.reportHistory, '/report-history');
+      expect(IAppRoutes.initial, '/');
+      expect(IAppRoutes.onboarding, '/onboarding');
+      expect(IAppRoutes.lock, '/lock');
+      expect(IAppRoutes.home, '/home');
+      expect(IAppRoutes.recovery, '/recovery');
+      expect(IAppRoutes.profile, '/profile');
+      expect(IAppRoutes.customers, '/customers');
+      expect(IAppRoutes.workOrders, '/work-orders');
+      expect(IAppRoutes.newWorkOrder, '/work-orders/new');
+      expect(IAppRoutes.checklists, '/checklists');
+      expect(IAppRoutes.settings, '/settings');
+      expect(IAppRoutes.reportPreview, '/report-preview');
+      expect(IAppRoutes.reportHistory, '/report-history');
     });
   });
 
@@ -119,20 +119,20 @@ void main() {
       expect(
         router.routes.map((route) => route.path),
         containsAll(<String>[
-          AppRoutes.initial,
-          AppRoutes.onboarding,
-          AppRoutes.lock,
-          AppRoutes.recovery,
-          AppRoutes.home,
-          AppRoutes.profile,
-          AppRoutes.customers,
-          AppRoutes.workOrders,
-          AppRoutes.newWorkOrder,
-          AppRoutes.checklists,
-          AppRoutes.schedule,
-          AppRoutes.settings,
-          AppRoutes.reportPreview,
-          AppRoutes.reportHistory,
+          IAppRoutes.initial,
+          IAppRoutes.onboarding,
+          IAppRoutes.lock,
+          IAppRoutes.recovery,
+          IAppRoutes.home,
+          IAppRoutes.profile,
+          IAppRoutes.customers,
+          IAppRoutes.workOrders,
+          IAppRoutes.newWorkOrder,
+          IAppRoutes.checklists,
+          IAppRoutes.schedule,
+          IAppRoutes.settings,
+          IAppRoutes.reportPreview,
+          IAppRoutes.reportHistory,
         ]),
       );
       router.dispose();
@@ -149,14 +149,14 @@ void main() {
 
       expect(
         module.appRouter.buildPage(
-          const RouteSettings(name: AppRoutes.initial),
+          const RouteSettings(name: IAppRoutes.initial),
         ),
         isA<AppShell>(),
       );
       for (final route in <String>[
-        AppRoutes.onboarding,
-        AppRoutes.lock,
-        AppRoutes.recovery,
+        IAppRoutes.onboarding,
+        IAppRoutes.lock,
+        IAppRoutes.recovery,
       ]) {
         expect(
           module.appRouter.buildPage(RouteSettings(name: route)),
@@ -175,7 +175,7 @@ void main() {
       Object? reportArgument;
       final router = AppRouter.createRouter(
         pageBuilder: (settings) {
-          if (settings.name == AppRoutes.reportPreview) {
+          if (settings.name == IAppRoutes.reportPreview) {
             reportArgument = settings.arguments;
             return Text('${settings.arguments}');
           }
@@ -187,7 +187,7 @@ void main() {
         MaterialApp.router(routerConfig: router.goRouter),
       );
       unawaited(
-        router.goRouter.push(AppRoutes.reportPreview, extra: 'work-order-42'),
+        router.goRouter.push(IAppRoutes.reportPreview, extra: 'work-order-42'),
       );
       await tester.pumpAndSettle();
 

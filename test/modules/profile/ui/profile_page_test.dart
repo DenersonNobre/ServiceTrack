@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/profile/data/memory_technician_profile_repository.dart';
@@ -10,6 +13,7 @@ void main() {
     final repo = MemoryTechnicianProfileRepository();
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: KortexScope(
           providers: [
             KortexProvider<ProfileController>(
@@ -23,8 +27,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const Key('profile-name')), 'Rodrigo Serviços');
-    await tester.enterText(find.byKey(const Key('profile-whatsapp')), '11999998888');
+    await tester.enterText(
+      find.byKey(const Key('profile-name')),
+      'Rodrigo Serviços',
+    );
+    await tester.enterText(
+      find.byKey(const Key('profile-whatsapp')),
+      '11999998888',
+    );
     await tester.tap(find.byKey(const Key('profile-save')));
     await tester.pumpAndSettle();
 

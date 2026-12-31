@@ -1,5 +1,8 @@
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
 import 'package:service_track/modules/auth/domain/ports/biometric_auth_port.dart';
@@ -98,6 +101,7 @@ Future<void> _enterPin(WidgetTester tester, String pin) async {
 
 Widget _build(_FakeRepo repo, _FakeBio bio, {void Function()? onRecovered}) {
   return MaterialApp(
+    theme: serviceTrackTestTheme,
     home: KortexScope(
       providers: [
         KortexProvider<PinRecoveryController>(

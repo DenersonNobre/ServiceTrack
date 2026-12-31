@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../app/adapters/checklist_proof_adapter.dart';
 import '../../../core/security/document_at_rest_cipher_port.dart';
 import '../../../core/ui/app_scoped_route.dart';
 import '../../checklists/data/checklist_answer_sqlite_repository.dart';
@@ -46,7 +45,7 @@ final class WorkOrdersRoutes {
   factory WorkOrdersRoutes.fromDatabase({
     required SqliteProvider database,
     required ILocationServicePort locationService,
-    IChecklistProofPort? checklistProofPort,
+    required IChecklistProofPort checklistProofPort,
     IDocumentAtRestCipher? documentCipher,
   }) {
     final workOrderRepo = WorkOrderSqliteRepository(
@@ -57,18 +56,11 @@ final class WorkOrdersRoutes {
     final templateRepo = ChecklistTemplateSqliteRepository(provider: database);
     final answerRepo = ChecklistAnswerSqliteRepository(provider: database);
     final settingsRepo = SettingsSqliteRepository(provider: database);
-    final proof =
-        checklistProofPort ??
-        ChecklistProofAdapter(
-          templateRepository: templateRepo,
-          answerRepository: answerRepo,
-        );
-
     return WorkOrdersRoutes(
       workOrderRepository: workOrderRepo,
       customerRepository: customerRepo,
       locationService: locationService,
-      checklistProofPort: proof,
+      checklistProofPort: checklistProofPort,
       checklistTemplateRepository: templateRepo,
       checklistAnswerRepository: answerRepo,
       settingsRepository: settingsRepo,

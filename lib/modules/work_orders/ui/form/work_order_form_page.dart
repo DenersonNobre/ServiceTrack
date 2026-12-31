@@ -7,7 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'work_order_form_controller.dart';
 
 final class WorkOrderFormPage extends StatefulWidget {
@@ -26,17 +27,26 @@ class _WorkOrderFormPageState extends State<WorkOrderFormPage> {
     final controller = context.readKortex<WorkOrderFormController>();
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
-      appBar: AppBar(backgroundColor: AppColors.surface, title: const Text('Nova Ordem de Serviço')),
+      backgroundColor: context.serviceTrackColors.surface,
+      appBar: AppBar(
+        backgroundColor: context.serviceTrackColors.surface,
+        title: const Text('Nova Ordem de Serviço'),
+      ),
       body: SafeArea(
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(child: CircularProgressIndicator(color: AppColors.primaryAction));
+              return Center(
+                child: CircularProgressIndicator(
+                  color: context.serviceTrackColors.primaryAction,
+                ),
+              );
             }
             if (controller.saved.value && !_savedHandled) {
               _savedHandled = true;
-              WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) widget.onSaved?.call(); });
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) widget.onSaved?.call();
+              });
             }
             controller.error.value;
             controller.saving.value;
@@ -72,7 +82,9 @@ class _FormState extends State<_Form> {
   @override
   void initState() {
     super.initState();
-    description = TextEditingController(text: widget.controller.description.value);
+    description = TextEditingController(
+      text: widget.controller.description.value,
+    );
     value = TextEditingController(text: widget.controller.estimatedValue.value);
     date = TextEditingController(text: widget.controller.scheduledDate.value);
   }
@@ -95,112 +107,180 @@ class _FormState extends State<_Form> {
       _synced = true;
     }
     InputDecoration dec(String label, {String? hint}) => InputDecoration(
-      labelText: label, hintText: hint, filled: true, fillColor: AppColors.surfaceCard,
-      constraints: const BoxConstraints(minHeight: 48), border: const OutlineInputBorder(),
+      labelText: label,
+      hintText: hint,
+      filled: true,
+      fillColor: context.serviceTrackColors.surfaceCard,
+      constraints: const BoxConstraints(minHeight: 48),
+      border: const OutlineInputBorder(),
     );
     final customers = c.customers.value;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        DropdownButtonFormField<String>(
-          key: const Key('wo-customer'),
-          // ignore: deprecated_member_use
-          value: c.customerId.value,
-          decoration: dec('Cliente'),
-          items: customers.map((cu) => DropdownMenuItem<String>(value: cu.id, child: Text(cu.name.value))).toList(),
-          onChanged: (v) => c.customerId.value = v,
-        ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<String?>(
-          key: const Key('wo-checklist-template'),
-          // ignore: deprecated_member_use
-          value: c.checklistTemplateId.value,
-          decoration: dec('Checklist (opcional)'),
-          items: [
-            const DropdownMenuItem<String?>(value: null, child: Text('Sem checklist')),
-            ...c.templates.value.map(
-              (t) => DropdownMenuItem<String?>(value: t.id, child: Text(t.title)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          DropdownButtonFormField<String>(
+            key: const Key('wo-customer'),
+            // ignore: deprecated_member_use
+            value: c.customerId.value,
+            decoration: dec('Cliente'),
+            items: customers
+                .map(
+                  (cu) => DropdownMenuItem<String>(
+                    value: cu.id,
+                    child: Text(cu.name.value),
+                  ),
+                )
+                .toList(),
+            onChanged: (v) => c.customerId.value = v,
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String?>(
+            key: const Key('wo-checklist-template'),
+            // ignore: deprecated_member_use
+            value: c.checklistTemplateId.value,
+            decoration: dec('Checklist (opcional)'),
+            items: [
+              const DropdownMenuItem<String?>(
+                value: null,
+                child: Text('Sem checklist'),
+              ),
+              ...c.templates.value.map(
+                (t) => DropdownMenuItem<String?>(
+                  value: t.id,
+                  child: Text(t.title),
+                ),
+              ),
+            ],
+            onChanged: (v) => c.checklistTemplateId.value = v,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('wo-description'),
+            controller: description,
+            onChanged: (v) => c.description.value = v,
+            decoration: dec('Descrição do serviço'),
+            maxLines: 3,
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('wo-value'),
+            controller: value,
+            onChanged: (v) => c.estimatedValue.value = v,
+            inputFormatters: [
+              TextInputFormatter.withFunction((oldValue, newValue) {
+                final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+                final formatted = digits.isEmpty
+                    ? ''
+                    : NumberFormat(
+                        '#,##0.00',
+                        'pt_BR',
+                      ).format(int.parse(digits) / 100).replaceAll('.', '');
+                return TextEditingValue(
+                  text: formatted,
+                  selection: TextSelection.collapsed(offset: formatted.length),
+                );
+              }),
+            ],
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: dec('Valor estimado (R\$)', hint: '150,00'),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 3,
+                child: TextField(
+                  key: const Key('wo-date'),
+                  controller: date,
+                  onChanged: (v) => c.updateScheduledDate(v),
+                  inputFormatters: [
+                    TextInputFormatter.withFunction((oldValue, newValue) {
+                      final digits = newValue.text.replaceAll(
+                        RegExp(r'[^0-9]'),
+                        '',
+                      );
+                      final clipped = digits.length > 8
+                          ? digits.substring(0, 8)
+                          : digits;
+                      var formatted = clipped;
+                      if (clipped.length > 2) {
+                        formatted =
+                            '${clipped.substring(0, 2)}/${clipped.substring(2)}';
+                      }
+                      if (clipped.length > 4) {
+                        formatted =
+                            '${clipped.substring(0, 2)}/${clipped.substring(2, 4)}/${clipped.substring(4)}';
+                      }
+                      return TextEditingValue(
+                        text: formatted,
+                        selection: TextSelection.collapsed(
+                          offset: formatted.length,
+                        ),
+                      );
+                    }),
+                  ],
+                  keyboardType: TextInputType.datetime,
+                  decoration: dec('Data', hint: 'DD/MM/AAAA'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                flex: 2,
+                child: DropdownButtonFormField<String>(
+                  key: const Key('wo-time'),
+                  // ignore: deprecated_member_use
+                  value: c.scheduledTime.value,
+                  decoration: dec('Horário'),
+                  items: WorkOrderFormController.availableTimeSlots
+                      .map(
+                        (t) => DropdownMenuItem<String>(
+                          value: t,
+                          child: Text(t),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) c.updateScheduledTime(v);
+                  },
+                ),
+              ),
+            ],
+          ),
+          if (c.error.value != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              c.error.value!,
+              style: TextStyle(color: context.serviceTrackColors.error),
             ),
           ],
-          onChanged: (v) => c.checklistTemplateId.value = v,
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          key: const Key('wo-description'),
-          controller: description,
-          onChanged: (v) => c.description.value = v,
-          decoration: dec('Descrição do serviço'),
-          maxLines: 3,
-        ),
-        const SizedBox(height: 12),
-        TextField(
-          key: const Key('wo-value'),
-          controller: value,
-          onChanged: (v) => c.estimatedValue.value = v,
-          inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) { final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), ''); final formatted = digits.isEmpty ? '' : NumberFormat('#,##0.00', 'pt_BR').format(int.parse(digits) / 100).replaceAll('.', ''); return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length)); })],
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: dec('Valor estimado (R\$)', hint: '150,00'),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              flex: 3,
-              child: TextField(
-                key: const Key('wo-date'),
-                controller: date,
-                onChanged: (v) => c.updateScheduledDate(v),
-                inputFormatters: [TextInputFormatter.withFunction((oldValue, newValue) {
-                  final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
-                  final clipped = digits.length > 8 ? digits.substring(0, 8) : digits;
-                  var formatted = clipped;
-                  if (clipped.length > 2) {
-                    formatted = '${clipped.substring(0, 2)}/${clipped.substring(2)}';
-                  }
-                  if (clipped.length > 4) {
-                    formatted = '${clipped.substring(0, 2)}/${clipped.substring(2, 4)}/${clipped.substring(4)}';
-                  }
-                  return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length));
-                })],
-                keyboardType: TextInputType.datetime,
-                decoration: dec('Data', hint: 'DD/MM/AAAA'),
+          const SizedBox(height: 20),
+          SizedBox(
+            height: 52,
+            child: FilledButton(
+              key: const Key('wo-save'),
+              style: FilledButton.styleFrom(
+                backgroundColor: context.serviceTrackColors.primaryAction,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48),
               ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              flex: 2,
-              child: DropdownButtonFormField<String>(
-                key: const Key('wo-time'),
-                // ignore: deprecated_member_use
-                value: c.scheduledTime.value,
-                decoration: dec('Horário'),
-                items: WorkOrderFormController.availableTimeSlots
-                    .map(
-                      (t) => DropdownMenuItem<String>(
-                        value: t,
-                        child: Text(t),
+              onPressed: c.saving.value ? null : c.save,
+              child: c.saving.value
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
                       ),
                     )
-                    .toList(),
-                onChanged: (v) {
-                  if (v != null) c.updateScheduledTime(v);
-                },
-              ),
+                  : const Text('Criar OS'),
             ),
-          ],
-        ),
-        if (c.error.value != null) ...[const SizedBox(height: 12), Text(c.error.value!, style: const TextStyle(color: AppColors.error))],
-        const SizedBox(height: 20),
-        SizedBox(height: 52, child: FilledButton(
-          key: const Key('wo-save'),
-          style: FilledButton.styleFrom(backgroundColor: AppColors.primaryAction, foregroundColor: Colors.white, minimumSize: const Size.fromHeight(48)),
-          onPressed: c.saving.value ? null : c.save,
-          child: c.saving.value ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text('Criar OS'),
-        )),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }
-
-

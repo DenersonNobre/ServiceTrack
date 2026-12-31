@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../../core/.index.dart';
 import '../../backup/.index.dart';
 import 'settings_controller.dart';
@@ -17,9 +18,9 @@ final class SettingsPage extends IKortexPage<SettingsController> {
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Configurações'),
       ),
       body: SafeArea(
@@ -36,9 +37,9 @@ final class SettingsPage extends IKortexPage<SettingsController> {
             child: KortexWatch(
               builder: (context, _) {
                 if (controller.loading.value) {
-                  return const Center(
+                  return Center(
                     child: CircularProgressIndicator(
-                      color: AppColors.primaryAction,
+                      color: context.serviceTrackColors.primaryAction,
                     ),
                   );
                 }
@@ -54,7 +55,9 @@ final class SettingsPage extends IKortexPage<SettingsController> {
                           Text(
                             loadError,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.error),
+                            style: TextStyle(
+                              color: context.serviceTrackColors.error,
+                            ),
                           ),
                           const SizedBox(height: 16),
                           OutlinedButton.icon(
@@ -77,10 +80,10 @@ final class SettingsPage extends IKortexPage<SettingsController> {
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    const Text(
+                    Text(
                       'Políticas de operação',
                       style: TextStyle(
-                        color: AppColors.gray700,
+                        color: context.serviceTrackColors.gray700,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -88,9 +91,9 @@ final class SettingsPage extends IKortexPage<SettingsController> {
                     SwitchListTile(
                       key: const Key('settings-require-checklist'),
                       minTileHeight: 56,
-                      secondary: const Icon(
+                      secondary: Icon(
                         Icons.checklist_outlined,
-                        color: AppColors.primaryAction,
+                        color: context.serviceTrackColors.primaryAction,
                       ),
                       title: const Text('Exigir checklist na conclusão'),
                       subtitle: const Text(
@@ -105,9 +108,9 @@ final class SettingsPage extends IKortexPage<SettingsController> {
                     SwitchListTile(
                       key: const Key('settings-require-receiver-document'),
                       minTileHeight: 56,
-                      secondary: const Icon(
+                      secondary: Icon(
                         Icons.badge_outlined,
-                        color: AppColors.primaryAction,
+                        color: context.serviceTrackColors.primaryAction,
                       ),
                       title: const Text('Exigir documento do recebedor'),
                       subtitle: const Text(
@@ -121,69 +124,118 @@ final class SettingsPage extends IKortexPage<SettingsController> {
                           : controller.setRequireReceiverDocument,
                     ),
                     const SizedBox(height: 24),
-                    const Text(
+                    Text(
                       'Jornada de Trabalho (Agenda)',
                       style: TextStyle(
-                        color: AppColors.gray700,
+                        color: context.serviceTrackColors.gray700,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 8),
                     ListTile(
                       key: const Key('settings-schedule-day-start'),
-                      leading: const Icon(Icons.wb_sunny_outlined, color: AppColors.primaryAction),
+                      leading: Icon(
+                        Icons.wb_sunny_outlined,
+                        color: context.serviceTrackColors.primaryAction,
+                      ),
                       title: const Text('Início da jornada'),
-                      subtitle: Text('Horário inicial da grade diária: ${snapshot.scheduleDayStart}'),
+                      subtitle: Text(
+                        'Horário inicial da grade diária: ${snapshot.scheduleDayStart}',
+                      ),
                       trailing: Text(
                         snapshot.scheduleDayStart,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
-                      onTap: saving ? null : () async {
-                        final parts = snapshot.scheduleDayStart.split(':');
-                        final initialHour = int.tryParse(parts[0]) ?? 8;
-                        final initialMin = parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0;
-                        final picked = await showTimePicker(
-                          context: context,
-                          initialTime: TimeOfDay(hour: initialHour, minute: initialMin),
-                        );
-                        if (picked != null) {
-                          final h = picked.hour.toString().padLeft(2, '0');
-                          final m = picked.minute.toString().padLeft(2, '0');
-                          await controller.setScheduleDayStart('$h:$m');
-                        }
-                      },
+                      onTap: saving
+                          ? null
+                          : () async {
+                              final parts = snapshot.scheduleDayStart.split(
+                                ':',
+                              );
+                              final initialHour = int.tryParse(parts[0]) ?? 8;
+                              final initialMin = parts.length > 1
+                                  ? int.tryParse(parts[1]) ?? 0
+                                  : 0;
+                              final picked = await showTimePicker(
+                                context: context,
+                                initialTime: TimeOfDay(
+                                  hour: initialHour,
+                                  minute: initialMin,
+                                ),
+                              );
+                              if (picked != null) {
+                                final h = picked.hour.toString().padLeft(
+                                  2,
+                                  '0',
+                                );
+                                final m = picked.minute.toString().padLeft(
+                                  2,
+                                  '0',
+                                );
+                                await controller.setScheduleDayStart('$h:$m');
+                              }
+                            },
                     ),
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('settings-schedule-day-end'),
-                      leading: const Icon(Icons.nightlight_outlined, color: AppColors.primaryAction),
+                      leading: Icon(
+                        Icons.nightlight_outlined,
+                        color: context.serviceTrackColors.primaryAction,
+                      ),
                       title: const Text('Fim da jornada'),
-                      subtitle: Text('Horário final da grade diária: ${snapshot.scheduleDayEnd}'),
+                      subtitle: Text(
+                        'Horário final da grade diária: ${snapshot.scheduleDayEnd}',
+                      ),
                       trailing: Text(
                         snapshot.scheduleDayEnd,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
-                      onTap: saving ? null : () async {
-                        final parts = snapshot.scheduleDayEnd.split(':');
-                        final initialHour = int.tryParse(parts[0]) ?? 18;
-                        final initialMin = parts.length > 1 ? int.tryParse(parts[1]) ?? 0 : 0;
-                        final picked = await showTimePicker(
-                          context: context,
-                          initialTime: TimeOfDay(hour: initialHour, minute: initialMin),
-                        );
-                        if (picked != null) {
-                          final h = picked.hour.toString().padLeft(2, '0');
-                          final m = picked.minute.toString().padLeft(2, '0');
-                          await controller.setScheduleDayEnd('$h:$m');
-                        }
-                      },
+                      onTap: saving
+                          ? null
+                          : () async {
+                              final parts = snapshot.scheduleDayEnd.split(':');
+                              final initialHour = int.tryParse(parts[0]) ?? 18;
+                              final initialMin = parts.length > 1
+                                  ? int.tryParse(parts[1]) ?? 0
+                                  : 0;
+                              final picked = await showTimePicker(
+                                context: context,
+                                initialTime: TimeOfDay(
+                                  hour: initialHour,
+                                  minute: initialMin,
+                                ),
+                              );
+                              if (picked != null) {
+                                final h = picked.hour.toString().padLeft(
+                                  2,
+                                  '0',
+                                );
+                                final m = picked.minute.toString().padLeft(
+                                  2,
+                                  '0',
+                                );
+                                await controller.setScheduleDayEnd('$h:$m');
+                              }
+                            },
                     ),
                     const Divider(height: 1),
                     ListTile(
                       key: const Key('settings-schedule-interval'),
-                      leading: const Icon(Icons.timer_outlined, color: AppColors.primaryAction),
+                      leading: Icon(
+                        Icons.timer_outlined,
+                        color: context.serviceTrackColors.primaryAction,
+                      ),
                       title: const Text('Intervalo da grade'),
-                      subtitle: const Text('Duração de cada intervalo de horário'),
+                      subtitle: const Text(
+                        'Duração de cada intervalo de horário',
+                      ),
                       trailing: DropdownButton<int>(
                         value: snapshot.scheduleSlotInterval,
                         underline: const SizedBox.shrink(),

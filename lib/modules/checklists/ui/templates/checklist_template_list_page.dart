@@ -3,7 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../../core/.index.dart';
 import '../../domain/entities/checklist_template.dart';
 import 'checklist_template_list_controller.dart';
@@ -30,16 +31,16 @@ final class ChecklistTemplateListPage
     // ignore: discarded_futures
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Modelos de Checklist'),
       ),
       floatingActionButton: onAdd == null
           ? null
           : FloatingActionButton(
               key: const Key('checklist-template-add'),
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               foregroundColor: Colors.white,
               onPressed: onAdd,
               child: const Icon(Icons.add),
@@ -47,8 +48,10 @@ final class ChecklistTemplateListPage
       body: KortexWatch(
         builder: (context, _) {
           if (controller.loading.value) {
-            return const Center(
-              child: CircularProgressIndicator(color: AppColors.primaryAction),
+            return Center(
+              child: CircularProgressIndicator(
+                color: context.serviceTrackColors.primaryAction,
+              ),
             );
           }
           final err = controller.error.value;
@@ -95,23 +98,27 @@ final class ChecklistTemplateListPage
                 },
                 child: Card(
                   margin: EdgeInsets.zero,
-                  color: AppColors.surfaceCard,
+                  color: context.serviceTrackColors.surfaceCard,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(
+                      color: context.serviceTrackColors.border,
+                    ),
                   ),
                   child: ListTile(
                     minVerticalPadding: 12,
                     title: Text(
                       template.title,
-                      style: const TextStyle(
-                        color: AppColors.gray900,
+                      style: TextStyle(
+                        color: context.serviceTrackColors.gray900,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     subtitle: Text(
                       '${template.items.length} item(ns)',
-                      style: const TextStyle(color: AppColors.gray500),
+                      style: TextStyle(
+                        color: context.serviceTrackColors.gray500,
+                      ),
                     ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: onSelect == null ? null : () => onSelect!(template),

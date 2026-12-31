@@ -13,6 +13,7 @@ import 'package:service_track/modules/checklists/.index.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   sqfliteFfiInit();
   databaseFactory = databaseFactoryFfi;
 
@@ -24,7 +25,7 @@ void main() {
     setUp(() async {
       dir = await Directory.systemTemp.createTemp('st_checklist_seed_');
       await databaseFactoryFfi.setDatabasesPath(dir.path);
-      provider = createAppDatabase(dbName: 'seed_test.db');
+      provider = await createAppDatabase(dbName: 'seed_test.db');
       repo = ChecklistTemplateSqliteRepository(provider: provider);
     });
 
@@ -68,7 +69,7 @@ void main() {
       expect(first, hasLength(3));
 
       await provider.close();
-      final reopened = createAppDatabase(dbName: 'seed_test.db');
+      final reopened = await createAppDatabase(dbName: 'seed_test.db');
       final repoReopened = ChecklistTemplateSqliteRepository(
         provider: reopened,
       );

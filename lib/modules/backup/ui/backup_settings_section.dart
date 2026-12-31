@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 import 'package:path/path.dart' as p;
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../../core/.index.dart';
 import 'backup_controller.dart';
 
@@ -24,10 +25,10 @@ final class BackupSettingsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Segurança & Backup Local (RF-13)',
               style: TextStyle(
-                color: AppColors.gray700,
+                color: context.serviceTrackColors.gray700,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -36,28 +37,30 @@ final class BackupSettingsSection extends StatelessWidget {
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
-                side: const BorderSide(color: AppColors.border),
+                side: BorderSide(
+                  color: context.serviceTrackColors.border,
+                ),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Cópia de Segurança Autocontida',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primaryAction,
+                        color: context.serviceTrackColors.primaryAction,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'Exporte um arquivo criptografado (AES-GCM 256) protegido por senha '
                       'contendo clientes, locais, ordens de serviço, checklists e configurações.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: AppColors.gray500,
+                        color: context.serviceTrackColors.gray500,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -67,14 +70,17 @@ final class BackupSettingsSection extends StatelessWidget {
                           child: ElevatedButton.icon(
                             key: const Key('backup-export-button'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primaryAction,
+                              backgroundColor:
+                                  context.serviceTrackColors.primaryAction,
                               foregroundColor: Colors.white,
                               minimumSize: kMinTouchTargetSize,
                             ),
                             onPressed: isBusy
                                 ? null
                                 : () => _showExportPasswordDialog(context),
-                            icon: isBusy && status == BackupOperationStatus.exporting
+                            icon:
+                                isBusy &&
+                                    status == BackupOperationStatus.exporting
                                 ? const SizedBox(
                                     width: 18,
                                     height: 18,
@@ -93,12 +99,12 @@ final class BackupSettingsSection extends StatelessWidget {
                       const SizedBox(height: 16),
                       const Divider(),
                       const SizedBox(height: 8),
-                      const Text(
+                      Text(
                         'Backups Locais Disponíveis:',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.gray700,
+                          color: context.serviceTrackColors.gray700,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -113,19 +119,25 @@ final class BackupSettingsSection extends StatelessWidget {
                           return ListTile(
                             dense: true,
                             contentPadding: EdgeInsets.zero,
-                            leading: const Icon(
+                            leading: Icon(
                               Icons.file_present_outlined,
-                              color: AppColors.primaryAction,
+                              color: context.serviceTrackColors.primaryAction,
                             ),
                             title: Text(
                               name,
-                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                             trailing: TextButton(
                               key: Key('backup-restore-btn-$index'),
                               onPressed: isBusy
                                   ? null
-                                  : () => _showRestorePasswordDialog(context, file.path),
+                                  : () => _showRestorePasswordDialog(
+                                      context,
+                                      file.path,
+                                    ),
                               child: const Text('Restaurar'),
                             ),
                           );
@@ -156,9 +168,12 @@ final class BackupSettingsSection extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Defina uma senha com no mínimo 6 caracteres para cifrar o arquivo de backup.',
-                style: TextStyle(fontSize: 13, color: AppColors.gray500),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: context.serviceTrackColors.gray500,
+                ),
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -188,7 +203,7 @@ final class BackupSettingsSection extends StatelessWidget {
           ElevatedButton(
             key: const Key('backup-export-confirm-button'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               foregroundColor: Colors.white,
             ),
             onPressed: () async {
@@ -205,7 +220,10 @@ final class BackupSettingsSection extends StatelessWidget {
     );
   }
 
-  Future<void> _showRestorePasswordDialog(BuildContext context, String filePath) async {
+  Future<void> _showRestorePasswordDialog(
+    BuildContext context,
+    String filePath,
+  ) async {
     final passwordController = TextEditingController();
     final formKey = GlobalKey<FormState>();
 
@@ -219,9 +237,12 @@ final class BackupSettingsSection extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Digite a senha utilizada na exportação deste arquivo para inspecionar os dados.',
-                style: TextStyle(fontSize: 13, color: AppColors.gray500),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: context.serviceTrackColors.gray500,
+                ),
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -251,7 +272,7 @@ final class BackupSettingsSection extends StatelessWidget {
           ElevatedButton(
             key: const Key('backup-restore-inspect-button'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primaryAction,
+              backgroundColor: context.serviceTrackColors.primaryAction,
               foregroundColor: Colors.white,
             ),
             onPressed: () async {
@@ -274,7 +295,10 @@ final class BackupSettingsSection extends StatelessWidget {
     );
   }
 
-  Future<void> _showConfirmRestoreDialog(BuildContext context, String password) async {
+  Future<void> _showConfirmRestoreDialog(
+    BuildContext context,
+    String password,
+  ) async {
     final meta = controller.inspectedMetadata.value;
     if (meta == null) return;
 
@@ -286,19 +310,24 @@ final class BackupSettingsSection extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'A restauração substituirá atomicamente os dados atuais do aplicativo.',
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: AppColors.error,
+                color: context.serviceTrackColors.error,
               ),
             ),
             const SizedBox(height: 12),
             Text('Versão do Schema: ${meta.schemaVersion}'),
-            Text('Criado em: ${meta.createdAt.toLocal().toString().split('.')[0]}'),
+            Text(
+              'Criado em: ${meta.createdAt.toLocal().toString().split('.')[0]}',
+            ),
             const SizedBox(height: 8),
-            const Text('Registros a restaurar:', style: TextStyle(fontWeight: FontWeight.w600)),
+            const Text(
+              'Registros a restaurar:',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
             const SizedBox(height: 4),
             ...meta.recordCounts.entries.map(
               (e) => Text(' • ${e.key}: ${e.value}'),
@@ -316,7 +345,7 @@ final class BackupSettingsSection extends StatelessWidget {
           ElevatedButton(
             key: const Key('backup-confirm-overwrite-button'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.error,
+              backgroundColor: context.serviceTrackColors.error,
               foregroundColor: Colors.white,
             ),
             onPressed: () async {

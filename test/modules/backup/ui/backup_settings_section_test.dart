@@ -1,6 +1,10 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/backup/domain/entities/backup_metadata.dart';
@@ -13,7 +17,9 @@ import 'package:service_track/modules/backup/ui/backup_settings_section.dart';
 
 class _MockBackupService implements IBackupServicePort {
   @override
-  Future<IResult<Uint8List, ValidationError>> exportBackup({required String password}) async {
+  Future<IResult<Uint8List, ValidationError>> exportBackup({
+    required String password,
+  }) async {
     return Success(Uint8List.fromList([1, 2, 3, 4]));
   }
 
@@ -22,12 +28,14 @@ class _MockBackupService implements IBackupServicePort {
     required Uint8List encryptedData,
     required String password,
   }) async {
-    return Success(BackupMetadata(
-      schemaVersion: 1,
-      createdAt: DateTime.utc(2026, 1, 1),
-      recordCounts: const {'customers': 3, 'work_orders': 2},
-      checksumSha256: 'hash123',
-    ));
+    return Success(
+      BackupMetadata(
+        schemaVersion: 1,
+        createdAt: DateTime.utc(2026, 1, 1),
+        recordCounts: const {'customers': 3, 'work_orders': 2},
+        checksumSha256: 'hash123',
+      ),
+    );
   }
 
   @override
@@ -57,9 +65,12 @@ void main() {
       controller.localBackups.value = [testFile];
     });
 
-    testWidgets('renderiza títulos, botão e backups disponíveis', (tester) async {
+    testWidgets('renderiza títulos, botão e backups disponíveis', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Scaffold(
             body: SingleChildScrollView(
               child: BackupSettingsSection(controller: controller),
@@ -78,6 +89,7 @@ void main() {
     testWidgets('abre e fecha diálogo de exportação', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Scaffold(
             body: SingleChildScrollView(
               child: BackupSettingsSection(controller: controller),
@@ -90,7 +102,10 @@ void main() {
       await tester.pump();
 
       expect(find.text('Senha de Proteção'), findsOneWidget);
-      expect(find.byKey(const Key('backup-export-password-field')), findsOneWidget);
+      expect(
+        find.byKey(const Key('backup-export-password-field')),
+        findsOneWidget,
+      );
 
       await tester.tap(find.text('Cancelar'));
       await tester.pump();

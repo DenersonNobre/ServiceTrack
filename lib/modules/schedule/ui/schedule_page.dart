@@ -7,9 +7,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../app/theme/app_colors.dart';
-import '../../../core/ui/app_status_badge.dart';
-import '../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../work_orders/domain/value_objects/work_order.dart';
 import '../../work_orders/domain/value_objects/work_order_status.dart';
 import 'schedule_controller.dart';
@@ -59,9 +58,9 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
     controller.ensureLoaded();
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: context.serviceTrackColors.surface,
         title: const Text('Agenda'),
         actions: [
           TextButton.icon(
@@ -69,7 +68,7 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
             icon: const Icon(Icons.today_outlined, size: 20),
             label: const Text('Hoje'),
             style: TextButton.styleFrom(
-              foregroundColor: AppColors.primaryAction,
+              foregroundColor: context.serviceTrackColors.primaryAction,
               minimumSize: const Size(48, 48),
             ),
             onPressed: controller.jumpToToday,
@@ -89,7 +88,9 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
                 children: [
                   Text(
                     controller.error.value!,
-                    style: const TextStyle(color: AppColors.error),
+                    style: TextStyle(
+                      color: context.serviceTrackColors.error,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   ElevatedButton(
@@ -103,11 +104,14 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
 
           return Column(
             children: [
-              _buildHeader(controller),
-              _buildGestureCalendar(controller),
-              const Divider(height: 1, color: AppColors.border),
+              _buildHeader(context, controller),
+              _buildGestureCalendar(context, controller),
+              Divider(
+                height: 1,
+                color: context.serviceTrackColors.border,
+              ),
               Expanded(
-                child: _buildAppointmentsSection(controller),
+                child: _buildAppointmentsSection(context, controller),
               ),
             ],
           );
@@ -116,7 +120,7 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
     );
   }
 
-  Widget _buildHeader(ScheduleController controller) {
+  Widget _buildHeader(BuildContext context, ScheduleController controller) {
     final current = controller.currentMonth.value;
     final monthName = _monthNamesPtBr[current.month] ?? '';
     final year = current.year;
@@ -148,10 +152,10 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
           ),
           Text(
             '$monthName $year',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.gray900,
+              color: context.serviceTrackColors.gray900,
             ),
           ),
           Row(
@@ -178,7 +182,10 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
     );
   }
 
-  Widget _buildGestureCalendar(ScheduleController controller) {
+  Widget _buildGestureCalendar(
+    BuildContext context,
+    ScheduleController controller,
+  ) {
     double dragDx = 0.0;
     double dragDy = 0.0;
 
@@ -195,7 +202,8 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
         final vy = velocity.dy;
 
         // Avalia tanto a velocidade quanto o deslocamento acumulado
-        final isHorizontal = vx.abs() > vy.abs() || (vx == 0 && dragDx.abs() > dragDy.abs());
+        final isHorizontal =
+            vx.abs() > vy.abs() || (vx == 0 && dragDx.abs() > dragDy.abs());
 
         if (isHorizontal) {
           if (vx < -100 || (vx.abs() < 50 && dragDx < -40)) {
@@ -218,7 +226,7 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
         child: Column(
           children: [
-            _buildWeekDaysHeader(),
+            _buildWeekDaysHeader(context),
             const SizedBox(height: 6),
             _buildDaysGrid(controller),
           ],
@@ -227,7 +235,7 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
     );
   }
 
-  Widget _buildWeekDaysHeader() {
+  Widget _buildWeekDaysHeader(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: _weekDayNames
@@ -236,10 +244,10 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
               child: Center(
                 child: Text(
                   day,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.gray500,
+                    color: context.serviceTrackColors.gray500,
                   ),
                 ),
               ),
@@ -269,10 +277,12 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
 
     for (var day = 1; day <= totalDaysInMonth; day++) {
       final date = DateTime(current.year, current.month, day);
-      final isToday = today.year == date.year &&
+      final isToday =
+          today.year == date.year &&
           today.month == date.month &&
           today.day == date.day;
-      final isSelected = selected != null &&
+      final isSelected =
+          selected != null &&
           selected.year == date.year &&
           selected.month == date.month &&
           selected.day == date.day;
@@ -301,7 +311,10 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
     );
   }
 
-  Widget _buildAppointmentsSection(ScheduleController controller) {
+  Widget _buildAppointmentsSection(
+    BuildContext context,
+    ScheduleController controller,
+  ) {
     final selected = controller.selectedDate.value;
     final appointments = controller.selectedDateWorkOrders;
 
@@ -319,17 +332,17 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
             children: [
               Text(
                 'Atendimentos em $dateStr',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.gray900,
+                  color: context.serviceTrackColors.gray900,
                 ),
               ),
               Text(
                 '${appointments.length} agendada${appointments.length == 1 ? '' : 's'}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
-                  color: AppColors.gray500,
+                  color: context.serviceTrackColors.gray500,
                 ),
               ),
             ],
@@ -337,33 +350,33 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
         ),
         Expanded(
           child: appointments.isEmpty
-              ? const Center(
+              ? Center(
                   child: SingleChildScrollView(
                     child: Padding(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
                             Icons.event_busy_outlined,
                             size: 48,
-                            color: AppColors.gray500,
+                            color: context.serviceTrackColors.gray500,
                           ),
-                          SizedBox(height: 8),
+                          const SizedBox(height: 8),
                           Text(
                             'Sem atendimentos',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.gray900,
+                              color: context.serviceTrackColors.gray900,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
                             'Nenhum atendimento agendado para este dia.',
                             style: TextStyle(
                               fontSize: 14,
-                              color: AppColors.gray500,
+                              color: context.serviceTrackColors.gray500,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -373,7 +386,10 @@ final class SchedulePage extends IKortexPage<ScheduleController> {
                   ),
                 )
               : ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
                   itemCount: appointments.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
@@ -410,21 +426,24 @@ class _ScheduleDayCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     BoxDecoration decoration;
-    Color textColor = AppColors.gray900;
+    Color textColor = context.serviceTrackColors.gray900;
 
     if (isSelected) {
       decoration = BoxDecoration(
-        color: AppColors.primaryAction,
+        color: context.serviceTrackColors.primaryAction,
         borderRadius: BorderRadius.circular(10),
       );
       textColor = Colors.white;
     } else if (isToday) {
       decoration = BoxDecoration(
-        color: AppColors.primaryContainer,
+        color: context.serviceTrackColors.primaryContainer,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.primaryAction, width: 1.5),
+        border: Border.all(
+          color: context.serviceTrackColors.primaryAction,
+          width: 1.5,
+        ),
       );
-      textColor = AppColors.primaryAction;
+      textColor = context.serviceTrackColors.primaryAction;
     } else {
       decoration = BoxDecoration(
         color: Colors.transparent,
@@ -445,7 +464,9 @@ class _ScheduleDayCell extends StatelessWidget {
               '${date.day}',
               style: TextStyle(
                 fontSize: 14,
-                fontWeight: isSelected || isToday ? FontWeight.bold : FontWeight.normal,
+                fontWeight: isSelected || isToday
+                    ? FontWeight.bold
+                    : FontWeight.normal,
                 color: textColor,
               ),
             ),
@@ -456,7 +477,9 @@ class _ScheduleDayCell extends StatelessWidget {
                   width: 6,
                   height: 6,
                   decoration: BoxDecoration(
-                    color: isSelected ? Colors.white : AppColors.primaryAction,
+                    color: isSelected
+                        ? Colors.white
+                        : context.serviceTrackColors.primaryAction,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -499,10 +522,10 @@ class _AppointmentCard extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: AppColors.surfaceCard,
+      color: context.serviceTrackColors.surfaceCard,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.serviceTrackColors.border),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
@@ -515,20 +538,24 @@ class _AppointmentCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 decoration: BoxDecoration(
-                  color: AppColors.gray100,
+                  color: context.serviceTrackColors.gray100,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.access_time, size: 14, color: AppColors.gray700),
+                    Icon(
+                      Icons.access_time,
+                      size: 14,
+                      color: context.serviceTrackColors.gray700,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       timeStr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.gray900,
+                        color: context.serviceTrackColors.gray900,
                       ),
                     ),
                   ],
@@ -541,10 +568,10 @@ class _AppointmentCard extends StatelessWidget {
                   children: [
                     Text(
                       workOrder.serviceDescription,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.gray900,
+                        color: context.serviceTrackColors.gray900,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -552,9 +579,9 @@ class _AppointmentCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       'OS #${workOrder.id}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.gray500,
+                        color: context.serviceTrackColors.gray500,
                       ),
                     ),
                   ],

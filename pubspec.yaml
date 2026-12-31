@@ -14,6 +14,7 @@ dependencies:
 
   # Shared Kernel & Arquitetura do Autor
   kortex: ^0.4.1
+  go_router: ^18.2.0
 
   # Persistência Local Relacional (SQLite)
   sqflite: ^2.3.0
@@ -53,6 +54,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
+    - lib/core/database/migrations/v001/
   fonts:
     - family: Oswald
       fonts:

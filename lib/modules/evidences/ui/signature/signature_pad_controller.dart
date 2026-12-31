@@ -1,4 +1,4 @@
-﻿// Controller Kortex do canvas de assinatura do recebedor (UC-04.04 / UC-06.03).
+// Controller Kortex do canvas de assinatura do recebedor (UC-04.04 / UC-06.03).
 //
 // SRP: manter o estado efêmero de captura (canvas + campos de texto), o flag de
 // processamento e a mensagem de erro de validação; delegar a regra de negócio
@@ -13,21 +13,22 @@ import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:signature/signature.dart';
 
-import '../../../../app/theme/app_colors.dart';
 import '../../domain/entities/digital_signature.dart';
 import '../../domain/ports/evidence_failure_codes.dart';
 
 /// Estado reativo da coleta de assinatura em canvas.
 final class SignaturePadController extends IKortexController {
   /// Cria o controller; [signatureController] pode ser injetado em testes.
-  SignaturePadController({SignatureController? signatureController})
-    : signatureController =
-          signatureController ??
-          SignatureController(
-            penStrokeWidth: 3,
-            penColor: AppColors.gray900,
-            exportBackgroundColor: Colors.white,
-          );
+  SignaturePadController({
+    required Color penColor,
+    SignatureController? signatureController,
+  }) : signatureController =
+           signatureController ??
+           SignatureController(
+             penStrokeWidth: 3,
+             penColor: penColor,
+             exportBackgroundColor: Colors.white,
+           );
 
   /// Controlador do canvas tátil (limpeza e exportação PNG).
   final SignatureController signatureController;

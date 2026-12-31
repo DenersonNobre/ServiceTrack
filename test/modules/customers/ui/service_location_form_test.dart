@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/customers/data/memory_service_location_repository.dart';
@@ -11,10 +14,14 @@ void main() {
     var saved = false;
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: KortexScope(
           providers: [
             KortexProvider<ServiceLocationFormController>(
-              create: (_) => ServiceLocationFormController(repository: repo, customerId: 'c1'),
+              create: (_) => ServiceLocationFormController(
+                repository: repo,
+                customerId: 'c1',
+              ),
               dispose: (c) => c.dispose(),
             ),
           ],

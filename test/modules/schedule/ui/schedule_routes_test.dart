@@ -1,4 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/schedule/ui/schedule_page.dart';
@@ -26,11 +29,14 @@ void main() {
       routes = ScheduleRoutes(repository: _FakeWorkOrderRepository());
     });
 
-    testWidgets('schedule() retorna Route que monta SchedulePage', (tester) async {
+    testWidgets('schedule() retorna Route que monta SchedulePage', (
+      tester,
+    ) async {
       final route = routes.schedule();
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) {
               return ElevatedButton(
@@ -49,11 +55,14 @@ void main() {
       expect(find.text('Agenda'), findsOneWidget);
     });
 
-    testWidgets('day() retorna Route que monta ScheduleDayPage', (tester) async {
+    testWidgets('day() retorna Route que monta ScheduleDayPage', (
+      tester,
+    ) async {
       final dayRoute = routes.day(initialDate: DateTime(2026, 11, 25));
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) {
               return ElevatedButton(

@@ -5,14 +5,20 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../../../core/.index.dart';
-import '../../../../core/ui/.index.dart';
 import '../../domain/value_objects/customer.dart';
 import 'customer_list_controller.dart';
 
 final class CustomerListPage extends IKortexPage<CustomerListController> {
-  const CustomerListPage({super.key, this.onAdd, this.onEdit, this.onLocations, this.onDetail});
+  const CustomerListPage({
+    super.key,
+    this.onAdd,
+    this.onEdit,
+    this.onLocations,
+    this.onDetail,
+  });
   final VoidCallback? onAdd;
   final void Function(Customer customer)? onEdit;
   final void Function(Customer customer)? onLocations;
@@ -23,11 +29,14 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
     final controller = this.controller;
     controller.ensureLoaded();
     return Scaffold(
-      backgroundColor: AppColors.surface,
-      appBar: AppBar(backgroundColor: AppColors.surface, title: const Text('Clientes')),
+      backgroundColor: context.serviceTrackColors.surface,
+      appBar: AppBar(
+        backgroundColor: context.serviceTrackColors.surface,
+        title: const Text('Clientes'),
+      ),
       floatingActionButton: FloatingActionButton(
         key: const Key('customer-add'),
-        backgroundColor: AppColors.primaryAction,
+        backgroundColor: context.serviceTrackColors.primaryAction,
         foregroundColor: Colors.white,
         onPressed: onAdd,
         child: const Icon(Icons.add),
@@ -40,13 +49,13 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
               child: TextField(
                 key: const Key('customer-search'),
                 onChanged: (v) => controller.query.value = v,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Buscar cliente...',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search),
                   filled: true,
-                  fillColor: AppColors.surfaceCard,
-                  constraints: BoxConstraints(minHeight: 48),
-                  border: OutlineInputBorder(),
+                  fillColor: context.serviceTrackColors.surfaceCard,
+                  constraints: const BoxConstraints(minHeight: 48),
+                  border: const OutlineInputBorder(),
                 ),
               ),
             ),
@@ -54,7 +63,11 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
               child: KortexWatch(
                 builder: (context, _) {
                   if (controller.loading.value) {
-                    return const Center(child: CircularProgressIndicator(color: AppColors.primaryAction));
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: context.serviceTrackColors.primaryAction,
+                      ),
+                    );
                   }
                   if (controller.error.value != null) {
                     return Center(child: Text(controller.error.value!));
@@ -69,7 +82,9 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
                     );
                   }
                   if (items.isEmpty) {
-                    return const Center(child: Text('Nenhum cliente encontrado.'));
+                    return const Center(
+                      child: Text('Nenhum cliente encontrado.'),
+                    );
                   }
                   return ListView.separated(
                     itemCount: items.length,
@@ -83,7 +98,10 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
                             'Deseja realmente excluir o cliente "${c.name.value}"? Esta ação removerá o cadastro e seus dados.',
                         onDismissed: () {
                           controller.remove(c.id);
-                          AppFeedback.showSuccess(context, 'Cliente excluído com sucesso');
+                          AppFeedback.showSuccess(
+                            context,
+                            'Cliente excluído com sucesso',
+                          );
                         },
                         child: ListTile(
                           key: Key('customer-${c.id}'),
@@ -96,7 +114,10 @@ final class CustomerListPage extends IKortexPage<CustomerListController> {
                             icon: const Icon(Icons.place_outlined),
                             tooltip: 'Locais',
                             onPressed: () => onLocations?.call(c),
-                            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                            constraints: const BoxConstraints(
+                              minWidth: 48,
+                              minHeight: 48,
+                            ),
                           ),
                         ),
                       );

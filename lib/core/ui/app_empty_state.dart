@@ -4,7 +4,7 @@
 
 import 'package:flutter/material.dart';
 
-import '../../app/theme/app_colors.dart';
+import 'service_track_colors.dart';
 import 'app_primary_button.dart';
 
 /// Widget reutilizável para estado vazio de módulos.
@@ -58,27 +58,30 @@ final class AppEmptyState extends StatelessWidget {
                   width: imageSize,
                   height: imageSize,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, _, _) =>
-                      Icon(icon, size: 48, color: AppColors.gray500),
+                  errorBuilder: (_, _, _) => Icon(
+                    icon,
+                    size: 48,
+                    color: context.serviceTrackColors.gray500,
+                  ),
                 )
               else
-                Icon(icon, size: 48, color: AppColors.gray500),
+                Icon(icon, size: 48, color: context.serviceTrackColors.gray500),
               const SizedBox(height: 16),
               Text(
                 title,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: AppColors.gray900,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  color: context.serviceTrackColors.gray900,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 message,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.gray700,
-                    ),
+                  color: context.serviceTrackColors.gray700,
+                ),
               ),
               if (actionLabel != null && onAction != null) ...[
                 const SizedBox(height: 20),

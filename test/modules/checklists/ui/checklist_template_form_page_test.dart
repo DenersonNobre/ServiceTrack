@@ -4,6 +4,9 @@
 // quando inválido e não troca o texto de um item ao remover o vizinho.
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/checklists/.index.dart';
@@ -12,6 +15,7 @@ Widget _host({
   required ChecklistTemplateFormController controller,
   VoidCallback? onSaved,
 }) => MaterialApp(
+  theme: serviceTrackTestTheme,
   home: KortexScope(
     providers: [
       KortexProvider<ChecklistTemplateFormController>(
@@ -115,25 +119,28 @@ void main() {
     );
   });
 
-  testWidgets('UC-04.09 - botão de remover item está configurado como suffixIcon', (
-    tester,
-  ) async {
-    final repo = MemoryChecklistTemplateRepository();
-    final controller = ChecklistTemplateFormController(repository: repo);
+  testWidgets(
+    'UC-04.09 - botão de remover item está configurado como suffixIcon',
+    (
+      tester,
+    ) async {
+      final repo = MemoryChecklistTemplateRepository();
+      final controller = ChecklistTemplateFormController(repository: repo);
 
-    await tester.pumpWidget(_host(controller: controller));
-    await tester.tap(find.byKey(const Key('checklist-template-add-item')));
-    await tester.pump();
+      await tester.pumpWidget(_host(controller: controller));
+      await tester.tap(find.byKey(const Key('checklist-template-add-item')));
+      await tester.pump();
 
-    final removeFinder = find.byKey(
-      const Key('checklist-template-item-remove-0'),
-    );
-    expect(removeFinder, findsOneWidget);
+      final removeFinder = find.byKey(
+        const Key('checklist-template-item-remove-0'),
+      );
+      expect(removeFinder, findsOneWidget);
 
-    final icon = tester.widget<Icon>(
-      find.descendant(of: removeFinder, matching: find.byType(Icon)),
-    );
-    expect(icon.icon, Icons.delete_outline);
-    expect(icon.color, const Color(0xFF991B1B)); // AppColors.error
-  });
+      final icon = tester.widget<Icon>(
+        find.descendant(of: removeFinder, matching: find.byType(Icon)),
+      );
+      expect(icon.icon, Icons.delete_outline);
+      expect(icon.color, const Color(0xFF991B1B)); // AppColors.error
+    },
+  );
 }

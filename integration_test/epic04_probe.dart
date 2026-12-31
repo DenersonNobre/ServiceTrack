@@ -6,6 +6,8 @@
 //
 // Não afirma nada: imprime o resultado medido para decisão. Não é gate.
 
+import 'dart:async';
+
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +19,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('sonda: rota inicial e GPS real do device', (tester) async {
-    app.main();
+    unawaited(app.main());
     await tester.pumpAndSettle(const Duration(seconds: 5));
 
     final textos = tester

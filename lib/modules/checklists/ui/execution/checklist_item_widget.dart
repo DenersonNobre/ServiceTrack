@@ -5,8 +5,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import '../../domain/entities/checklist_answer.dart';
 
 /// Item tátil de execução de checklist em campo (alvos >= 48dp).
@@ -45,10 +45,10 @@ final class ChecklistItemWidget extends StatelessWidget {
     final showNotes =
         selectedStatus == ChecklistAnswerStatus.naoConforme || notes.isNotEmpty;
     return Card(
-      color: AppColors.surfaceCard,
+      color: context.serviceTrackColors.surfaceCard,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: context.serviceTrackColors.border),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -58,9 +58,9 @@ final class ChecklistItemWidget extends StatelessWidget {
             Text(
               title,
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: AppColors.gray900,
-                    fontWeight: FontWeight.w600,
-                  ),
+                color: context.serviceTrackColors.gray900,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 12),
             Row(
@@ -88,7 +88,7 @@ final class ChecklistItemWidget extends StatelessWidget {
                     activeBg: const Color(0xFFFEEFEF),
                     onPressed: enabled
                         ? () =>
-                            onStatusChanged(ChecklistAnswerStatus.naoConforme)
+                              onStatusChanged(ChecklistAnswerStatus.naoConforme)
                         : null,
                   ),
                 ),
@@ -98,7 +98,7 @@ final class ChecklistItemWidget extends StatelessWidget {
                     key: const Key('checklist-btn-nao-aplica'),
                     label: 'N/A',
                     selected: selectedStatus == ChecklistAnswerStatus.naoAplica,
-                    activeColor: AppColors.gray700,
+                    activeColor: context.serviceTrackColors.gray700,
                     activeBg: const Color(0xFFF4F4F5),
                     onPressed: enabled
                         ? () => onStatusChanged(ChecklistAnswerStatus.naoAplica)
@@ -118,7 +118,7 @@ final class ChecklistItemWidget extends StatelessWidget {
                 decoration: InputDecoration(
                   labelText: 'Observação',
                   filled: true,
-                  fillColor: AppColors.surface,
+                  fillColor: context.serviceTrackColors.surface,
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -155,10 +155,14 @@ final class _ChoiceButton extends StatelessWidget {
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
           minimumSize: kMinTouchTargetSize,
-          backgroundColor: selected ? activeBg : AppColors.surfaceCard,
-          foregroundColor: selected ? activeColor : AppColors.gray700,
+          backgroundColor: selected
+              ? activeBg
+              : context.serviceTrackColors.surfaceCard,
+          foregroundColor: selected
+              ? activeColor
+              : context.serviceTrackColors.gray700,
           side: BorderSide(
-            color: selected ? activeColor : AppColors.border,
+            color: selected ? activeColor : context.serviceTrackColors.border,
             width: selected ? 1.5 : 1,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),

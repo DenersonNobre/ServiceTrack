@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
-import '../../../../app/theme/app_colors.dart';
-import '../../../../core/ui/app_touch_target.dart';
+import 'package:service_track/core/ui/.index.dart';
+
 import 'report_preview_controller.dart';
 
 /// Tela de pré-visualização e envio com 1 toque do Laudo Técnico.
@@ -20,26 +20,31 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
     controller.ensureInitialized();
 
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.serviceTrackColors.surface,
       appBar: AppBar(
         title: const Text('Laudo Técnico'),
-        backgroundColor: AppColors.surface,
-        foregroundColor: AppColors.gray900,
+        backgroundColor: context.serviceTrackColors.surface,
+        foregroundColor: context.serviceTrackColors.gray900,
         elevation: 0,
       ),
       body: SafeArea(
         child: KortexWatch(
           builder: (context, _) {
             if (controller.loading.value) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    CircularProgressIndicator(color: AppColors.primaryAction),
-                    SizedBox(height: 16),
+                    CircularProgressIndicator(
+                      color: context.serviceTrackColors.primaryAction,
+                    ),
+                    const SizedBox(height: 16),
                     Text(
                       'Gerando Laudo PDF executivo...',
-                      style: TextStyle(fontSize: 14, color: AppColors.gray700),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: context.serviceTrackColors.gray700,
+                      ),
                     ),
                   ],
                 ),
@@ -53,19 +58,19 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.error_outline,
                         size: 64,
-                        color: AppColors.error,
+                        color: context.serviceTrackColors.error,
                       ),
                       const SizedBox(height: 16),
                       Text(
                         controller.errorMessage.value!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.gray900,
+                          color: context.serviceTrackColors.gray900,
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -73,7 +78,8 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                         constraints: kMinTouchTargetConstraints,
                         child: FilledButton.icon(
                           style: FilledButton.styleFrom(
-                            backgroundColor: AppColors.primaryAction,
+                            backgroundColor:
+                                context.serviceTrackColors.primaryAction,
                             foregroundColor: Colors.white,
                             minimumSize: kMinTouchTargetSize,
                             padding: const EdgeInsets.symmetric(
@@ -113,13 +119,13 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                         width: 96,
                         height: 96,
                         decoration: BoxDecoration(
-                          color: AppColors.primaryContainer,
+                          color: context.serviceTrackColors.primaryContainer,
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.picture_as_pdf,
                           size: 48,
-                          color: AppColors.primaryAction,
+                          color: context.serviceTrackColors.primaryAction,
                         ),
                       ),
                     ),
@@ -131,9 +137,11 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                     elevation: 1,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(color: AppColors.border),
+                      side: BorderSide(
+                        color: context.serviceTrackColors.border,
+                      ),
                     ),
-                    color: AppColors.surfaceCard,
+                    color: context.serviceTrackColors.surfaceCard,
                     child: Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
@@ -144,10 +152,11 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                             children: [
                               Text(
                                 'OS #${data.workOrderId}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: AppColors.primaryAction,
+                                  color:
+                                      context.serviceTrackColors.primaryAction,
                                 ),
                               ),
                               Container(
@@ -156,16 +165,21 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.successBg,
+                                  color: context.serviceTrackColors.successBg,
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: AppColors.successBorder),
+                                  border: Border.all(
+                                    color: context
+                                        .serviceTrackColors
+                                        .successBorder,
+                                  ),
                                 ),
                                 child: Text(
                                   data.status,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    color: AppColors.successText,
+                                    color:
+                                        context.serviceTrackColors.successText,
                                   ),
                                 ),
                               ),
@@ -173,23 +187,44 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                           ),
                           const Divider(height: 24),
                           if (data.customerName != null) ...[
-                            _buildInfoRow('Cliente', data.customerName!),
+                            _buildInfoRow(
+                              context,
+                              'Cliente',
+                              data.customerName!,
+                            ),
                             const SizedBox(height: 8),
                           ],
-                          _buildInfoRow('Data Agendada', data.scheduledDateFormatted),
+                          _buildInfoRow(
+                            context,
+                            'Data Agendada',
+                            data.scheduledDateFormatted,
+                          ),
                           if (data.completedDateFormatted != null) ...[
                             const SizedBox(height: 8),
-                            _buildInfoRow('Conclusão', data.completedDateFormatted!),
+                            _buildInfoRow(
+                              context,
+                              'Conclusão',
+                              data.completedDateFormatted!,
+                            ),
                           ],
                           const SizedBox(height: 8),
-                          _buildInfoRow('Serviço', data.serviceDescription),
+                          _buildInfoRow(
+                            context,
+                            'Serviço',
+                            data.serviceDescription,
+                          ),
                           if (data.estimatedAmountFormatted != null) ...[
                             const SizedBox(height: 8),
-                            _buildInfoRow('Valor', data.estimatedAmountFormatted!),
+                            _buildInfoRow(
+                              context,
+                              'Valor',
+                              data.estimatedAmountFormatted!,
+                            ),
                           ],
                           if (data.checklistItems.isNotEmpty) ...[
                             const SizedBox(height: 8),
                             _buildInfoRow(
+                              context,
                               'Checklist',
                               '${data.checklistItems.length} itens verificados',
                             ),
@@ -197,6 +232,7 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                           if (data.photos.isNotEmpty) ...[
                             const SizedBox(height: 8),
                             _buildInfoRow(
+                              context,
                               'Evidências',
                               '${data.photos.length} fotos anexadas',
                             ),
@@ -213,7 +249,8 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                     constraints: kMinTouchTargetConstraints,
                     child: FilledButton.icon(
                       style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primaryAction,
+                        backgroundColor:
+                            context.serviceTrackColors.primaryAction,
                         foregroundColor: Colors.white,
                         minimumSize: kMinTouchTargetSize,
                         padding: const EdgeInsets.symmetric(
@@ -224,7 +261,9 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      onPressed: controller.sharing.value ? null : controller.share,
+                      onPressed: controller.sharing.value
+                          ? null
+                          : controller.share,
                       icon: controller.sharing.value
                           ? const SizedBox(
                               width: 20,
@@ -255,7 +294,11 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
     );
   }
 
-  static Widget _buildInfoRow(String label, String value) {
+  static Widget _buildInfoRow(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -263,20 +306,20 @@ final class ReportPreviewPage extends IKortexPage<ReportPreviewController> {
           width: 110,
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: AppColors.gray500,
+              color: context.serviceTrackColors.gray500,
             ),
           ),
         ),
         Expanded(
           child: Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: AppColors.gray900,
+              color: context.serviceTrackColors.gray900,
             ),
           ),
         ),

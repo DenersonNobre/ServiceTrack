@@ -4,7 +4,7 @@ import 'package:kortex/kortex.dart';
 import '../../modules/auth/auth_context.dart';
 import '../../modules/checklists/ui/checklists_routes.dart';
 import '../../modules/customers/ui/customers_routes.dart';
-import '../../modules/home/ui/home_routes.dart';
+import '../../modules/home/home_context.dart';
 import '../../modules/profile/ui/profile_routes.dart';
 import '../../modules/reports/ui/reports_routes.dart';
 import '../../modules/schedule/ui/schedule_routes.dart';
@@ -18,7 +18,8 @@ final class AppRouter {
   const AppRouter({
     required this.router,
     required this.authContext,
-    this.homeRoutes,
+    this.moduleRoutes = const [],
+    this.homeContext,
     this.customersRoutes,
     this.workOrdersRoutes,
     this.profileRoutes,
@@ -30,7 +31,8 @@ final class AppRouter {
 
   final KortexRouter router;
   final AuthContext authContext;
-  final HomeRoutes? homeRoutes;
+  final List<KortexRoute> moduleRoutes;
+  final HomeContext? homeContext;
   final CustomersRoutes? customersRoutes;
   final WorkOrdersRoutes? workOrdersRoutes;
   final ProfileRoutes? profileRoutes;
@@ -41,24 +43,28 @@ final class AppRouter {
 
   static KortexRouter createRouter({
     Widget? Function(RouteSettings settings)? pageBuilder,
+    List<KortexRoute>? moduleRoutes,
   }) => KortexRouter(
-    initialLocation: AppRoutes.initial,
+    initialLocation: IAppRoutes.initial,
     routes: [
+      ...?moduleRoutes,
       for (final path in <String>[
-        AppRoutes.initial,
-        AppRoutes.onboarding,
-        AppRoutes.lock,
-        AppRoutes.recovery,
-        AppRoutes.home,
-        AppRoutes.profile,
-        AppRoutes.customers,
-        AppRoutes.workOrders,
-        AppRoutes.newWorkOrder,
-        AppRoutes.checklists,
-        AppRoutes.schedule,
-        AppRoutes.settings,
-        AppRoutes.reportPreview,
-        AppRoutes.reportHistory,
+        IAppRoutes.initial,
+        if (moduleRoutes == null) ...[
+          IAppRoutes.onboarding,
+          IAppRoutes.lock,
+          IAppRoutes.recovery,
+          IAppRoutes.home,
+        ],
+        IAppRoutes.profile,
+        IAppRoutes.customers,
+        IAppRoutes.workOrders,
+        IAppRoutes.newWorkOrder,
+        IAppRoutes.checklists,
+        IAppRoutes.schedule,
+        IAppRoutes.settings,
+        IAppRoutes.reportPreview,
+        IAppRoutes.reportHistory,
       ])
         KortexRoute(
           path: path,
@@ -78,64 +84,64 @@ final class AppRouter {
   /// Dispatches a route to its owning feature binding.
   Widget? buildPage(RouteSettings settings) {
     return switch (settings.name) {
-      AppRoutes.initial => const AppShell(),
-      AppRoutes.onboarding => _asPage(
+      IAppRoutes.initial => const AppShell(),
+      IAppRoutes.onboarding => _asPage(
         authContext.onboarding(
-          onCompleted: () => _pushNamedReplacement(AppRoutes.home),
+          onCompleted: () => _pushNamedReplacement(IAppRoutes.home),
         ),
       ),
-      AppRoutes.lock => _asPage(
+      IAppRoutes.lock => _asPage(
         authContext.lock(
-          onUnlocked: () => _pushNamedReplacement(AppRoutes.home),
-          onForgotPin: () => _pushNamed(AppRoutes.recovery),
+          onUnlocked: () => _pushNamedReplacement(IAppRoutes.home),
+          onForgotPin: () => _pushNamed(IAppRoutes.recovery),
         ),
       ),
-      AppRoutes.recovery => _asPage(
+      IAppRoutes.recovery => _asPage(
         authContext.recovery(
-          onRecovered: () => _popAndPushNamedReplacement(AppRoutes.home),
+          onRecovered: () => _popAndPushNamedReplacement(IAppRoutes.home),
         ),
       ),
-      AppRoutes.home => _asPage(
-        homeRoutes?.home(
-          onProfile: () => _pushNamed(AppRoutes.profile),
-          onCustomers: () => _pushNamed(AppRoutes.customers),
-          onWorkOrders: () => _pushNamed(AppRoutes.workOrders),
-          onNewWorkOrder: () => _pushNamed(AppRoutes.newWorkOrder),
-          onChecklists: () => _pushNamed(AppRoutes.checklists),
-          onSettings: () => _pushNamed(AppRoutes.settings),
-          onReportHistory: () => _pushNamed(AppRoutes.reportHistory),
-          onSchedule: () => _pushNamed(AppRoutes.schedule),
+      IAppRoutes.home => _asPage(
+        homeContext?.home(
+          onProfile: () => _pushNamed(IAppRoutes.profile),
+          onCustomers: () => _pushNamed(IAppRoutes.customers),
+          onWorkOrders: () => _pushNamed(IAppRoutes.workOrders),
+          onNewWorkOrder: () => _pushNamed(IAppRoutes.newWorkOrder),
+          onChecklists: () => _pushNamed(IAppRoutes.checklists),
+          onSettings: () => _pushNamed(IAppRoutes.settings),
+          onReportHistory: () => _pushNamed(IAppRoutes.reportHistory),
+          onSchedule: () => _pushNamed(IAppRoutes.schedule),
         ),
       ),
-      AppRoutes.profile => _asPage(profileRoutes?.edit()),
-      AppRoutes.customers => _asPage(customersRoutes?.list()),
-      AppRoutes.workOrders => _asPage(
+      IAppRoutes.profile => _asPage(profileRoutes?.edit()),
+      IAppRoutes.customers => _asPage(customersRoutes?.list()),
+      IAppRoutes.workOrders => _asPage(
         workOrdersRoutes?.list(
           onReport: (id) =>
-              _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
+              _pushNamedWithArgs(IAppRoutes.reportPreview, arguments: id),
         ),
       ),
-      AppRoutes.schedule => _asPage(
+      IAppRoutes.schedule => _asPage(
         scheduleRoutes?.schedule(
-              onWorkOrderTapped: (id) => _pushNamed(AppRoutes.workOrders),
+              onWorkOrderTapped: (id) => _pushNamed(IAppRoutes.workOrders),
               onEmptySlotTapped: (date, time) =>
-                  _pushNamed(AppRoutes.newWorkOrder),
+                  _pushNamed(IAppRoutes.newWorkOrder),
             ) ??
             workOrdersRoutes?.list(
               onReport: (id) =>
-                  _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
+                  _pushNamedWithArgs(IAppRoutes.reportPreview, arguments: id),
             ),
       ),
-      AppRoutes.newWorkOrder => _asPage(workOrdersRoutes?.form()),
-      AppRoutes.checklists => _asPage(checklistsRoutes?.list()),
-      AppRoutes.settings => _asPage(settingsRoutes?.edit()),
-      AppRoutes.reportPreview => _asPage(
+      IAppRoutes.newWorkOrder => _asPage(workOrdersRoutes?.form()),
+      IAppRoutes.checklists => _asPage(checklistsRoutes?.list()),
+      IAppRoutes.settings => _asPage(settingsRoutes?.edit()),
+      IAppRoutes.reportPreview => _asPage(
         reportsRoutes?.preview(settings.arguments),
       ),
-      AppRoutes.reportHistory => _asPage(
+      IAppRoutes.reportHistory => _asPage(
         reportsRoutes?.history(
           onOpenReport: (id) =>
-              _pushNamedWithArgs(AppRoutes.reportPreview, arguments: id),
+              _pushNamedWithArgs(IAppRoutes.reportPreview, arguments: id),
         ),
       ),
       _ => null,

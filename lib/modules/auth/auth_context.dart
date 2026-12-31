@@ -1,34 +1,60 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart' show GoRoute, RouteBase;
 import 'package:kortex/kortex.dart';
 
-import 'package:service_track/app/app_services.dart';
 import 'package:service_track/core/.index.dart';
 
-import 'domain/.index.dart';
-import 'features/.index.dart';
+import 'package:service_track/modules/auth/domain/.index.dart';
+import 'package:service_track/modules/auth/features/.index.dart';
 
 /// Kortex module composition and route bindings for local authentication.
 ///
 /// Authentication controllers stay route scoped; this context owns the route
 /// bindings that create those controllers and their local service adapters.
-final class AuthContext extends IKortexModule {
-  const AuthContext({
+final class AuthContext extends IKortexRoutedModule {
+  AuthContext({
     required this.credentialRepository,
     required this.biometricAuth,
-  });
-
-  factory AuthContext.fromServices(AppServices services) => AuthContext(
-    credentialRepository: services.credentialStore,
-    biometricAuth: services.biometricAuth,
-  );
+    this.routeBuilder = _emptyRouteBuilder,
+  }) : kortexRoutes = List.unmodifiable([
+         for (final path in <String>['/onboarding', '/lock', '/recovery'])
+           KortexRoute(path: path, builder: routeBuilder),
+       ]);
 
   /// Local secure credential persistence.
   final IAuthCredentialRepositoryPort credentialRepository;
 
   /// Biometric and device credential authentication.
   final IBiometricAuthPort biometricAuth;
+
+  final KortexRouteBuilder routeBuilder;
+
+  /// KortexRouter routes owned by local authentication.
+  final List<KortexRoute> kortexRoutes;
+
+  /// go_router adapter required by IKortexRoutedModule.
+  ///
+  /// The app uses [kortexRoutes] directly; both collections derive from the
+  /// same route definitions so their paths stay aligned.
+  @override
+  List<RouteBase> get routes => [
+    for (final route in kortexRoutes)
+      GoRoute(
+        path: route.path,
+        builder: (context, state) => route.builder(
+          context,
+          KortexRouteContext(
+            matchedLocation: state.matchedLocation,
+            routeTemplate: route.path,
+            pathParameters: state.pathParameters,
+            queryParameters: state.uri.queryParameters,
+            extra: state.extra,
+          ),
+        ),
+      ),
+  ];
 
   /// Route for initial account setup.
   Route<void> onboarding({required VoidCallback onCompleted}) {
@@ -132,3 +158,6 @@ final class AuthContext extends IKortexModule {
     );
   }
 }
+
+Widget _emptyRouteBuilder(BuildContext context, KortexRouteContext route) =>
+    const SizedBox.shrink();

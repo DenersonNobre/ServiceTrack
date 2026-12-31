@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/core/ui/dismissible_tile.dart';
 
@@ -11,6 +14,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: Scaffold(
           body: DismissibleTile(
             itemKey: const ValueKey('item-1'),
@@ -54,6 +58,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: Scaffold(
           body: DismissibleTile(
             itemKey: const ValueKey('item-2'),

@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/profile/data/memory_technician_profile_repository.dart';
 import 'package:service_track/modules/profile/ui/profile_routes.dart';
@@ -15,6 +18,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(

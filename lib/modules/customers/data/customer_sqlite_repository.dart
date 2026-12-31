@@ -41,12 +41,20 @@ final class CustomerSqliteRepository implements ICustomerRepositoryPort {
         data['created_at'] = now;
         await db.insert(CustomerMigration.table, data);
       } else {
-        await db.update(CustomerMigration.table, data, where: 'id = ?', whereArgs: [customer.id]);
+        await db.update(
+          CustomerMigration.table,
+          data,
+          where: 'id = ?',
+          whereArgs: [customer.id],
+        );
       }
       return Success(customer);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.customerPersistence, message: 'Não foi possível salvar o cliente.'),
+        ValidationError(
+          code: ICustomerFailureCodes.customerPersistence,
+          message: 'Não foi possível salvar o cliente.',
+        ),
       );
     }
   }
@@ -55,12 +63,20 @@ final class CustomerSqliteRepository implements ICustomerRepositoryPort {
   Future<IResult<Customer?, ValidationError>> findById(String id) async {
     try {
       final db = await provider.db;
-      final rows = await db.query(CustomerMigration.table, where: 'id = ?', whereArgs: [id], limit: 1);
+      final rows = await db.query(
+        CustomerMigration.table,
+        where: 'id = ?',
+        whereArgs: [id],
+        limit: 1,
+      );
       if (rows.isEmpty) return const Success(null);
       return _mapRow(rows.first);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.customerPersistence, message: 'Não foi possível carregar o cliente.'),
+        ValidationError(
+          code: ICustomerFailureCodes.customerPersistence,
+          message: 'Não foi possível carregar o cliente.',
+        ),
       );
     }
   }
@@ -69,7 +85,10 @@ final class CustomerSqliteRepository implements ICustomerRepositoryPort {
   Future<IResult<List<Customer>, ValidationError>> findAll() async {
     try {
       final db = await provider.db;
-      final rows = await db.query(CustomerMigration.table, orderBy: 'name COLLATE NOCASE ASC');
+      final rows = await db.query(
+        CustomerMigration.table,
+        orderBy: 'name COLLATE NOCASE ASC',
+      );
       final customers = <Customer>[];
       for (final row in rows) {
         final mapped = _mapRow(row);
@@ -79,7 +98,10 @@ final class CustomerSqliteRepository implements ICustomerRepositoryPort {
       return Success(customers);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.customerPersistence, message: 'Não foi possível carregar clientes.'),
+        ValidationError(
+          code: ICustomerFailureCodes.customerPersistence,
+          message: 'Não foi possível carregar clientes.',
+        ),
       );
     }
   }
@@ -111,7 +133,10 @@ final class CustomerSqliteRepository implements ICustomerRepositoryPort {
       return const Success(true);
     } catch (_) {
       return const Failure(
-        ValidationError(code: CustomerFailureCodes.customerPersistence, message: 'Não foi possível excluir o cliente.'),
+        ValidationError(
+          code: ICustomerFailureCodes.customerPersistence,
+          message: 'Não foi possível excluir o cliente.',
+        ),
       );
     }
   }

@@ -4,6 +4,9 @@ import 'dart:async';
 
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:service_track/modules/auth/auth_context.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
@@ -92,6 +95,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: ElevatedButton(
@@ -121,6 +125,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: Builder(
           builder: (context) => Scaffold(
             body: ElevatedButton(
@@ -151,6 +156,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
+          theme: serviceTrackTestTheme,
           home: Builder(
             builder: (context) => Scaffold(
               body: ElevatedButton(

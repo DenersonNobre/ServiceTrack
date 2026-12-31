@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../helpers/service_track_test_theme.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/modules/customers/data/memory_customer_repository.dart';
@@ -6,10 +9,13 @@ import 'package:service_track/modules/customers/ui/form/customer_form_controller
 import 'package:service_track/modules/customers/ui/form/customer_form_page.dart';
 
 void main() {
-  testWidgets('aplica máscaras de formatação em CPF/CNPJ e Telefone', (tester) async {
+  testWidgets('aplica máscaras de formatação em CPF/CNPJ e Telefone', (
+    tester,
+  ) async {
     final repo = MemoryCustomerRepository();
     await tester.pumpWidget(
       MaterialApp(
+        theme: serviceTrackTestTheme,
         home: KortexScope(
           providers: [
             KortexProvider<CustomerFormController>(
