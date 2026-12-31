@@ -3,8 +3,8 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
+import '../modules/auth/domain/ports/auth_credential_repository_port.dart';
 import '../modules/auth/features/usecases/resolve_initial_route_query.dart';
-import 'app_services.dart';
 import 'routes/app_router.dart';
 import 'routes/app_routes.dart';
 
@@ -14,7 +14,7 @@ import 'routes/app_routes.dart';
 class AppController extends IKortexController with WidgetsBindingObserver {
   /// Cria o controlador injetando serviços e chave de navegação opcional.
   AppController({
-    required this.services,
+    required this.credentialStore,
     KortexRouter? router,
     GlobalKey<NavigatorState>? navigatorKey,
     ThemeMode initialThemeMode = ThemeMode.light,
@@ -30,34 +30,8 @@ class AppController extends IKortexController with WidgetsBindingObserver {
     }
   }
 
-  /// Construtor de conveniência que deriva serviços de banco SQLite quando omitidos.
-  factory AppController.fromDatabase({
-    SqliteProvider? database,
-    AppServices? services,
-    KortexRouter? router,
-    GlobalKey<NavigatorState>? navigatorKey,
-    ThemeMode initialThemeMode = ThemeMode.light,
-    Duration lockTimeout = const Duration(minutes: 5),
-    DateTime Function() clock = DateTime.now,
-    void Function()? onRelock,
-    bool enableLifecycleObserver = true,
-  }) {
-    final resolvedServices =
-        services ?? AppServices.fromDatabase(database: database);
-    return AppController(
-      services: resolvedServices,
-      router: router,
-      navigatorKey: navigatorKey,
-      initialThemeMode: initialThemeMode,
-      lockTimeout: lockTimeout,
-      clock: clock,
-      onRelock: onRelock,
-      enableLifecycleObserver: enableLifecycleObserver,
-    );
-  }
-
-  /// Serviços transversais agregados da aplicação.
-  final AppServices services;
+  /// Repositório local usado para resolver a rota inicial.
+  final IAuthCredentialRepositoryPort credentialStore;
 
   /// Chave de navegação global.
   final GlobalKey<NavigatorState> navigatorKey;
@@ -84,7 +58,7 @@ class AppController extends IKortexController with WidgetsBindingObserver {
   /// Resolve a rota inicial com base nas credenciais e sessão lembrada.
   Future<String> resolveInitialRoute() async {
     final route = await ResolveInitialRouteQuery(
-      repo: services.credentialStore,
+      repo: credentialStore,
     ).execute();
 
     return switch (route) {

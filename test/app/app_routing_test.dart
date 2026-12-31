@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/app/app_controller.dart';
 import 'package:service_track/app/app_module.dart';
-import 'package:service_track/app/app_services.dart';
 import 'package:service_track/app/app_shell.dart';
 import 'package:service_track/app/routes/app_router.dart';
 import 'package:service_track/app/routes/app_routes.dart';
@@ -140,11 +139,9 @@ void main() {
 
     test('bindings do router preservam shell e rotas de autenticação', () {
       final module = AppModule(
-        services: AppServices(
-          credentialStore: _FakeCredentialRepo(),
-          biometricAuth: _FakeBiometricAuth(),
-          locationService: _FakeLocationService(),
-        ),
+        credentialStore: _FakeCredentialRepo(),
+        biometricAuth: _FakeBiometricAuth(),
+        locationService: _FakeLocationService(),
       );
 
       expect(
@@ -203,20 +200,23 @@ void main() {
     testWidgets(
       'exibe spinner e despacha para onboarding quando sem credenciais',
       (tester) async {
-        final services = AppServices(
-          credentialStore: _FakeCredentialRepo(hasCreds: false),
-          biometricAuth: _FakeBiometricAuth(),
-          locationService: _FakeLocationService(),
-        );
+        final credentialStore = _FakeCredentialRepo(hasCreds: false);
 
         final navKey = GlobalKey<NavigatorState>();
         final controller = AppController(
-          services: services,
+          credentialStore: credentialStore,
           navigatorKey: navKey,
         );
 
         await tester.pumpWidget(
-          KortexApp(module: AppModule(controller: controller)),
+          KortexApp(
+            module: AppModule(
+              controller: controller,
+              credentialStore: credentialStore,
+              biometricAuth: _FakeBiometricAuth(),
+              locationService: _FakeLocationService(),
+            ),
+          ),
         );
 
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -228,20 +228,23 @@ void main() {
     );
 
     testWidgets('despacha para lock quando possui credenciais', (tester) async {
-      final services = AppServices(
-        credentialStore: _FakeCredentialRepo(hasCreds: true),
-        biometricAuth: _FakeBiometricAuth(),
-        locationService: _FakeLocationService(),
-      );
+      final credentialStore = _FakeCredentialRepo(hasCreds: true);
 
       final navKey = GlobalKey<NavigatorState>();
       final controller = AppController(
-        services: services,
+        credentialStore: credentialStore,
         navigatorKey: navKey,
       );
 
       await tester.pumpWidget(
-        KortexApp(module: AppModule(controller: controller)),
+        KortexApp(
+          module: AppModule(
+            controller: controller,
+            credentialStore: credentialStore,
+            biometricAuth: _FakeBiometricAuth(),
+            locationService: _FakeLocationService(),
+          ),
+        ),
       );
 
       await tester.pumpAndSettle();

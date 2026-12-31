@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/app/app_controller.dart';
 import 'package:service_track/app/app_module.dart';
-import 'package:service_track/app/app_services.dart';
 import 'package:service_track/app/routes/app_router.dart';
 import 'package:service_track/app/routes/app_routes.dart';
 import 'package:service_track/modules/auth/domain/ports/auth_credential_repository_port.dart';
@@ -91,10 +90,24 @@ final class _FakeLocationService implements ILocationServicePort {
       const Failure(ValidationError(code: 'ERR_NO_LOC', message: 'Sem gps'));
 }
 
+({
+  IAuthCredentialRepositoryPort credentialStore,
+  IBiometricAuthPort biometricAuth,
+  ILocationServicePort locationService,
+})
+_fakeInfrastructure({
+  required IAuthCredentialRepositoryPort credentialStore,
+  required IBiometricAuthPort biometricAuth,
+  required ILocationServicePort locationService,
+}) => (
+  credentialStore: credentialStore,
+  biometricAuth: biometricAuth,
+  locationService: locationService,
+);
 void main() {
   group('AppController', () {
     test('inicializa com serviços, router e themeMode padrão', () {
-      final services = AppServices(
+      final services = _fakeInfrastructure(
         credentialStore: _FakeCredentialRepo(),
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
@@ -102,11 +115,11 @@ void main() {
       final navKey = GlobalKey<NavigatorState>();
 
       final controller = AppController(
-        services: services,
+        credentialStore: services.credentialStore,
         navigatorKey: navKey,
       );
 
-      expect(controller.services, same(services));
+      expect(controller.credentialStore, same(services.credentialStore));
       expect(controller.navigatorKey, same(navKey));
       expect(controller.router, isNotNull);
       expect(controller.themeMode.value, ThemeMode.light);
@@ -115,19 +128,21 @@ void main() {
     });
 
     test('resolveInitialRoute retorna rotas de acordo com use case', () async {
-      final servicesOnboarding = AppServices(
+      final servicesOnboarding = _fakeInfrastructure(
         credentialStore: _FakeCredentialRepo(hasCreds: false),
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
       );
-      final controllerOnboarding = AppController(services: servicesOnboarding);
+      final controllerOnboarding = AppController(
+        credentialStore: servicesOnboarding.credentialStore,
+      );
       expect(
         await controllerOnboarding.resolveInitialRoute(),
         IAppRoutes.onboarding,
       );
       controllerOnboarding.dispose();
 
-      final servicesLock = AppServices(
+      final servicesLock = _fakeInfrastructure(
         credentialStore: _FakeCredentialRepo(
           hasCreds: true,
           rememberedSession: false,
@@ -135,11 +150,13 @@ void main() {
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
       );
-      final controllerLock = AppController(services: servicesLock);
+      final controllerLock = AppController(
+        credentialStore: servicesLock.credentialStore,
+      );
       expect(await controllerLock.resolveInitialRoute(), IAppRoutes.lock);
       controllerLock.dispose();
 
-      final servicesHome = AppServices(
+      final servicesHome = _fakeInfrastructure(
         credentialStore: _FakeCredentialRepo(
           hasCreds: true,
           rememberedSession: true,
@@ -147,16 +164,17 @@ void main() {
         biometricAuth: _FakeBiometricAuth(),
         locationService: _FakeLocationService(),
       );
-      final controllerHome = AppController(services: servicesHome);
+      final controllerHome = AppController(
+        credentialStore: servicesHome.credentialStore,
+      );
       expect(await controllerHome.resolveInitialRoute(), IAppRoutes.home);
       controllerHome.dispose();
     });
 
-    test('fromDatabase fabrica AppServices padrão quando omitido', () {
-      final controller = AppController.fromDatabase();
-      expect(controller.services, isNotNull);
-      expect(controller.navigatorKey, isNotNull);
-      expect(controller.router, isNotNull);
+    test('recebe o repositório de credenciais por injeção explícita', () {
+      final credentialStore = _FakeCredentialRepo();
+      final controller = AppController(credentialStore: credentialStore);
+      expect(controller.credentialStore, same(credentialStore));
       controller.dispose();
     });
 
@@ -166,14 +184,14 @@ void main() {
         var relockTriggered = false;
         var simulatedTime = DateTime(2026, 1, 1, 12, 0);
 
-        final services = AppServices(
+        final services = _fakeInfrastructure(
           credentialStore: _FakeCredentialRepo(),
           biometricAuth: _FakeBiometricAuth(),
           locationService: _FakeLocationService(),
         );
 
         final controller = AppController(
-          services: services,
+          credentialStore: services.credentialStore,
           clock: () => simulatedTime,
           lockTimeout: const Duration(minutes: 5),
           onRelock: () => relockTriggered = true,
@@ -198,14 +216,14 @@ void main() {
         var relockTriggered = false;
         var simulatedTime = DateTime(2026, 1, 1, 12, 0);
 
-        final services = AppServices(
+        final services = _fakeInfrastructure(
           credentialStore: _FakeCredentialRepo(),
           biometricAuth: _FakeBiometricAuth(),
           locationService: _FakeLocationService(),
         );
 
         final controller = AppController(
-          services: services,
+          credentialStore: services.credentialStore,
           clock: () => simulatedTime,
           lockTimeout: const Duration(minutes: 5),
           onRelock: () => relockTriggered = true,
@@ -230,11 +248,7 @@ void main() {
   group('KortexApp', () {
     test('AppModule rejects a router different from controller.router', () {
       final controller = AppController(
-        services: AppServices(
-          credentialStore: _FakeCredentialRepo(),
-          biometricAuth: _FakeBiometricAuth(),
-          locationService: _FakeLocationService(),
-        ),
+        credentialStore: _FakeCredentialRepo(),
       );
       final otherRouter = AppRouter.createRouter();
 
@@ -251,19 +265,25 @@ void main() {
     testWidgets(
       'troca para lock pelo KortexRouter mesmo com navigatorKey injetada',
       (tester) async {
-        final services = AppServices(
+        final services = _fakeInfrastructure(
           credentialStore: _FakeCredentialRepo(hasCreds: false),
           biometricAuth: _FakeBiometricAuth(),
           locationService: _FakeLocationService(),
         );
         final controller = AppController(
-          services: services,
+          credentialStore: services.credentialStore,
           navigatorKey: GlobalKey<NavigatorState>(),
         );
 
-        final module = AppModule(controller: controller);
+        final module = AppModule(
+          controller: controller,
+          credentialStore: services.credentialStore,
+          biometricAuth: services.biometricAuth,
+          locationService: services.locationService,
+        );
         expect(
-          module.coreProviders.whereType<KortexProvider<AppServices>>(),
+          module.coreProviders
+              .whereType<KortexProvider<IAuthCredentialRepositoryPort>>(),
           isEmpty,
         );
 
@@ -280,17 +300,26 @@ void main() {
     );
 
     testWidgets(
-      'renderiza MaterialApp.router via AppModule e provê serviços no contexto',
+      'renderiza MaterialApp.router via AppModule com portas injetadas',
       (tester) async {
-        final services = AppServices(
+        final services = _fakeInfrastructure(
           credentialStore: _FakeCredentialRepo(hasCreds: false),
           biometricAuth: _FakeBiometricAuth(),
           locationService: _FakeLocationService(),
         );
-        final controller = AppController(services: services);
+        final controller = AppController(
+          credentialStore: services.credentialStore,
+        );
 
         await tester.pumpWidget(
-          KortexApp(module: AppModule(controller: controller)),
+          KortexApp(
+            module: AppModule(
+              controller: controller,
+              credentialStore: services.credentialStore,
+              biometricAuth: services.biometricAuth,
+              locationService: services.locationService,
+            ),
+          ),
         );
 
         expect(find.byType(KortexApp), findsOneWidget);
@@ -304,7 +333,7 @@ void main() {
         expect(materialApp.routerConfig, isNotNull);
         expect(materialApp.onGenerateRoute, isNull);
         expect(resolvedController, same(controller));
-        expect(controller.services, same(services));
+        expect(controller.credentialStore, same(services.credentialStore));
 
         await tester.pumpAndSettle();
         controller.dispose();

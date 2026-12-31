@@ -164,7 +164,7 @@ void main() {
         final moduleDir = Directory(p.join(fixture.path, 'lib', 'modules', 'feature'))
           ..createSync(recursive: true);
         File(p.join(moduleDir.path, 'bad.dart')).writeAsStringSync(
-          "import 'package:service_track/app/app_services.dart';\n",
+          "import 'package:service_track/app/app_module.dart';\n",
         );
 
         final result = scanModuleAppImports(
@@ -176,7 +176,7 @@ void main() {
         expect(result.violations.single, contains('bad.dart:1:'));
         expect(
           result.violations.single,
-          contains('package:service_track/app/app_services.dart'),
+          contains('package:service_track/app/app_module.dart'),
         );
       } finally {
         fixture.deleteSync(recursive: true);
@@ -267,7 +267,7 @@ void main() {
         final moduleDir = Directory(p.join(fixture.path, 'lib', 'modules', 'feature'))
           ..createSync(recursive: true);
         File(p.join(moduleDir.path, 'bad.dart')).writeAsStringSync(
-          "import\n    'package:service_track/app/app_services.dart';\n",
+          "import\n    'package:service_track/app/app_module.dart';\n",
         );
 
         final result = scanModuleAppImports(
@@ -279,7 +279,7 @@ void main() {
         expect(result.violations.single, contains('bad.dart:1:'));
         expect(
           result.violations.single,
-          contains('package:service_track/app/app_services.dart'),
+          contains('package:service_track/app/app_module.dart'),
         );
       } finally {
         fixture.deleteSync(recursive: true);
@@ -295,10 +295,10 @@ void main() {
         final moduleDir = Directory(p.join(fixture.path, 'lib', 'modules', 'feature'))
           ..createSync(recursive: true);
         File(p.join(moduleDir.path, 'commented.dart')).writeAsStringSync(
-          "/*\nimport 'package:service_track/app/app_services.dart';\n*/\nconst x = 1;\n",
+          "/*\nimport 'package:service_track/app/app_module.dart';\n*/\nconst x = 1;\n",
         );
         File(p.join(moduleDir.path, 'inline.dart')).writeAsStringSync(
-          "/* import 'package:service_track/app/app_services.dart'; */\nconst x = 1;\n",
+          "/* import 'package:service_track/app/app_module.dart'; */\nconst x = 1;\n",
         );
 
         final result = scanModuleAppImports(
@@ -323,7 +323,7 @@ void main() {
               ..createSync(recursive: true);
         File(p.join(moduleDir.path, 'conditional.dart')).writeAsStringSync(
           "import 'package:service_track/core/ui/.index.dart' "
-          "if (dart.library.io) 'package:service_track/app/app_services.dart';\n",
+          "if (dart.library.io) 'package:service_track/app/app_module.dart';\n",
         );
 
         final result = scanModuleAppImports(
@@ -335,7 +335,7 @@ void main() {
         expect(result.violations.single, contains('conditional.dart:1:'));
         expect(
           result.violations.single,
-          contains('package:service_track/app/app_services.dart'),
+          contains('package:service_track/app/app_module.dart'),
         );
       } finally {
         fixture.deleteSync(recursive: true);

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:kortex/kortex.dart';
 
+import '../core/security/aes_gcm_document_at_rest_cipher.dart';
+import '../core/security/document_at_rest_cipher_port.dart';
+import '../modules/auth/data/biometric/.index.dart';
+import '../modules/auth/data/credential_store/.index.dart';
 import '../modules/auth/auth_context.dart';
+import '../modules/auth/domain/ports/.index.dart';
 import '../modules/checklists/data/checklist_answer_sqlite_repository.dart';
 import '../modules/checklists/data/checklist_template_sqlite_repository.dart';
 import '../modules/checklists/ui/checklists_routes.dart';
@@ -12,11 +17,14 @@ import '../modules/reports/ui/reports_routes.dart';
 import '../modules/schedule/ui/schedule_routes.dart';
 import '../modules/settings/ui/settings_routes.dart';
 import '../modules/work_orders/ui/work_orders_routes.dart';
+import '../modules/work_orders/data/geolocator_location_service.dart';
+import '../modules/work_orders/domain/ports/location_service_port.dart';
 import 'adapters/checklist_proof_adapter.dart';
 import 'app_controller.dart';
-import 'app_services.dart';
 import 'routes/app_router.dart';
 import 'theme/app_theme.dart';
+
+const Object _useDefaultDocumentCipher = Object();
 
 /// Root composition module for the standalone ServiceTrack application.
 class AppModule implements IKortexAppModule {
@@ -28,7 +36,10 @@ class AppModule implements IKortexAppModule {
   /// so this constructor validates rather than replaces an injected instance.
   factory AppModule({
     SqliteProvider? database,
-    AppServices? services,
+    IAuthCredentialRepositoryPort? credentialStore,
+    IBiometricAuthPort? biometricAuth,
+    ILocationServicePort? locationService,
+    Object? documentCipher = _useDefaultDocumentCipher,
     GlobalKey<NavigatorState>? navigatorKey,
     AppController? controller,
     KortexRouter? router,
@@ -42,14 +53,31 @@ class AppModule implements IKortexAppModule {
         'Deve ser a mesma instância usada pelo controller.',
       );
     }
+    if (!identical(documentCipher, _useDefaultDocumentCipher) &&
+        documentCipher != null &&
+        documentCipher is! IDocumentAtRestCipher) {
+      throw ArgumentError.value(
+        documentCipher,
+        'documentCipher',
+        'Deve implementar IDocumentAtRestCipher ou ser null.',
+      );
+    }
 
-    final effectiveServices =
-        controller?.services ??
-        services ??
-        AppServices.fromDatabase(
-          database: database,
-        );
-    final db = effectiveServices.database;
+    final effectiveCredentialStore =
+        controller?.credentialStore ??
+        credentialStore ??
+        SecureCredentialStore(backend: const FlutterSecureStorageBackend());
+    final effectiveBiometricAuth = biometricAuth ?? LocalAuthBiometricAdapter();
+    final effectiveLocationService =
+        locationService ?? GeolocatorLocationService();
+    final effectiveDocumentCipher =
+        identical(
+          documentCipher,
+          _useDefaultDocumentCipher,
+        )
+        ? AesGcmDocumentAtRestCipher()
+        : documentCipher as IDocumentAtRestCipher?;
+    final db = database;
     late final AppRouter appRouter;
     Widget dispatchRoute(BuildContext context, KortexRouteContext route) =>
         appRouter.buildPage(
@@ -60,15 +88,15 @@ class AppModule implements IKortexAppModule {
         ) ??
         const SizedBox.shrink();
     final authContext = AuthContext(
-      credentialRepository: effectiveServices.credentialStore,
-      biometricAuth: effectiveServices.biometricAuth,
+      credentialRepository: effectiveCredentialStore,
+      biometricAuth: effectiveBiometricAuth,
       routeBuilder: dispatchRoute,
     );
     final homeContext = db == null
         ? null
         : HomeContext.fromDatabase(
             db,
-            documentCipher: effectiveServices.documentCipher,
+            documentCipher: effectiveDocumentCipher,
             routeBuilder: dispatchRoute,
           );
     final moduleRoutes = [
@@ -107,7 +135,7 @@ class AppModule implements IKortexAppModule {
           ? null
           : WorkOrdersRoutes.fromDatabase(
               database: db,
-              locationService: effectiveServices.locationService,
+              locationService: effectiveLocationService,
               checklistProofPort: ChecklistProofAdapter(
                 templateRepository: ChecklistTemplateSqliteRepository(
                   provider: db,
@@ -116,7 +144,7 @@ class AppModule implements IKortexAppModule {
                   provider: db,
                 ),
               ),
-              documentCipher: effectiveServices.documentCipher,
+              documentCipher: effectiveDocumentCipher,
             ),
       profileRoutes: db == null ? null : ProfileRoutes.standard(),
       checklistsRoutes: db == null ? null : ChecklistsRoutes.fromDatabase(db),
@@ -125,19 +153,22 @@ class AppModule implements IKortexAppModule {
           ? null
           : ScheduleRoutes.fromDatabase(
               db,
-              documentCipher: effectiveServices.documentCipher,
+              documentCipher: effectiveDocumentCipher,
             ),
       reportsRoutes: db == null
           ? null
           : ReportsRoutes.fromDatabase(
               database: db,
-              documentCipher: effectiveServices.documentCipher,
+              documentCipher: effectiveDocumentCipher,
             ),
     );
 
     return AppModule._(
-      effectiveServices,
       database: database,
+      credentialStore: effectiveCredentialStore,
+      biometricAuth: effectiveBiometricAuth,
+      locationService: effectiveLocationService,
+      documentCipher: effectiveDocumentCipher,
       navigatorKey: navigatorKey,
       controller: controller,
       router: effectiveRouter,
@@ -147,9 +178,12 @@ class AppModule implements IKortexAppModule {
     );
   }
 
-  AppModule._(
-    this._services, {
+  AppModule._({
     required this.database,
+    required this.credentialStore,
+    required this.biometricAuth,
+    required this.locationService,
+    required this.documentCipher,
     required this.navigatorKey,
     required this.controller,
     required this.router,
@@ -160,7 +194,10 @@ class AppModule implements IKortexAppModule {
 
   final SqliteProvider? database;
   final GlobalKey<NavigatorState>? navigatorKey;
-  final AppServices _services;
+  final IAuthCredentialRepositoryPort credentialStore;
+  final IBiometricAuthPort biometricAuth;
+  final ILocationServicePort locationService;
+  final IDocumentAtRestCipher? documentCipher;
   final AppController? controller;
   final AuthContext authContext;
   final HomeContext? homeContext;
@@ -173,13 +210,13 @@ class AppModule implements IKortexAppModule {
   CoreProviders get coreProviders => [
     KortexProvider<AppRouter>.value(value: appRouter),
     KortexProvider<KortexRouter>.value(value: router),
-    if (database ?? _services.database case final SqliteProvider db)
+    if (database case final SqliteProvider db)
       KortexProvider<SqliteProvider>.value(value: db),
     KortexProvider<AppController>(
       create: (_) =>
           controller ??
           AppController(
-            services: _services,
+            credentialStore: credentialStore,
             navigatorKey: navigatorKey,
             router: router,
           ),

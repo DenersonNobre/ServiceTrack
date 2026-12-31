@@ -3,29 +3,29 @@ import 'package:go_router/go_router.dart';
 import 'package:kortex/kortex.dart';
 import 'package:flutter/material.dart';
 import 'package:service_track/app/app_module.dart';
-import 'package:service_track/app/app_services.dart';
 import 'package:service_track/modules/auth/domain/.index.dart';
 import 'package:service_track/app/routes/app_router.dart';
 import 'package:service_track/modules/auth/auth_context.dart';
 
 void main() {
+  test('AppModule preserves an explicitly unavailable document cipher', () {
+    expect(AppModule().documentCipher, isNotNull);
+    expect(AppModule(documentCipher: null).documentCipher, isNull);
+    expect(() => AppModule(documentCipher: Object()), throwsArgumentError);
+  });
+
   testWidgets(
-    'AppModule provides auth ports by identity and omits AppServices provider',
+    'AppModule provides auth ports by identity without global port providers',
     (tester) async {
-      final services = AppServices.fromDatabase();
-      final module = AppModule(services: services);
+      final module = AppModule();
 
       expect(
         module.authContext.credentialRepository,
-        same(services.credentialStore),
+        same(module.credentialStore),
       );
       expect(
         module.authContext.biometricAuth,
-        same(services.biometricAuth),
-      );
-      expect(
-        module.coreProviders.whereType<KortexProvider<AppServices>>(),
-        isEmpty,
+        same(module.biometricAuth),
       );
       expect(
         module.coreProviders
@@ -42,13 +42,13 @@ void main() {
   );
 
   test('AuthContext rejects composition without a biometric port', () {
-    final services = AppServices.fromDatabase();
+    final module = AppModule();
 
     expect(
       () => Function.apply(
         AuthContext.new,
         const [],
-        {#credentialRepository: services.credentialStore},
+        {#credentialRepository: module.credentialStore},
       ),
       throwsA(anything),
     );

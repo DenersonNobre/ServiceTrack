@@ -1,7 +1,6 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:kortex/kortex.dart';
 import 'package:service_track/app/app_module.dart';
-import 'package:service_track/app/app_services.dart';
 import 'package:service_track/modules/auth/data/biometric/local_auth_biometric_adapter.dart';
 import 'package:service_track/modules/auth/domain/ports/.index.dart';
 import 'package:service_track/modules/auth/domain/value_objects/.index.dart';
@@ -65,13 +64,15 @@ void main() {
   testWidgets('Smoke test inicial da aplicacao ServiceTrack', (
     WidgetTester tester,
   ) async {
-    final services = AppServices(
-      credentialStore: _FakeCredentialRepository(),
-      biometricAuth: LocalAuthBiometricAdapter(),
-      locationService: GeolocatorLocationService(),
+    await tester.pumpWidget(
+      KortexApp(
+        module: AppModule(
+          credentialStore: _FakeCredentialRepository(),
+          biometricAuth: LocalAuthBiometricAdapter(),
+          locationService: GeolocatorLocationService(),
+        ),
+      ),
     );
-
-    await tester.pumpWidget(KortexApp(module: AppModule(services: services)));
     await tester.pumpAndSettle();
     expect(find.text('Crie seu acesso'), findsOneWidget);
   });
